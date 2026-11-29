@@ -22,7 +22,15 @@ e = html.escape
 def dt(iso, with_time=True):
     d = datetime.fromisoformat(iso)
     s = f"{d.month}/{d.day}（{WD[d.weekday()]}）"
-    return s + f" {d.hour}:{d.minute:02d}" if with_time else s
+    if not with_time:
+        return s
+    if d.hour == 0 and d.minute == 0:  # 0:00 は「キックオフ時刻がまだ発表されていない」の印
+        return s + " 時刻未定"
+    return s + f" {d.hour}:{d.minute:02d}"
+
+
+def venue(m):
+    return m.get("venue") or T[m["home"]]["stadium"]
 
 
 def pct(x):
@@ -165,7 +173,7 @@ def match_card_labeled(m, up=""):
     bar = "".join(f'<i style="width:{p*100:.1f}%;background:{"var(--acc)" if k == sd else "var(--mid)"}"></i>' for k, p, _ in segs)
     lg = "".join(f'<span{" class=on" if k == sd else ""}>{t} {pct(p)}</span>' for k, p, t in segs)
     return f"""<a class="mcard" href="{up}match/{m['id']}.html">
-<div class="when">{dt(m['date'])} ・ {e(h['stadium'])}</div>
+<div class="when">{dt(m['date'])} ・ {e(venue(m))}</div>
 <div class="tm"><div>
 <div class="t{dim_h}"><i class="k" style="background:{h['colors'][0]}"></i><b>{e(h['name'])}</b><span class="tag">ホーム</span></div>
 <div class="t{dim_a}"><i class="k" style="background:{a['colors'][0]}"></i><b>{e(a['name'])}</b><span class="tag">アウェイ</span></div></div>
@@ -180,7 +188,7 @@ def match_card(m, up=""):
     h, a = T[m["home"]], T[m["away"]]
     ch, ca = tcol(h["id"]), tcol(a["id"])
     return f"""<div class="match-card" style="--ch:{ch};--ca:{ca}">
-<div class="top"><span class="rank rank-{m['rank']}">{m['rank']}</span><span>{e(h['stadium'])}</span><span class="when">{dt(m['date'])}</span></div>
+<div class="top"><span class="rank rank-{m['rank']}">{m['rank']}</span><span>{e(venue(m))}</span><span class="when">{dt(m['date'])}</span></div>
 <div class="teams"><a class="tn" href="{up}team/{h['id']}.html" style="font-size:{nfs(h['name'])}px">{e(h['name'])}</a><span class="n sc">{m['score'][0]}<span>–</span>{m['score'][1]}</span><a class="tn" href="{up}team/{a['id']}.html" style="font-size:{nfs(a['name'])}px">{e(a['name'])}</a></div>
 {probbar(m)}
 <div class="problabels"><span>{e(h['short'])} <b class="n">{pct(m['p_home'])}</b></span><span>分け <b class="n">{pct(m['p_draw'])}</b></span><span>{e(a['short'])} <b class="n">{pct(m['p_away'])}</b></span></div>
@@ -254,10 +262,10 @@ def build_match(m):
     form = lambda t: "".join(f'<div class="li"><span><span class="res res-{g["res"]}" style="margin-right:8px">{g["res_ja"]}</span>vs {e(T[g["opp"]]["short"])}（{"H" if g["venue"] == "home" else "A"}）</span><span class="n" style="font-size:15px;color:var(--ink)">{g["gf"]}–{g["ga"]}</span></div>' for g in t["last5"])
     rec = lambda r: f"{r[0]}勝{r[1]}分{r[2]}敗"
     h2h = "".join(f'<div class="li"><span>{x["date"].replace("-", "/")} {e(T[x["home"]]["short"])} {x["hg"]}–{x["ag"]} {e(T[x["away"]]["short"])}</span><span>{"ホーム" if x["home"] == m["home"] else "アウェイ"}</span></div>' for x in m["h2h"]) or '<p class="sub" style="font-size:13px;margin:0">今季の対戦はまだありません</p>'
-    inj = "".join(f'<div class="li"><span>{e(T[i["team_id"]]["short"])} {e(i["player"])}（{e(i["reason"])}）</span><span>{e(i["status"])}</span></div>' for i in m["injuries"]) or '<p class="sub" style="font-size:13px;margin:0">登録されている怪我人はいません</p>'
+    inj = "".join(f'<div class="li"><span>{e(T[i["team_id"]]["short"])} {e(i["player"])}（{e(i["reason"])}）</span><span>{e(i["status"])}</span></div>' for i in m["injuries"]) or '<p class="sub" style="font-size:13px;margin:0">入力されている欠場者はいません</p>'
     body = f"""<main>
 <section class="hero">
-<div class="hero-head"><span class="rank rank-{m['rank']}">{m['rank']}</span><div><b>{m['rank']}ランク予想</b><small>J1 第{m['round']}節 ・ {dt(m['date'])} ・ {e(h['stadium'])}</small></div></div>
+<div class="hero-head"><span class="rank rank-{m['rank']}">{m['rank']}</span><div><b>{m['rank']}ランク予想</b><small>J1 第{m['round']}節 ・ {dt(m['date'])} ・ {e(venue(m))}</small></div></div>
 <h1 class="sub" style="font-size:12px;font-weight:400;margin-top:12px">{e(h['name'])} vs {e(a['name'])} のスコア予想</h1>
 {versus(m, '../')}
 {chips(m)}
@@ -274,7 +282,7 @@ def build_match(m):
 </section>
 </main>"""
     ld = {"@context": "https://schema.org", "@type": "SportsEvent", "name": f"{h['name']} vs {a['name']}",
-          "startDate": m["date"], "location": {"@type": "Place", "name": h["stadium"]},
+          "startDate": m["date"], "location": {"@type": "Place", "name": venue(m)},
           "homeTeam": {"@type": "SportsTeam", "name": h["name"]}, "awayTeam": {"@type": "SportsTeam", "name": a["name"]}}
     page(f"match/{m['id']}.html", f"{h['name']} vs {a['name']} スコア予想（J1第{m['round']}節）｜{SITE}",
          f"{dt(m['date'])} {h['name']}対{a['name']}の予想スコアは{m['score'][0]}-{m['score'][1]}。{h['short']}の勝利確率{pct(m['p_home'])}。根拠データ付き。", body, "top", ld)

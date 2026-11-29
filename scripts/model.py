@@ -247,7 +247,7 @@ def simulate(model, teams, fixtures, st, inj_count, n=10000, relegation=3, top=3
 def results_by_round(fixtures):
     rounds = {}
     for f in fixtures:
-        rounds.setdefault(f["round"], []).append({"id": f["id"], "date": f["date"], "home": f["home_id"], "away": f["away_id"],
+        rounds.setdefault(f["round"], []).append({"id": f["id"], "date": f["date"], "home": f["home_id"], "away": f["away_id"], "venue": f.get("venue", ""),
                                                   "hg": f["home_goals"], "ag": f["away_goals"], "status": f["status"]})
     for v in rounds.values():
         v.sort(key=lambda x: x["date"])
@@ -282,7 +282,12 @@ def main():
     names = {t["id"]: t["short"] for t in teams}
     st, table = team_tables(teams, fixtures)
     upcoming = sorted((f for f in fixtures if f["status"] != "FT"), key=lambda f: f["date"])
-    next_round = upcoming[0]["round"] if upcoming else max(f["round"] for f in fixtures)
+    # 「今節」= 未消化の試合が半分以上残っている最初の節（延期された1〜2試合だけの節は今節にしない）
+    left = defaultdict(int)
+    for f in upcoming:
+        left[f["round"]] += 1
+    next_round = min((r for r, k in left.items() if k >= 5), default=upcoming[0]["round"] if upcoming else max(f["round"] for f in fixtures))
+    last_day = max((f["date"] for f in upcoming if f["round"] == next_round), default="")
     model = fit(fixtures, next_round)
     inj_count = defaultdict(int)
     for i in inj:
@@ -290,11 +295,12 @@ def main():
             inj_count[i["team_id"]] += 1
 
     matches = []
-    for f in (x for x in fixtures if x["round"] == next_round):
+    # 今節の試合＋今節の最終日までに行われる延期分の試合
+    for f in (x for x in upcoming if x["round"] == next_round or (x["round"] < next_round and x["date"] <= last_day)):
         p = predict(model, f["home_id"], f["away_id"], inj_count[f["home_id"]], inj_count[f["away_id"]])
         h2h = [g for g in fixtures if g["status"] == "FT" and {g["home_id"], g["away_id"]} == {f["home_id"], f["away_id"]}]
         matches.append({
-            "id": f["id"], "round": f["round"], "date": f["date"], "home": f["home_id"], "away": f["away_id"],
+            "id": f["id"], "round": f["round"], "date": f["date"], "home": f["home_id"], "away": f["away_id"], "venue": f.get("venue", ""),
             "p_home": round(p["p_home"], 3), "p_draw": round(p["p_draw"], 3), "p_away": round(p["p_away"], 3),
             "score": p["score"], "xg": [p["xg_home"], p["xg_away"]], "calc": p["calc"], "grid": p["grid"],
             "top_scores": [{"s": f"{i}–{j}", "p": round(q, 3), "side": "H" if i > j else "D" if i == j else "A"} for i, j, q in p["top_scores"]],

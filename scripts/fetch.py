@@ -44,6 +44,10 @@ def ja(api_name):
 
 
 def main():
+    if CFG.get("data_source") == "manual":
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import manual  # 手入力運用中は API を呼ばない（無料プランでは今季のデータが取れないため）
+        return manual.main()
     league, season = CFG["league_id"], CFG["season"]
     teams_raw = call("teams", league=league, season=season)
     teams = []

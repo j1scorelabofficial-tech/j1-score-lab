@@ -1,14 +1,14 @@
 {
-  "site_name": "J1スコア予想ラボ",
-  "site_description": "J1リーグ全試合のスコア予想と、その根拠となるデータを毎朝自動で更新。",
-  "base_url": "https://j1-score-lab.pages.dev",
-  "league_id": 98,
-  "season": 2026,
-  "data_source": "sample",
-  "google_site_verification": "",
-  "show_accuracy": false,
-  "accuracy_show_threshold": 0.5,
-  "relegation_spots": 3,
-  "title_label": "優勝",
-  "top_spots": 3
+ "site_name": "J1スコア予想ラボ",
+ "site_description": "J1リーグ全試合のスコア予想と、その根拠となるデータを毎朝自動で更新。",
+ "base_url": "https://j1-score-lab.pages.dev",
+ "league_id": 98,
+ "season": "2026/27",
+ "data_source": "manual",
+ "google_site_verification": "",
+ "show_accuracy": false,
+ "accuracy_show_threshold": 0.5,
+ "relegation_spots": 3,
+ "title_label": "優勝",
+ "top_spots": 3
 }
