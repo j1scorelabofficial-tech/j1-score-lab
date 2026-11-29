@@ -1,0 +1,4030 @@
+{
+ "source": "sample",
+ "season": "2026-27",
+ "league_name": "J1リーグ",
+ "updated_at": "2026-12-04T06:00:00+09:00",
+ "teams": [
+  {
+   "id": "kashima",
+   "name": "鹿島アントラーズ",
+   "short": "鹿島",
+   "colors": [
+    "#B5121B",
+    "#B5121B"
+   ],
+   "stadium": "県立カシマサッカースタジアム"
+  },
+  {
+   "id": "mito",
+   "name": "水戸ホーリーホック",
+   "short": "水戸",
+   "colors": [
+    "#0B3B8C",
+    "#0B3B8C"
+   ],
+   "stadium": "ケーズデンキスタジアム水戸"
+  },
+  {
+   "id": "urawa",
+   "name": "浦和レッズ",
+   "short": "浦和",
+   "colors": [
+    "#E60012",
+    "#FFFFFF"
+   ],
+   "stadium": "埼玉スタジアム2002"
+  },
+  {
+   "id": "chiba",
+   "name": "ジェフユナイテッド千葉",
+   "short": "千葉",
+   "colors": [
+    "#FFE100",
+    "#00843D"
+   ],
+   "stadium": "フクダ電子アリーナ"
+  },
+  {
+   "id": "kashiwa",
+   "name": "柏レイソル",
+   "short": "柏",
+   "colors": [
+    "#FFE100",
+    "#111111"
+   ],
+   "stadium": "日立柏サッカー場"
+  },
+  {
+   "id": "fctokyo",
+   "name": "FC東京",
+   "short": "FC東京",
+   "colors": [
+    "#1C3F94",
+    "#1C3F94"
+   ],
+   "stadium": "味の素スタジアム"
+  },
+  {
+   "id": "verdy",
+   "name": "東京ヴェルディ",
+   "short": "東京V",
+   "colors": [
+    "#00843D",
+    "#00843D"
+   ],
+   "stadium": "味の素スタジアム"
+  },
+  {
+   "id": "machida",
+   "name": "FC町田ゼルビア",
+   "short": "町田",
+   "colors": [
+    "#0A3A9A",
+    "#0A3A9A"
+   ],
+   "stadium": "町田GIONスタジアム"
+  },
+  {
+   "id": "kawasaki",
+   "name": "川崎フロンターレ",
+   "short": "川崎F",
+   "colors": [
+    "#3FB2E8",
+    "#111111"
+   ],
+   "stadium": "等々力陸上競技場"
+  },
+  {
+   "id": "marinos",
+   "name": "横浜F・マリノス",
+   "short": "横浜FM",
+   "colors": [
+    "#0B3B8C",
+    "#FFFFFF"
+   ],
+   "stadium": "日産スタジアム"
+  },
+  {
+   "id": "shimizu",
+   "name": "清水エスパルス",
+   "short": "清水",
+   "colors": [
+    "#F39800",
+    "#F39800"
+   ],
+   "stadium": "IAIスタジアム日本平"
+  },
+  {
+   "id": "nagoya",
+   "name": "名古屋グランパス",
+   "short": "名古屋",
+   "colors": [
+    "#D40C1D",
+    "#D40C1D"
+   ],
+   "stadium": "豊田スタジアム"
+  },
+  {
+   "id": "kyoto",
+   "name": "京都サンガF.C.",
+   "short": "京都",
+   "colors": [
+    "#7B1D7E",
+    "#7B1D7E"
+   ],
+   "stadium": "サンガスタジアム by KYOCERA"
+  },
+  {
+   "id": "gamba",
+   "name": "ガンバ大阪",
+   "short": "G大阪",
+   "colors": [
+    "#003F98",
+    "#111111"
+   ],
+   "stadium": "パナソニックスタジアム吹田"
+  },
+  {
+   "id": "cerezo",
+   "name": "セレッソ大阪",
+   "short": "C大阪",
+   "colors": [
+    "#E8488C",
+    "#1B2A6B"
+   ],
+   "stadium": "ヨドコウ桜スタジアム"
+  },
+  {
+   "id": "vissel",
+   "name": "ヴィッセル神戸",
+   "short": "神戸",
+   "colors": [
+    "#9B1B30",
+    "#9B1B30"
+   ],
+   "stadium": "ノエビアスタジアム神戸"
+  },
+  {
+   "id": "okayama",
+   "name": "ファジアーノ岡山",
+   "short": "岡山",
+   "colors": [
+    "#A6192E",
+    "#A6192E"
+   ],
+   "stadium": "JFE晴れの国スタジアム"
+  },
+  {
+   "id": "hiroshima",
+   "name": "サンフレッチェ広島",
+   "short": "広島",
+   "colors": [
+    "#5B2D86",
+    "#5B2D86"
+   ],
+   "stadium": "エディオンピースウイング広島"
+  },
+  {
+   "id": "fukuoka",
+   "name": "アビスパ福岡",
+   "short": "福岡",
+   "colors": [
+    "#1B2A6B",
+    "#1B2A6B"
+   ],
+   "stadium": "ベスト電器スタジアム"
+  },
+  {
+   "id": "nagasaki",
+   "name": "V・ファーレン長崎",
+   "short": "長崎",
+   "colors": [
+    "#0E4DA4",
+    "#0E4DA4"
+   ],
+   "stadium": "PEACE STADIUM"
+  }
+ ],
+ "fixtures": [
+  {
+   "id": 1001,
+   "round": 1,
+   "date": "2026-08-29T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "nagasaki",
+   "status": "FT",
+   "home_goals": 5,
+   "away_goals": 0
+  },
+  {
+   "id": 1002,
+   "round": 1,
+   "date": "2026-08-29T15:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "mito",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 2
+  },
+  {
+   "id": 1003,
+   "round": 1,
+   "date": "2026-08-29T16:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "hiroshima",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 1
+  },
+  {
+   "id": 1004,
+   "round": 1,
+   "date": "2026-08-29T17:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "chiba",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 3
+  },
+  {
+   "id": 1005,
+   "round": 1,
+   "date": "2026-08-29T18:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "vissel",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 3
+  },
+  {
+   "id": 1006,
+   "round": 1,
+   "date": "2026-08-30T14:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "fctokyo",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 3
+  },
+  {
+   "id": 1007,
+   "round": 1,
+   "date": "2026-08-30T15:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "gamba",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 2
+  },
+  {
+   "id": 1008,
+   "round": 1,
+   "date": "2026-08-30T16:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "machida",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 1
+  },
+  {
+   "id": 1009,
+   "round": 1,
+   "date": "2026-08-30T17:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "nagoya",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 2
+  },
+  {
+   "id": 1010,
+   "round": 1,
+   "date": "2026-08-30T18:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "marinos",
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 0
+  },
+  {
+   "id": 1011,
+   "round": 2,
+   "date": "2026-09-05T14:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "kashima",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 1
+  },
+  {
+   "id": 1012,
+   "round": 2,
+   "date": "2026-09-05T15:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "hiroshima",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 3
+  },
+  {
+   "id": 1013,
+   "round": 2,
+   "date": "2026-09-05T16:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "mito",
+   "status": "FT",
+   "home_goals": 4,
+   "away_goals": 2
+  },
+  {
+   "id": 1014,
+   "round": 2,
+   "date": "2026-09-05T17:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "vissel",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 0
+  },
+  {
+   "id": 1015,
+   "round": 2,
+   "date": "2026-09-05T18:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "chiba",
+   "status": "FT",
+   "home_goals": 4,
+   "away_goals": 2
+  },
+  {
+   "id": 1016,
+   "round": 2,
+   "date": "2026-09-06T14:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "gamba",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 0
+  },
+  {
+   "id": 1017,
+   "round": 2,
+   "date": "2026-09-06T15:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "fctokyo",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 2
+  },
+  {
+   "id": 1018,
+   "round": 2,
+   "date": "2026-09-06T16:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "nagoya",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 0
+  },
+  {
+   "id": 1019,
+   "round": 2,
+   "date": "2026-09-06T17:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "machida",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 2
+  },
+  {
+   "id": 1020,
+   "round": 2,
+   "date": "2026-09-06T18:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "marinos",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 1
+  },
+  {
+   "id": 1021,
+   "round": 3,
+   "date": "2026-09-12T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "hiroshima",
+   "status": "FT",
+   "home_goals": 6,
+   "away_goals": 0
+  },
+  {
+   "id": 1022,
+   "round": 3,
+   "date": "2026-09-12T15:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "fukuoka",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 1
+  },
+  {
+   "id": 1023,
+   "round": 3,
+   "date": "2026-09-12T16:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "vissel",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 2
+  },
+  {
+   "id": 1024,
+   "round": 3,
+   "date": "2026-09-12T17:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "mito",
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 1
+  },
+  {
+   "id": 1025,
+   "round": 3,
+   "date": "2026-09-12T18:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "gamba",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 3
+  },
+  {
+   "id": 1026,
+   "round": 3,
+   "date": "2026-09-13T14:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "chiba",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 3
+  },
+  {
+   "id": 1027,
+   "round": 3,
+   "date": "2026-09-13T15:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "nagoya",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 1
+  },
+  {
+   "id": 1028,
+   "round": 3,
+   "date": "2026-09-13T16:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "fctokyo",
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 1
+  },
+  {
+   "id": 1029,
+   "round": 3,
+   "date": "2026-09-13T17:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "marinos",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 1
+  },
+  {
+   "id": 1030,
+   "round": 3,
+   "date": "2026-09-13T18:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "machida",
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 1
+  },
+  {
+   "id": 1031,
+   "round": 4,
+   "date": "2026-09-19T14:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "kashima",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 4
+  },
+  {
+   "id": 1032,
+   "round": 4,
+   "date": "2026-09-19T15:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "vissel",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 3
+  },
+  {
+   "id": 1033,
+   "round": 4,
+   "date": "2026-09-19T16:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "fukuoka",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 2
+  },
+  {
+   "id": 1034,
+   "round": 4,
+   "date": "2026-09-19T17:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "gamba",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 1
+  },
+  {
+   "id": 1035,
+   "round": 4,
+   "date": "2026-09-19T18:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "mito",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 2
+  },
+  {
+   "id": 1036,
+   "round": 4,
+   "date": "2026-09-20T14:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "nagoya",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 2
+  },
+  {
+   "id": 1037,
+   "round": 4,
+   "date": "2026-09-20T15:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "chiba",
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 1
+  },
+  {
+   "id": 1038,
+   "round": 4,
+   "date": "2026-09-20T16:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "marinos",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 1
+  },
+  {
+   "id": 1039,
+   "round": 4,
+   "date": "2026-09-20T17:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "fctokyo",
+   "status": "FT",
+   "home_goals": 4,
+   "away_goals": 3
+  },
+  {
+   "id": 1040,
+   "round": 4,
+   "date": "2026-09-20T18:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "machida",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 2
+  },
+  {
+   "id": 1041,
+   "round": 5,
+   "date": "2026-09-26T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "vissel",
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 0
+  },
+  {
+   "id": 1042,
+   "round": 5,
+   "date": "2026-09-26T15:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "okayama",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 2
+  },
+  {
+   "id": 1043,
+   "round": 5,
+   "date": "2026-09-26T16:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "gamba",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 2
+  },
+  {
+   "id": 1044,
+   "round": 5,
+   "date": "2026-09-26T17:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "fukuoka",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 0
+  },
+  {
+   "id": 1045,
+   "round": 5,
+   "date": "2026-09-26T18:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "nagoya",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 0
+  },
+  {
+   "id": 1046,
+   "round": 5,
+   "date": "2026-09-27T14:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "mito",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 3
+  },
+  {
+   "id": 1047,
+   "round": 5,
+   "date": "2026-09-27T15:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "marinos",
+   "status": "FT",
+   "home_goals": 4,
+   "away_goals": 1
+  },
+  {
+   "id": 1048,
+   "round": 5,
+   "date": "2026-09-27T16:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "chiba",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 2
+  },
+  {
+   "id": 1049,
+   "round": 5,
+   "date": "2026-09-27T17:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "machida",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 2
+  },
+  {
+   "id": 1050,
+   "round": 5,
+   "date": "2026-09-27T18:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "fctokyo",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 3
+  },
+  {
+   "id": 1051,
+   "round": 6,
+   "date": "2026-10-03T14:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "kashima",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 2
+  },
+  {
+   "id": 1052,
+   "round": 6,
+   "date": "2026-10-03T15:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "gamba",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 1
+  },
+  {
+   "id": 1053,
+   "round": 6,
+   "date": "2026-10-03T16:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "okayama",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 1
+  },
+  {
+   "id": 1054,
+   "round": 6,
+   "date": "2026-10-03T17:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "nagoya",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 0
+  },
+  {
+   "id": 1055,
+   "round": 6,
+   "date": "2026-10-03T18:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "fukuoka",
+   "status": "FT",
+   "home_goals": 4,
+   "away_goals": 1
+  },
+  {
+   "id": 1056,
+   "round": 6,
+   "date": "2026-10-04T14:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "marinos",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 3
+  },
+  {
+   "id": 1057,
+   "round": 6,
+   "date": "2026-10-04T15:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "mito",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 6
+  },
+  {
+   "id": 1058,
+   "round": 6,
+   "date": "2026-10-04T16:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "machida",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 2
+  },
+  {
+   "id": 1059,
+   "round": 6,
+   "date": "2026-10-04T17:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "chiba",
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 1
+  },
+  {
+   "id": 1060,
+   "round": 6,
+   "date": "2026-10-04T18:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "fctokyo",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 2
+  },
+  {
+   "id": 1061,
+   "round": 7,
+   "date": "2026-10-10T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "gamba",
+   "status": "FT",
+   "home_goals": 4,
+   "away_goals": 2
+  },
+  {
+   "id": 1062,
+   "round": 7,
+   "date": "2026-10-10T15:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "cerezo",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 0
+  },
+  {
+   "id": 1063,
+   "round": 7,
+   "date": "2026-10-10T16:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "nagoya",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 1
+  },
+  {
+   "id": 1064,
+   "round": 7,
+   "date": "2026-10-10T17:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "okayama",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 0
+  },
+  {
+   "id": 1065,
+   "round": 7,
+   "date": "2026-10-10T18:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "marinos",
+   "status": "FT",
+   "home_goals": 5,
+   "away_goals": 0
+  },
+  {
+   "id": 1066,
+   "round": 7,
+   "date": "2026-10-11T14:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "fukuoka",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 1
+  },
+  {
+   "id": 1067,
+   "round": 7,
+   "date": "2026-10-11T15:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "machida",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 3
+  },
+  {
+   "id": 1068,
+   "round": 7,
+   "date": "2026-10-11T16:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "mito",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 1
+  },
+  {
+   "id": 1069,
+   "round": 7,
+   "date": "2026-10-11T17:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "fctokyo",
+   "status": "FT",
+   "home_goals": 4,
+   "away_goals": 0
+  },
+  {
+   "id": 1070,
+   "round": 7,
+   "date": "2026-10-11T18:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "chiba",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 0
+  },
+  {
+   "id": 1071,
+   "round": 8,
+   "date": "2026-10-17T14:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "kashima",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 0
+  },
+  {
+   "id": 1072,
+   "round": 8,
+   "date": "2026-10-17T15:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "nagoya",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 2
+  },
+  {
+   "id": 1073,
+   "round": 8,
+   "date": "2026-10-17T16:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "cerezo",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 3
+  },
+  {
+   "id": 1074,
+   "round": 8,
+   "date": "2026-10-17T17:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "marinos",
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 2
+  },
+  {
+   "id": 1075,
+   "round": 8,
+   "date": "2026-10-17T18:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "okayama",
+   "status": "FT",
+   "home_goals": 6,
+   "away_goals": 1
+  },
+  {
+   "id": 1076,
+   "round": 8,
+   "date": "2026-10-18T14:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "machida",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 2
+  },
+  {
+   "id": 1077,
+   "round": 8,
+   "date": "2026-10-18T15:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "fukuoka",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 0
+  },
+  {
+   "id": 1078,
+   "round": 8,
+   "date": "2026-10-18T16:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "fctokyo",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 1
+  },
+  {
+   "id": 1079,
+   "round": 8,
+   "date": "2026-10-18T17:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "mito",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 2
+  },
+  {
+   "id": 1080,
+   "round": 8,
+   "date": "2026-10-18T18:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "chiba",
+   "status": "FT",
+   "home_goals": 4,
+   "away_goals": 0
+  },
+  {
+   "id": 1081,
+   "round": 9,
+   "date": "2026-10-24T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "nagoya",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 1
+  },
+  {
+   "id": 1082,
+   "round": 9,
+   "date": "2026-10-24T15:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "kyoto",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 2
+  },
+  {
+   "id": 1083,
+   "round": 9,
+   "date": "2026-10-24T16:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "marinos",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 3
+  },
+  {
+   "id": 1084,
+   "round": 9,
+   "date": "2026-10-24T17:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "cerezo",
+   "status": "FT",
+   "home_goals": 6,
+   "away_goals": 3
+  },
+  {
+   "id": 1085,
+   "round": 9,
+   "date": "2026-10-24T18:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "machida",
+   "status": "FT",
+   "home_goals": 5,
+   "away_goals": 0
+  },
+  {
+   "id": 1086,
+   "round": 9,
+   "date": "2026-10-25T14:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "okayama",
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 2
+  },
+  {
+   "id": 1087,
+   "round": 9,
+   "date": "2026-10-25T15:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "fctokyo",
+   "status": "FT",
+   "home_goals": 6,
+   "away_goals": 0
+  },
+  {
+   "id": 1088,
+   "round": 9,
+   "date": "2026-10-25T16:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "fukuoka",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 2
+  },
+  {
+   "id": 1089,
+   "round": 9,
+   "date": "2026-10-25T17:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "chiba",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 3
+  },
+  {
+   "id": 1090,
+   "round": 9,
+   "date": "2026-10-25T18:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "mito",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 0
+  },
+  {
+   "id": 1091,
+   "round": 10,
+   "date": "2026-10-31T14:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "kashima",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 2
+  },
+  {
+   "id": 1092,
+   "round": 10,
+   "date": "2026-10-31T15:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "marinos",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 1
+  },
+  {
+   "id": 1093,
+   "round": 10,
+   "date": "2026-10-31T16:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "kyoto",
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 3
+  },
+  {
+   "id": 1094,
+   "round": 10,
+   "date": "2026-10-31T17:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "machida",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 1
+  },
+  {
+   "id": 1095,
+   "round": 10,
+   "date": "2026-10-31T18:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "cerezo",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 0
+  },
+  {
+   "id": 1096,
+   "round": 10,
+   "date": "2026-11-01T14:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "fctokyo",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 0
+  },
+  {
+   "id": 1097,
+   "round": 10,
+   "date": "2026-11-01T15:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "okayama",
+   "status": "FT",
+   "home_goals": 5,
+   "away_goals": 3
+  },
+  {
+   "id": 1098,
+   "round": 10,
+   "date": "2026-11-01T16:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "chiba",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 1
+  },
+  {
+   "id": 1099,
+   "round": 10,
+   "date": "2026-11-01T17:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "fukuoka",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 1
+  },
+  {
+   "id": 1100,
+   "round": 10,
+   "date": "2026-11-01T18:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "mito",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 1
+  },
+  {
+   "id": 1101,
+   "round": 11,
+   "date": "2026-11-07T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "marinos",
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 1
+  },
+  {
+   "id": 1102,
+   "round": 11,
+   "date": "2026-11-07T15:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "shimizu",
+   "status": "FT",
+   "home_goals": 4,
+   "away_goals": 2
+  },
+  {
+   "id": 1103,
+   "round": 11,
+   "date": "2026-11-07T16:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "machida",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 1
+  },
+  {
+   "id": 1104,
+   "round": 11,
+   "date": "2026-11-07T17:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "kyoto",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 3
+  },
+  {
+   "id": 1105,
+   "round": 11,
+   "date": "2026-11-07T18:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "fctokyo",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 0
+  },
+  {
+   "id": 1106,
+   "round": 11,
+   "date": "2026-11-08T14:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "cerezo",
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 3
+  },
+  {
+   "id": 1107,
+   "round": 11,
+   "date": "2026-11-08T15:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "chiba",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 2
+  },
+  {
+   "id": 1108,
+   "round": 11,
+   "date": "2026-11-08T16:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "okayama",
+   "status": "FT",
+   "home_goals": 4,
+   "away_goals": 0
+  },
+  {
+   "id": 1109,
+   "round": 11,
+   "date": "2026-11-08T17:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "mito",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 0
+  },
+  {
+   "id": 1110,
+   "round": 11,
+   "date": "2026-11-08T18:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "fukuoka",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 0
+  },
+  {
+   "id": 1111,
+   "round": 12,
+   "date": "2026-11-14T14:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "kashima",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 4
+  },
+  {
+   "id": 1112,
+   "round": 12,
+   "date": "2026-11-14T15:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "machida",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 1
+  },
+  {
+   "id": 1113,
+   "round": 12,
+   "date": "2026-11-14T16:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "shimizu",
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 2
+  },
+  {
+   "id": 1114,
+   "round": 12,
+   "date": "2026-11-14T17:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "fctokyo",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 0
+  },
+  {
+   "id": 1115,
+   "round": 12,
+   "date": "2026-11-14T18:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "kyoto",
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 4
+  },
+  {
+   "id": 1116,
+   "round": 12,
+   "date": "2026-11-15T14:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "chiba",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 0
+  },
+  {
+   "id": 1117,
+   "round": 12,
+   "date": "2026-11-15T15:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "cerezo",
+   "status": "FT",
+   "home_goals": 5,
+   "away_goals": 2
+  },
+  {
+   "id": 1118,
+   "round": 12,
+   "date": "2026-11-15T16:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "mito",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 1
+  },
+  {
+   "id": 1119,
+   "round": 12,
+   "date": "2026-11-15T17:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "okayama",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 1
+  },
+  {
+   "id": 1120,
+   "round": 12,
+   "date": "2026-11-15T18:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "fukuoka",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 0
+  },
+  {
+   "id": 1121,
+   "round": 13,
+   "date": "2026-11-21T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "machida",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 0
+  },
+  {
+   "id": 1122,
+   "round": 13,
+   "date": "2026-11-21T15:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "kawasaki",
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 1
+  },
+  {
+   "id": 1123,
+   "round": 13,
+   "date": "2026-11-21T16:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "fctokyo",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 0
+  },
+  {
+   "id": 1124,
+   "round": 13,
+   "date": "2026-11-21T17:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "shimizu",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 4
+  },
+  {
+   "id": 1125,
+   "round": 13,
+   "date": "2026-11-21T18:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "chiba",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 2
+  },
+  {
+   "id": 1126,
+   "round": 13,
+   "date": "2026-11-22T14:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "kyoto",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 0
+  },
+  {
+   "id": 1127,
+   "round": 13,
+   "date": "2026-11-22T15:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "mito",
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 0
+  },
+  {
+   "id": 1128,
+   "round": 13,
+   "date": "2026-11-22T16:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "cerezo",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 2
+  },
+  {
+   "id": 1129,
+   "round": 13,
+   "date": "2026-11-22T17:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "fukuoka",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 1
+  },
+  {
+   "id": 1130,
+   "round": 13,
+   "date": "2026-11-22T18:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "okayama",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 1
+  },
+  {
+   "id": 1131,
+   "round": 14,
+   "date": "2026-11-28T14:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "kashima",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 2
+  },
+  {
+   "id": 1132,
+   "round": 14,
+   "date": "2026-11-28T15:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "fctokyo",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 1
+  },
+  {
+   "id": 1133,
+   "round": 14,
+   "date": "2026-11-28T16:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "kawasaki",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 1
+  },
+  {
+   "id": 1134,
+   "round": 14,
+   "date": "2026-11-28T17:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "chiba",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 2
+  },
+  {
+   "id": 1135,
+   "round": 14,
+   "date": "2026-11-28T18:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "shimizu",
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 0
+  },
+  {
+   "id": 1136,
+   "round": 14,
+   "date": "2026-11-29T14:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "mito",
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 1
+  },
+  {
+   "id": 1137,
+   "round": 14,
+   "date": "2026-11-29T15:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "kyoto",
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 1
+  },
+  {
+   "id": 1138,
+   "round": 14,
+   "date": "2026-11-29T16:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "fukuoka",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 0
+  },
+  {
+   "id": 1139,
+   "round": 14,
+   "date": "2026-11-29T17:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "cerezo",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 4
+  },
+  {
+   "id": 1140,
+   "round": 14,
+   "date": "2026-11-29T18:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "okayama",
+   "status": "FT",
+   "home_goals": 2,
+   "away_goals": 5
+  },
+  {
+   "id": 1141,
+   "round": 15,
+   "date": "2026-12-05T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "fctokyo",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1142,
+   "round": 15,
+   "date": "2026-12-05T15:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1143,
+   "round": 15,
+   "date": "2026-12-05T16:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "chiba",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1144,
+   "round": 15,
+   "date": "2026-12-05T17:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "kawasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1145,
+   "round": 15,
+   "date": "2026-12-05T18:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "mito",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1146,
+   "round": 15,
+   "date": "2026-12-06T14:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "shimizu",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1147,
+   "round": 15,
+   "date": "2026-12-06T15:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "fukuoka",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1148,
+   "round": 15,
+   "date": "2026-12-06T16:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "kyoto",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1149,
+   "round": 15,
+   "date": "2026-12-06T17:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "okayama",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1150,
+   "round": 15,
+   "date": "2026-12-06T18:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "cerezo",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1151,
+   "round": 16,
+   "date": "2026-12-12T14:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "kashima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1152,
+   "round": 16,
+   "date": "2026-12-12T15:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "chiba",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1153,
+   "round": 16,
+   "date": "2026-12-12T16:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1154,
+   "round": 16,
+   "date": "2026-12-12T17:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "mito",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1155,
+   "round": 16,
+   "date": "2026-12-12T18:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "kawasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1156,
+   "round": 16,
+   "date": "2026-12-13T14:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "fukuoka",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1157,
+   "round": 16,
+   "date": "2026-12-13T15:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "shimizu",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1158,
+   "round": 16,
+   "date": "2026-12-13T16:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "okayama",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1159,
+   "round": 16,
+   "date": "2026-12-13T17:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "kyoto",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1160,
+   "round": 16,
+   "date": "2026-12-13T18:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "cerezo",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1161,
+   "round": 17,
+   "date": "2026-12-19T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "chiba",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1162,
+   "round": 17,
+   "date": "2026-12-19T15:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1163,
+   "round": 17,
+   "date": "2026-12-19T16:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "mito",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1164,
+   "round": 17,
+   "date": "2026-12-19T17:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1165,
+   "round": 17,
+   "date": "2026-12-19T18:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "fukuoka",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1166,
+   "round": 17,
+   "date": "2026-12-20T14:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "kawasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1167,
+   "round": 17,
+   "date": "2026-12-20T15:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "okayama",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1168,
+   "round": 17,
+   "date": "2026-12-20T16:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "shimizu",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1169,
+   "round": 17,
+   "date": "2026-12-20T17:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "cerezo",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1170,
+   "round": 17,
+   "date": "2026-12-20T18:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "kyoto",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1171,
+   "round": 18,
+   "date": "2026-12-26T14:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "kashima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1172,
+   "round": 18,
+   "date": "2026-12-26T15:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "mito",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1173,
+   "round": 18,
+   "date": "2026-12-26T16:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1174,
+   "round": 18,
+   "date": "2026-12-26T17:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "fukuoka",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1175,
+   "round": 18,
+   "date": "2026-12-26T18:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1176,
+   "round": 18,
+   "date": "2026-12-27T14:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "okayama",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1177,
+   "round": 18,
+   "date": "2026-12-27T15:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "kawasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1178,
+   "round": 18,
+   "date": "2026-12-27T16:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "cerezo",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1179,
+   "round": 18,
+   "date": "2026-12-27T17:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "shimizu",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1180,
+   "round": 18,
+   "date": "2026-12-27T18:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "kyoto",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1181,
+   "round": 19,
+   "date": "2027-01-02T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "mito",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1182,
+   "round": 19,
+   "date": "2027-01-02T15:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1183,
+   "round": 19,
+   "date": "2027-01-02T16:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "fukuoka",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1184,
+   "round": 19,
+   "date": "2027-01-02T17:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1185,
+   "round": 19,
+   "date": "2027-01-02T18:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "okayama",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1186,
+   "round": 19,
+   "date": "2027-01-03T14:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1187,
+   "round": 19,
+   "date": "2027-01-03T15:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "cerezo",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1188,
+   "round": 19,
+   "date": "2027-01-03T16:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "kawasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1189,
+   "round": 19,
+   "date": "2027-01-03T17:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "kyoto",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1190,
+   "round": 19,
+   "date": "2027-01-03T18:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "shimizu",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1191,
+   "round": 20,
+   "date": "2027-01-09T14:00:00+09:00",
+   "home_id": "nagasaki",
+   "away_id": "kashima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1192,
+   "round": 20,
+   "date": "2027-01-09T15:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "fukuoka",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1193,
+   "round": 20,
+   "date": "2027-01-09T16:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1194,
+   "round": 20,
+   "date": "2027-01-09T17:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "okayama",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1195,
+   "round": 20,
+   "date": "2027-01-09T18:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1196,
+   "round": 20,
+   "date": "2027-01-10T14:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "cerezo",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1197,
+   "round": 20,
+   "date": "2027-01-10T15:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1198,
+   "round": 20,
+   "date": "2027-01-10T16:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "kyoto",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1199,
+   "round": 20,
+   "date": "2027-01-10T17:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "kawasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1200,
+   "round": 20,
+   "date": "2027-01-10T18:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "shimizu",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1201,
+   "round": 21,
+   "date": "2027-01-16T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "fukuoka",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1202,
+   "round": 21,
+   "date": "2027-01-16T15:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "nagasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1203,
+   "round": 21,
+   "date": "2027-01-16T16:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "okayama",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1204,
+   "round": 21,
+   "date": "2027-01-16T17:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1205,
+   "round": 21,
+   "date": "2027-01-16T18:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "cerezo",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1206,
+   "round": 21,
+   "date": "2027-01-17T14:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1207,
+   "round": 21,
+   "date": "2027-01-17T15:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "kyoto",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1208,
+   "round": 21,
+   "date": "2027-01-17T16:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1209,
+   "round": 21,
+   "date": "2027-01-17T17:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "shimizu",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1210,
+   "round": 21,
+   "date": "2027-01-17T18:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "kawasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1211,
+   "round": 22,
+   "date": "2027-01-23T14:00:00+09:00",
+   "home_id": "hiroshima",
+   "away_id": "kashima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1212,
+   "round": 22,
+   "date": "2027-01-23T15:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "okayama",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1213,
+   "round": 22,
+   "date": "2027-01-23T16:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "nagasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1214,
+   "round": 22,
+   "date": "2027-01-23T17:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "cerezo",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1215,
+   "round": 22,
+   "date": "2027-01-23T18:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1216,
+   "round": 22,
+   "date": "2027-01-24T14:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "kyoto",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1217,
+   "round": 22,
+   "date": "2027-01-24T15:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1218,
+   "round": 22,
+   "date": "2027-01-24T16:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "shimizu",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1219,
+   "round": 22,
+   "date": "2027-01-24T17:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1220,
+   "round": 22,
+   "date": "2027-01-24T18:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "kawasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1221,
+   "round": 23,
+   "date": "2027-01-30T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "okayama",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1222,
+   "round": 23,
+   "date": "2027-01-30T15:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "hiroshima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1223,
+   "round": 23,
+   "date": "2027-01-30T16:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "cerezo",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1224,
+   "round": 23,
+   "date": "2027-01-30T17:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "nagasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1225,
+   "round": 23,
+   "date": "2027-01-30T18:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "kyoto",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1226,
+   "round": 23,
+   "date": "2027-01-31T14:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1227,
+   "round": 23,
+   "date": "2027-01-31T15:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "shimizu",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1228,
+   "round": 23,
+   "date": "2027-01-31T16:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1229,
+   "round": 23,
+   "date": "2027-01-31T17:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "kawasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1230,
+   "round": 23,
+   "date": "2027-01-31T18:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1231,
+   "round": 24,
+   "date": "2027-02-06T14:00:00+09:00",
+   "home_id": "vissel",
+   "away_id": "kashima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1232,
+   "round": 24,
+   "date": "2027-02-06T15:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "cerezo",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1233,
+   "round": 24,
+   "date": "2027-02-06T16:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "hiroshima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1234,
+   "round": 24,
+   "date": "2027-02-06T17:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "kyoto",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1235,
+   "round": 24,
+   "date": "2027-02-06T18:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "nagasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1236,
+   "round": 24,
+   "date": "2027-02-07T14:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "shimizu",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1237,
+   "round": 24,
+   "date": "2027-02-07T15:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1238,
+   "round": 24,
+   "date": "2027-02-07T16:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "kawasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1239,
+   "round": 24,
+   "date": "2027-02-07T17:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1240,
+   "round": 24,
+   "date": "2027-02-07T18:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1241,
+   "round": 25,
+   "date": "2027-02-13T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "cerezo",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1242,
+   "round": 25,
+   "date": "2027-02-13T15:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "vissel",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1243,
+   "round": 25,
+   "date": "2027-02-13T16:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "kyoto",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1244,
+   "round": 25,
+   "date": "2027-02-13T17:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "hiroshima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1245,
+   "round": 25,
+   "date": "2027-02-13T18:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "shimizu",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1246,
+   "round": 25,
+   "date": "2027-02-14T14:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "nagasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1247,
+   "round": 25,
+   "date": "2027-02-14T15:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "kawasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1248,
+   "round": 25,
+   "date": "2027-02-14T16:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1249,
+   "round": 25,
+   "date": "2027-02-14T17:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1250,
+   "round": 25,
+   "date": "2027-02-14T18:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1251,
+   "round": 26,
+   "date": "2027-02-20T14:00:00+09:00",
+   "home_id": "gamba",
+   "away_id": "kashima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1252,
+   "round": 26,
+   "date": "2027-02-20T15:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "kyoto",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1253,
+   "round": 26,
+   "date": "2027-02-20T16:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "vissel",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1254,
+   "round": 26,
+   "date": "2027-02-20T17:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "shimizu",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1255,
+   "round": 26,
+   "date": "2027-02-20T18:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "hiroshima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1256,
+   "round": 26,
+   "date": "2027-02-21T14:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "kawasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1257,
+   "round": 26,
+   "date": "2027-02-21T15:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "nagasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1258,
+   "round": 26,
+   "date": "2027-02-21T16:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1259,
+   "round": 26,
+   "date": "2027-02-21T17:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1260,
+   "round": 26,
+   "date": "2027-02-21T18:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1261,
+   "round": 27,
+   "date": "2027-02-27T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "kyoto",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1262,
+   "round": 27,
+   "date": "2027-02-27T15:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "gamba",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1263,
+   "round": 27,
+   "date": "2027-02-27T16:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "shimizu",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1264,
+   "round": 27,
+   "date": "2027-02-27T17:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "vissel",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1265,
+   "round": 27,
+   "date": "2027-02-27T18:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "kawasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1266,
+   "round": 27,
+   "date": "2027-02-28T14:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "hiroshima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1267,
+   "round": 27,
+   "date": "2027-02-28T15:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1268,
+   "round": 27,
+   "date": "2027-02-28T16:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "nagasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1269,
+   "round": 27,
+   "date": "2027-02-28T17:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1270,
+   "round": 27,
+   "date": "2027-02-28T18:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1271,
+   "round": 28,
+   "date": "2027-03-06T14:00:00+09:00",
+   "home_id": "nagoya",
+   "away_id": "kashima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1272,
+   "round": 28,
+   "date": "2027-03-06T15:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "shimizu",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1273,
+   "round": 28,
+   "date": "2027-03-06T16:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "gamba",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1274,
+   "round": 28,
+   "date": "2027-03-06T17:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "kawasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1275,
+   "round": 28,
+   "date": "2027-03-06T18:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "vissel",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1276,
+   "round": 28,
+   "date": "2027-03-07T14:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1277,
+   "round": 28,
+   "date": "2027-03-07T15:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "hiroshima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1278,
+   "round": 28,
+   "date": "2027-03-07T16:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1279,
+   "round": 28,
+   "date": "2027-03-07T17:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "nagasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1280,
+   "round": 28,
+   "date": "2027-03-07T18:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1281,
+   "round": 29,
+   "date": "2027-03-13T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "shimizu",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1282,
+   "round": 29,
+   "date": "2027-03-13T15:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "nagoya",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1283,
+   "round": 29,
+   "date": "2027-03-13T16:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "kawasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1284,
+   "round": 29,
+   "date": "2027-03-13T17:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "gamba",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1285,
+   "round": 29,
+   "date": "2027-03-13T18:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1286,
+   "round": 29,
+   "date": "2027-03-14T14:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "vissel",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1287,
+   "round": 29,
+   "date": "2027-03-14T15:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1288,
+   "round": 29,
+   "date": "2027-03-14T16:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "hiroshima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1289,
+   "round": 29,
+   "date": "2027-03-14T17:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1290,
+   "round": 29,
+   "date": "2027-03-14T18:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "nagasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1291,
+   "round": 30,
+   "date": "2027-03-20T14:00:00+09:00",
+   "home_id": "marinos",
+   "away_id": "kashima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1292,
+   "round": 30,
+   "date": "2027-03-20T15:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "kawasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1293,
+   "round": 30,
+   "date": "2027-03-20T16:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "nagoya",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1294,
+   "round": 30,
+   "date": "2027-03-20T17:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1295,
+   "round": 30,
+   "date": "2027-03-20T18:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "gamba",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1296,
+   "round": 30,
+   "date": "2027-03-21T14:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1297,
+   "round": 30,
+   "date": "2027-03-21T15:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "vissel",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1298,
+   "round": 30,
+   "date": "2027-03-21T16:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1299,
+   "round": 30,
+   "date": "2027-03-21T17:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "hiroshima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1300,
+   "round": 30,
+   "date": "2027-03-21T18:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "nagasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1301,
+   "round": 31,
+   "date": "2027-03-27T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "kawasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1302,
+   "round": 31,
+   "date": "2027-03-27T15:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "marinos",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1303,
+   "round": 31,
+   "date": "2027-03-27T16:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1304,
+   "round": 31,
+   "date": "2027-03-27T17:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "nagoya",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1305,
+   "round": 31,
+   "date": "2027-03-27T18:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1306,
+   "round": 31,
+   "date": "2027-03-28T14:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "gamba",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1307,
+   "round": 31,
+   "date": "2027-03-28T15:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1308,
+   "round": 31,
+   "date": "2027-03-28T16:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "vissel",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1309,
+   "round": 31,
+   "date": "2027-03-28T17:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "nagasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1310,
+   "round": 31,
+   "date": "2027-03-28T18:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "hiroshima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1311,
+   "round": 32,
+   "date": "2027-04-03T14:00:00+09:00",
+   "home_id": "machida",
+   "away_id": "kashima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1312,
+   "round": 32,
+   "date": "2027-04-03T15:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1313,
+   "round": 32,
+   "date": "2027-04-03T16:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "marinos",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1314,
+   "round": 32,
+   "date": "2027-04-03T17:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1315,
+   "round": 32,
+   "date": "2027-04-03T18:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "nagoya",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1316,
+   "round": 32,
+   "date": "2027-04-04T14:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1317,
+   "round": 32,
+   "date": "2027-04-04T15:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "gamba",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1318,
+   "round": 32,
+   "date": "2027-04-04T16:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "nagasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1319,
+   "round": 32,
+   "date": "2027-04-04T17:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "vissel",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1320,
+   "round": 32,
+   "date": "2027-04-04T18:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "hiroshima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1321,
+   "round": 33,
+   "date": "2027-04-10T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "verdy",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1322,
+   "round": 33,
+   "date": "2027-04-10T15:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "machida",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1323,
+   "round": 33,
+   "date": "2027-04-10T16:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1324,
+   "round": 33,
+   "date": "2027-04-10T17:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "marinos",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1325,
+   "round": 33,
+   "date": "2027-04-10T18:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1326,
+   "round": 33,
+   "date": "2027-04-11T14:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "nagoya",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1327,
+   "round": 33,
+   "date": "2027-04-11T15:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "nagasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1328,
+   "round": 33,
+   "date": "2027-04-11T16:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "gamba",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1329,
+   "round": 33,
+   "date": "2027-04-11T17:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "hiroshima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1330,
+   "round": 33,
+   "date": "2027-04-11T18:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "vissel",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1331,
+   "round": 34,
+   "date": "2027-04-17T14:00:00+09:00",
+   "home_id": "fctokyo",
+   "away_id": "kashima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1332,
+   "round": 34,
+   "date": "2027-04-17T15:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1333,
+   "round": 34,
+   "date": "2027-04-17T16:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "machida",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1334,
+   "round": 34,
+   "date": "2027-04-17T17:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1335,
+   "round": 34,
+   "date": "2027-04-17T18:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "marinos",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1336,
+   "round": 34,
+   "date": "2027-04-18T14:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "nagasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1337,
+   "round": 34,
+   "date": "2027-04-18T15:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "nagoya",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1338,
+   "round": 34,
+   "date": "2027-04-18T16:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "hiroshima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1339,
+   "round": 34,
+   "date": "2027-04-18T17:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "gamba",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1340,
+   "round": 34,
+   "date": "2027-04-18T18:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "vissel",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1341,
+   "round": 35,
+   "date": "2027-04-24T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "kashiwa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1342,
+   "round": 35,
+   "date": "2027-04-24T15:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "fctokyo",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1343,
+   "round": 35,
+   "date": "2027-04-24T16:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1344,
+   "round": 35,
+   "date": "2027-04-24T17:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "machida",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1345,
+   "round": 35,
+   "date": "2027-04-24T18:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "nagasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1346,
+   "round": 35,
+   "date": "2027-04-25T14:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "marinos",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1347,
+   "round": 35,
+   "date": "2027-04-25T15:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "hiroshima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1348,
+   "round": 35,
+   "date": "2027-04-25T16:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "nagoya",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1349,
+   "round": 35,
+   "date": "2027-04-25T17:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "vissel",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1350,
+   "round": 35,
+   "date": "2027-04-25T18:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "gamba",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1351,
+   "round": 36,
+   "date": "2027-05-01T14:00:00+09:00",
+   "home_id": "chiba",
+   "away_id": "kashima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1352,
+   "round": 36,
+   "date": "2027-05-01T15:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1353,
+   "round": 36,
+   "date": "2027-05-01T16:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "fctokyo",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1354,
+   "round": 36,
+   "date": "2027-05-01T17:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "nagasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1355,
+   "round": 36,
+   "date": "2027-05-01T18:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "machida",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1356,
+   "round": 36,
+   "date": "2027-05-02T14:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "hiroshima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1357,
+   "round": 36,
+   "date": "2027-05-02T15:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "marinos",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1358,
+   "round": 36,
+   "date": "2027-05-02T16:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "vissel",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1359,
+   "round": 36,
+   "date": "2027-05-02T17:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "nagoya",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1360,
+   "round": 36,
+   "date": "2027-05-02T18:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "gamba",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1361,
+   "round": 37,
+   "date": "2027-05-08T14:00:00+09:00",
+   "home_id": "kashima",
+   "away_id": "urawa",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1362,
+   "round": 37,
+   "date": "2027-05-08T15:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "chiba",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1363,
+   "round": 37,
+   "date": "2027-05-08T16:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "nagasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1364,
+   "round": 37,
+   "date": "2027-05-08T17:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "fctokyo",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1365,
+   "round": 37,
+   "date": "2027-05-08T18:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "hiroshima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1366,
+   "round": 37,
+   "date": "2027-05-09T14:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "machida",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1367,
+   "round": 37,
+   "date": "2027-05-09T15:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "vissel",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1368,
+   "round": 37,
+   "date": "2027-05-09T16:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "marinos",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1369,
+   "round": 37,
+   "date": "2027-05-09T17:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "gamba",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1370,
+   "round": 37,
+   "date": "2027-05-09T18:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "nagoya",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1371,
+   "round": 38,
+   "date": "2027-05-15T14:00:00+09:00",
+   "home_id": "mito",
+   "away_id": "kashima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1372,
+   "round": 38,
+   "date": "2027-05-15T15:00:00+09:00",
+   "home_id": "urawa",
+   "away_id": "nagasaki",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1373,
+   "round": 38,
+   "date": "2027-05-15T16:00:00+09:00",
+   "home_id": "fukuoka",
+   "away_id": "chiba",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1374,
+   "round": 38,
+   "date": "2027-05-15T17:00:00+09:00",
+   "home_id": "kashiwa",
+   "away_id": "hiroshima",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1375,
+   "round": 38,
+   "date": "2027-05-15T18:00:00+09:00",
+   "home_id": "okayama",
+   "away_id": "fctokyo",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1376,
+   "round": 38,
+   "date": "2027-05-16T14:00:00+09:00",
+   "home_id": "verdy",
+   "away_id": "vissel",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1377,
+   "round": 38,
+   "date": "2027-05-16T15:00:00+09:00",
+   "home_id": "cerezo",
+   "away_id": "machida",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1378,
+   "round": 38,
+   "date": "2027-05-16T16:00:00+09:00",
+   "home_id": "kawasaki",
+   "away_id": "gamba",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1379,
+   "round": 38,
+   "date": "2027-05-16T17:00:00+09:00",
+   "home_id": "kyoto",
+   "away_id": "marinos",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  },
+  {
+   "id": 1380,
+   "round": 38,
+   "date": "2027-05-16T18:00:00+09:00",
+   "home_id": "shimizu",
+   "away_id": "nagoya",
+   "status": "NS",
+   "home_goals": null,
+   "away_goals": null
+  }
+ ],
+ "injuries": [
+  {
+   "team_id": "fctokyo",
+   "player": "FW 背番号9",
+   "reason": "太もも",
+   "status": "欠場見込み"
+  },
+  {
+   "team_id": "kashiwa",
+   "player": "DF 背番号4",
+   "reason": "足首",
+   "status": "出場微妙"
+  },
+  {
+   "team_id": "chiba",
+   "player": "MF 背番号8",
+   "reason": "出場停止",
+   "status": "欠場"
+  }
+ ]
+}

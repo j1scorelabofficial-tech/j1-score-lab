@@ -1,0 +1,470 @@
+"""data/predictions.json から、公開用のページ一式を dist/ に書き出す。
+
+ページは事前に HTML として作る（静的サイト）。検索エンジンが中身を読みやすく、表示も速い。
+使い方: python scripts/build.py
+"""
+import html
+import json
+import shutil
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+D = json.loads((ROOT / "data" / "predictions.json").read_text(encoding="utf-8"))
+T = D["teams"]
+SITE = CFG["site_name"]
+WD = "月火水木金土日"
+e = html.escape
+
+
+def dt(iso, with_time=True):
+    d = datetime.fromisoformat(iso)
+    s = f"{d.month}/{d.day}（{WD[d.weekday()]}）"
+    return s + f" {d.hour}:{d.minute:02d}" if with_time else s
+
+
+def pct(x):
+    return f"{round(x * 100)}%"
+
+
+def kit(tid):
+    return f'<span class="kit" aria-hidden="true"><i style="background:{tcol(tid)}"></i></span>'
+
+
+def page(path, title, desc, body, nav="", jsonld=None):
+    depth = path.count("/")
+    up = "../" * depth
+    canonical = CFG["base_url"].rstrip("/") + "/" + path.replace("index.html", "")
+    navs = [("index.html", "今節の予想", "top"), ("standings.html", "順位表", "standings"), ("season.html", "順位予想", "season"),
+            ("results.html", "日程・結果", "results"), ("ranking.html", "データランキング", "ranking")]
+    navhtml = "".join(f'<a href="{up}{h}"{" aria-current=\"page\"" if k == nav else ""}>{t}</a>' for h, t, k in navs)
+    ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
+    note = ""
+    back_js = "if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return false}"
+    is_top = path == "index.html"
+    backbar = "" if is_top else f'<a class="backbar" href="{up}index.html" onclick="{back_js}"><span aria-hidden="true">‹</span>戻る</a>'
+    hdrback = "" if is_top else f'<a class="hdr-back" href="{up}index.html" onclick="{back_js}" aria-label="前のページに戻る">‹</a>'
+    backbottom = "" if is_top else f'<div style="padding:20px 16px 0;display:flex;gap:10px"><a class="btn ghost" href="{up}index.html" onclick="{back_js}" style="flex:1;margin:0">‹ 前のページへ</a><a class="btn ghost" href="{up}index.html" style="flex:1;margin:0">トップへ</a></div>'
+    gsv = f'<meta name="google-site-verification" content="{e(CFG["google_site_verification"])}">' if CFG.get("google_site_verification") else ""
+    doc = f"""<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{SITE}">
+<meta name="theme-color" content="#1D1240">
+{gsv}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{up}assets/style.css">
+{ld}
+</head>
+<body>
+<div class="wrap">
+<header class="hdr">
+{hdrback}<a class="logo" href="{up}index.html"><svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5" fill="#3B2A8C"/><path d="M6 15l4-8 3 5 3-3" stroke="#C6FF3D" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>{SITE}</a>
+<span class="round">J1 第{D['round']}節</span>
+</header>
+<nav class="nav" aria-label="メインメニュー">{navhtml}</nav>
+{note}
+{body}
+{backbottom}
+<footer class="foot">
+<p>データは毎朝6時に自動更新 ・ 最終更新 {dt(D['data_updated_at'])}</p>
+<p>予想は統計モデルによる確率で、結果を保証するものではありません。<a href="{up}about.html">予想の仕組み</a></p>
+<p>© {SITE}</p>
+</footer>
+</div>
+</body>
+</html>
+"""
+    out = DIST / path
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(doc, encoding="utf-8")
+    return path
+
+
+def tcol(tid):
+    """背景に沈まない表示用のチームカラー。暗い色は別の色に替えず、同じ色を明るくして使う。"""
+    def lum(rgb):
+        f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+        r, g, b = (x / 255 for x in rgb)
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+    hx = T[tid]["colors"][0]
+    rgb = [int(hx[i:i + 2], 16) for i in (1, 3, 5)]
+    if max(rgb) - min(rgb) < 24:  # 黒や灰色はクラブらしさが出ないので2色目を使う
+        hx2 = T[tid]["colors"][1]
+        rgb2 = [int(hx2[i:i + 2], 16) for i in (1, 3, 5)]
+        if max(rgb2) - min(rgb2) >= 24:
+            rgb = rgb2
+    t = 0.0
+    while lum([round(c + (255 - c) * t) for c in rgb]) < 0.12 and t < 0.9:
+        t += 0.05
+    return "#" + "".join(f"{round(c + (255 - c) * t):02X}" for c in rgb)
+
+
+def nfs(name):
+    """チーム名が1行に収まるよう、長さに応じて文字サイズを決める。"""
+    n = len(name)
+    return 15 if n <= 7 else 13 if n <= 8 else 12 if n <= 9 else 11
+
+
+def probbar(m):
+    return (f'<div class="probbar" role="img" aria-label="勝ち{pct(m["p_home"])} 引き分け{pct(m["p_draw"])} 負け{pct(m["p_away"])}">'
+            f'<i style="width:{m["p_home"]*100:.1f}%;background:{tcol(m["home"])}"></i><i style="width:{m["p_draw"]*100:.1f}%;background:var(--mid)"></i>'
+            f'<i style="width:{m["p_away"]*100:.1f}%;background:{tcol(m["away"])}"></i></div>')
+
+
+def versus(m, up=""):
+    h, a = T[m["home"]], T[m["away"]]
+    return f"""<div class="versus">
+<a class="team" href="{up}team/{h['id']}.html" style="--tc:{tcol(h['id'])}"><div class="name" style="font-size:{nfs(h['name'])}px">{e(h['name'])}</div><div class="meta">ホーム ・ {h['rank']}位</div></a>
+<p class="n big-score">{m['score'][0]}<span>–</span>{m['score'][1]}</p>
+<a class="team" href="{up}team/{a['id']}.html" style="--tc:{tcol(a['id'])}"><div class="name" style="font-size:{nfs(a['name'])}px">{e(a['name'])}</div><div class="meta">アウェイ ・ {a['rank']}位</div></a>
+</div>
+{probbar(m)}
+<div class="problabels"><span>{e(h['short'])}の勝ち <b class="n">{pct(m['p_home'])}</b></span><span>引き分け <b class="n">{pct(m['p_draw'])}</b></span><span>{e(a['short'])}の勝ち <b class="n">{pct(m['p_away'])}</b></span></div>"""
+
+
+def chips(m):
+    if not m["buffs"]:
+        return ""
+    return '<div class="chips">' + "".join(
+        f'<span class="chip {"plus" if b["plus"] else "minus"}">{"有利" if b["plus"] else "不利"} {e(b["t"])}</span>' for b in m["buffs"]) + "</div>"
+
+
+def match_title(m):
+    return f'{T[m["home"]]["short"]} vs {T[m["away"]]["short"]}'
+
+
+# ---------- トップ ----------
+RANK_DESC = {"S": "今節もっとも根拠がそろった試合", "A": "根拠がそろった試合", "B": "やや傾きがある試合", "C": "どちらに転ぶか読みにくい試合"}
+
+
+def side_of(m):
+    return max((m["p_home"], "H"), (m["p_draw"], "D"), (m["p_away"], "A"))[1]
+
+
+def match_card_labeled(m, up=""):
+    h, a = T[m["home"]], T[m["away"]]
+    sd = side_of(m)
+    dim_h = " dim" if sd == "A" else ""
+    dim_a = " dim" if sd == "H" else ""
+    verdict = {"H": f"{e(h['short'])}の勝ち", "D": "引き分け", "A": f"{e(a['short'])}の勝ち"}[sd]
+    prob = {"H": m["p_home"], "D": m["p_draw"], "A": m["p_away"]}[sd]
+    segs = [("H", m["p_home"], f"{e(h['short'])}の勝ち"), ("D", m["p_draw"], "引き分け"), ("A", m["p_away"], f"{e(a['short'])}の勝ち")]
+    bar = "".join(f'<i style="width:{p*100:.1f}%;background:{"var(--acc)" if k == sd else "var(--mid)"}"></i>' for k, p, _ in segs)
+    lg = "".join(f'<span{" class=on" if k == sd else ""}>{t} {pct(p)}</span>' for k, p, t in segs)
+    return f"""<a class="mcard" href="{up}match/{m['id']}.html">
+<div class="when">{dt(m['date'])} ・ {e(h['stadium'])}</div>
+<div class="tm"><div>
+<div class="t{dim_h}"><i class="k" style="background:{h['colors'][0]}"></i><b>{e(h['name'])}</b><span class="tag">ホーム</span></div>
+<div class="t{dim_a}"><i class="k" style="background:{a['colors'][0]}"></i><b>{e(a['name'])}</b><span class="tag">アウェイ</span></div></div>
+<div><div class="g n{dim_h}">{m['score'][0]}</div><div class="g n{dim_a}">{m['score'][1]}</div></div></div>
+<div class="verdict"><span>予想：<b>{verdict}</b></span><span class="pc">この結果になる確率 <b class="n">{pct(prob)}</b></span></div>
+<div class="bar3" role="img" aria-label="{' '.join(f'{t}{pct(p)}' for _, p, t in segs)}">{bar}</div>
+<div class="lg">{lg}</div>
+</a>"""
+
+
+def match_card(m, up=""):
+    h, a = T[m["home"]], T[m["away"]]
+    ch, ca = tcol(h["id"]), tcol(a["id"])
+    return f"""<div class="match-card" style="--ch:{ch};--ca:{ca}">
+<div class="top"><span class="rank rank-{m['rank']}">{m['rank']}</span><span>{e(h['stadium'])}</span><span class="when">{dt(m['date'])}</span></div>
+<div class="teams"><a class="tn" href="{up}team/{h['id']}.html" style="font-size:{nfs(h['name'])}px">{e(h['name'])}</a><span class="n sc">{m['score'][0]}<span>–</span>{m['score'][1]}</span><a class="tn" href="{up}team/{a['id']}.html" style="font-size:{nfs(a['name'])}px">{e(a['name'])}</a></div>
+{probbar(m)}
+<div class="problabels"><span>{e(h['short'])} <b class="n">{pct(m['p_home'])}</b></span><span>分け <b class="n">{pct(m['p_draw'])}</b></span><span>{e(a['short'])} <b class="n">{pct(m['p_away'])}</b></span></div>
+<a class="btn btn-sm" href="{up}match/{m['id']}.html">予想の根拠を見る<span aria-hidden="true">→</span></a>
+</div>"""
+
+
+def grouped_cards(ms, up=""):
+    out = []
+    for r in "SABC":
+        g = [m for m in ms if m["rank"] == r]
+        if g:
+            out.append(f'<div class="gh"><span class="rank rank-{r}">{r}</span>{r}ランク<small>{RANK_DESC[r]} ・ {len(g)}試合</small></div>' + "".join(match_card_labeled(m, up) for m in g))
+    return "".join(out)
+
+
+def build_index():
+    ms = D["matches"]
+    top = ms[0]
+    cards = "".join(match_card(m) for m in ms[1:])
+    rank_of_team = {x["id"]: x["rank"] for x in D["standings"]}
+    goals = max(ms, key=lambda m: m["xg"][0] + m["xg"][1])
+    draw = max(ms, key=lambda m: m["p_draw"])
+    def upset(m):
+        under = m["home"] if rank_of_team[m["home"]] > rank_of_team[m["away"]] else m["away"]
+        return (m["p_home"] if under == m["home"] else m["p_away"]), under
+    up_m = max(ms, key=lambda m: upset(m)[0])
+    up_p, up_t = upset(up_m)
+    def hl(label, m, value, note_):
+        return (f'<a class="hl" href="match/{m["id"]}.html"><span class="hl-k">{label}</span>'
+                f'<span class="hl-m">{e(T[m["home"]]["short"])} vs {e(T[m["away"]]["short"])}</span>'
+                f'<span class="hl-v"><b class="n">{value}</b><small>{note_}</small></span></a>')
+    highlights = (hl("ゴールが一番多そう", goals, f'{goals["xg"][0] + goals["xg"][1]:.1f}', "予想される合計得点")
+                  + hl("引き分けになりやすい", draw, pct(draw["p_draw"]), "引き分けの確率")
+                  + hl("番狂わせが起きそう", up_m, pct(up_p), f'{T[up_t]["short"]}（{rank_of_team[up_t]}位）が勝つ確率'))
+    injs = [i for m in ms for i in m["injuries"]]
+    seen = set(); inj_rows = ""
+    for i in injs:
+        k = (i["team_id"], i["player"])
+        if k in seen: continue
+        seen.add(k)
+        inj_rows += f'<div class="row">{kit(i["team_id"])}<span style="flex:1;font-size:13px"><b>{e(T[i["team_id"]]["short"])}</b> {e(i["player"])}（{e(i["reason"])}）</span><span class="sub" style="font-size:12px">{e(i["status"])}</span></div>'
+    inj_block = f'<section class="panel"><h2>今節の欠場・出場微妙</h2><p class="lead">予想にも反映しています</p>{inj_rows}</section>' if inj_rows else ""
+    body = f"""<main>
+<section class="hero" aria-labelledby="hero-t" style="--ch:{tcol(top['home'])};--ca:{tcol(top['away'])}">
+<div class="hero-head"><span class="rank rank-{top['rank']}">{top['rank']}</span><div><b id="hero-t">{top['rank']}ランク予想</b><small>今節もっとも根拠がそろった試合 ・ {dt(top['date'])}</small></div></div>
+{versus(top)}
+{chips(top)}
+<a class="btn" href="match/{top['id']}.html">予想の根拠を見る<span aria-hidden="true">→</span></a>
+</section>
+<div class="list-head"><div><h1>J1 第{D['round']}節 全試合のスコア予想</h1><p>自信度の高い順 ・ チーム名をタップでチームのデータへ</p></div><a class="more-link" href="about.html">予想の仕組み ›</a></div>
+<div class="cards">{cards}</div>
+<section class="panel" style="margin-top:22px"><h2>今節の見どころ</h2><p class="lead">今節の予想データから</p>{highlights}</section>
+{inj_block}
+</main>"""
+    page("index.html", f"J1リーグ 第{D['round']}節 スコア予想とデータ｜{SITE}",
+         f"J1第{D['round']}節の全{len(ms)}試合のスコア予想と勝敗確率。今節の見どころや欠場者、得点力・守備力など予想の根拠データも掲載。", body, "top",
+         {"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": CFG["base_url"]})
+
+
+# ---------- 試合詳細 ----------
+def build_match(m):
+    h, a = T[m["home"]], T[m["away"]]
+    pts = "".join(f'<div class="row" style="align-items:flex-start;padding:8px 0"><span class="n" style="color:var(--acc)">{i:02d}</span><span>{e(t)}</span></div>' for i, t in enumerate(m["points"], 1))
+    mx = max(s["p"] for s in m["top_scores"])
+    color = {"H": "var(--bar)", "D": "var(--mid)", "A": "var(--neg)"}
+    odds = "".join(f'<div class="odds"><span class="n" style="font-size:16px">{s["s"]}</span><div class="bar"><i style="width:{s["p"]/mx*100:.0f}%;background:{color[s["side"]]}"></i></div><span class="n" style="text-align:right">{pct(s["p"])}</span></div>' for s in m["top_scores"])
+    ha, aa = m["abilities"]
+    pairs = [(ha[0], aa[0], "得点力"), (ha[1], aa[1], "守備力"), (ha[2], aa[2], "直近の調子"), (ha[3], aa[4], "会場別の強さ")]
+    ab = "".join(f'<div class="vs-stat"><span class="n a">{x["v"]}</span><div class="l"><i style="width:{x["v"]}%"></i></div><span class="k">{k}</span><div class="r"><i style="width:{y["v"]}%"></i></div><span class="n b">{y["v"]}</span></div>' for x, y, k in pairs)
+    form = lambda t: "".join(f'<div class="li"><span><span class="res res-{g["res"]}" style="margin-right:8px">{g["res_ja"]}</span>vs {e(T[g["opp"]]["short"])}（{"H" if g["venue"] == "home" else "A"}）</span><span class="n" style="font-size:15px;color:var(--ink)">{g["gf"]}–{g["ga"]}</span></div>' for g in t["last5"])
+    rec = lambda r: f"{r[0]}勝{r[1]}分{r[2]}敗"
+    h2h = "".join(f'<div class="li"><span>{x["date"].replace("-", "/")} {e(T[x["home"]]["short"])} {x["hg"]}–{x["ag"]} {e(T[x["away"]]["short"])}</span><span>{"ホーム" if x["home"] == m["home"] else "アウェイ"}</span></div>' for x in m["h2h"]) or '<p class="sub" style="font-size:13px;margin:0">今季の対戦はまだありません</p>'
+    inj = "".join(f'<div class="li"><span>{e(T[i["team_id"]]["short"])} {e(i["player"])}（{e(i["reason"])}）</span><span>{e(i["status"])}</span></div>' for i in m["injuries"]) or '<p class="sub" style="font-size:13px;margin:0">登録されている怪我人はいません</p>'
+    body = f"""<main>
+<section class="hero">
+<div class="hero-head"><span class="rank rank-{m['rank']}">{m['rank']}</span><div><b>{m['rank']}ランク予想</b><small>J1 第{m['round']}節 ・ {dt(m['date'])} ・ {e(h['stadium'])}</small></div></div>
+<h1 class="sub" style="font-size:12px;font-weight:400;margin-top:12px">{e(h['name'])} vs {e(a['name'])} のスコア予想</h1>
+{versus(m, '../')}
+{chips(m)}
+</section>
+<section class="panel"><h2>予想のポイント</h2>{pts}</section>
+<section class="panel"><h2>スコア別の確率</h2><p class="lead">期待得点 {e(h['short'])} <span class="n">{m['xg'][0]}</span> ・ {e(a['short'])} <span class="n">{m['xg'][1]}</span></p>{odds}</section>
+<section class="panel"><h2>予想の根拠</h2><p class="lead">タップで開閉 ・ 左＝{e(h['short'])} 右＝{e(a['short'])} ・ <a href="../about.html" style="color:var(--acc)">予想の仕組み ›</a></p>
+<details class="acc" open><summary>能力値の比較<span class="hint">リーグ平均＝50</span></summary><div class="body">{ab}</div></details>
+<details class="acc" open><summary>直近5試合<span class="hint">{e(h['short'])}</span></summary><div class="body">{form(h)}</div></details>
+<details class="acc"><summary>直近5試合<span class="hint">{e(a['short'])}</span></summary><div class="body">{form(a)}</div></details>
+<details class="acc"><summary>ホーム／アウェイ別</summary><div class="body"><div class="li"><span>{e(h['short'])}（ホーム）</span><span>{rec(h['home'])}</span></div><div class="li"><span>{e(a['short'])}（アウェイ）</span><span>{rec(a['away'])}</span></div></div></details>
+<details class="acc"><summary>今季の対戦成績</summary><div class="body">{h2h}</div></details>
+<details class="acc"><summary>怪我人・出場停止<span class="hint">{len(m['injuries'])}名</span></summary><div class="body">{inj}</div></details>
+</section>
+</main>"""
+    ld = {"@context": "https://schema.org", "@type": "SportsEvent", "name": f"{h['name']} vs {a['name']}",
+          "startDate": m["date"], "location": {"@type": "Place", "name": h["stadium"]},
+          "homeTeam": {"@type": "SportsTeam", "name": h["name"]}, "awayTeam": {"@type": "SportsTeam", "name": a["name"]}}
+    page(f"match/{m['id']}.html", f"{h['name']} vs {a['name']} スコア予想（J1第{m['round']}節）｜{SITE}",
+         f"{dt(m['date'])} {h['name']}対{a['name']}の予想スコアは{m['score'][0]}-{m['score'][1]}。{h['short']}の勝利確率{pct(m['p_home'])}。根拠データ付き。", body, "top", ld)
+
+
+# ---------- チーム ----------
+def build_team(t):
+    nxt = next((m for m in D["matches"] if t["id"] in (m["home"], m["away"])), None)
+    nx = ""
+    if nxt:
+        opp = T[nxt["away"] if nxt["home"] == t["id"] else nxt["home"]]
+        home = nxt["home"] == t["id"]
+        sc = nxt["score"] if home else nxt["score"][::-1]
+        nx = f'<a class="panel" href="../match/{nxt["id"]}.html" style="display:block;border-left:4px solid {t["colors"][0]}"><p class="sub" style="margin:0;font-size:12px">次の試合 ・ {dt(nxt["date"])} {"ホーム" if home else "アウェイ"}</p><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">vs {e(opp["name"])}</b><span class="sub" style="font-size:12px">予想 <b class="n" style="font-size:22px;color:var(--ink)">{sc[0]}–{sc[1]}</b></span></div></a>'
+    stats = "".join(f'<div class="stat"><span style="font-size:13px">{x["k"]}</span><div class="gauge"><i style="width:{x["v"]}%;background:{t["colors"][0] if t["colors"][0] not in ("#262626", "#111111") else "var(--bar)"}"></i></div><span class="n" style="text-align:right;font-size:16px">{x["v"]}</span></div>' for x in t["abilities"])
+    mx = max([g["gf"] for g in t["goals_by_round"]] + [1])
+    bars = "".join(f'<div><span class="n">{g["gf"]}</span><i style="height:{max(3, g["gf"]/mx*76):.0f}px;background:var(--bar);opacity:{1 if i == len(t["goals_by_round"]) - 1 else .55}"></i></div>' for i, g in enumerate(t["goals_by_round"]))
+    last5 = "".join(f'<div class="row"><span class="res res-{g["res"]}">{g["res_ja"]}</span><span style="flex:1;font-size:13px">第{g["round"]}節 vs {e(T[g["opp"]]["name"])}（{"H" if g["venue"] == "home" else "A"}）</span><span class="n" style="font-size:16px">{g["gf"]}–{g["ga"]}</span></div>' for g in t["last5"])
+    body = f"""<main>
+<section class="team-hero" style="background:{t['colors'][0]}">
+<p style="margin:0;font-size:12px;opacity:.85;position:relative">ホーム：{e(t['stadium'])}</p>
+<h1>{e(t['name'])}</h1>
+<div class="stats"><div><b class="n">{t['rank']}<span style="font-size:14px">位</span></b><small>順位</small></div><div><b class="n">{t['Pts']}</b><small>勝点</small></div><div><b class="n">{t['W']}-{t['D']}-{t['L']}</b><small>勝-分-敗</small></div><div><b class="n">{t['GF']}-{t['GA']}</b><small>得点-失点</small></div></div>
+</section>
+{nx}
+<section class="panel"><h2>能力値</h2><p class="lead">リーグ平均＝50</p>{stats}</section>
+<section class="panel"><h2>節ごとの得点</h2><p class="lead">直近10試合</p><div class="bars">{bars}</div></section>
+<section class="panel"><h2>直近5試合</h2>{last5}</section>
+<section class="panel"><h2>ホーム／アウェイ</h2><div class="li"><span>ホーム</span><span>{t['home'][0]}勝{t['home'][1]}分{t['home'][2]}敗</span></div><div class="li"><span>アウェイ</span><span>{t['away'][0]}勝{t['away'][1]}分{t['away'][2]}敗</span></div></section>
+</main>"""
+    page(f"team/{t['id']}.html", f"{t['name']} 成績・データと次節の予想｜{SITE}",
+         f"{t['name']}の今季成績（{t['rank']}位・勝点{t['Pts']}）、得点力・守備力などの能力値、直近5試合と次の試合のスコア予想。", body, "ranking",
+         {"@context": "https://schema.org", "@type": "SportsTeam", "name": t["name"], "sport": "Soccer"})
+
+
+def build_ranking():
+    def ppg(r):
+        n = sum(r)
+        return (3 * r[0] + r[1]) / n if n else 0
+    cats = [
+        ("attack", "得点", "1試合平均得点", "1試合あたりに取った得点の平均。多いほど攻撃力が高い", lambda t: t["GF"] / max(1, t["P"]), True, "{:.2f}", "点"),
+        ("defense", "失点", "1試合平均失点", "1試合あたりに取られた失点の平均。少ないほど守備が堅い", lambda t: t["GA"] / max(1, t["P"]), False, "{:.2f}", "点"),
+        ("form", "調子", "直近5試合の勝点", "最近5試合で取った勝点の合計（満点は15点）", lambda t: sum({"W": 3, "D": 1, "L": 0}[g["res"]] for g in t["last5"]), True, "{:.0f}", "点"),
+        ("home", "ホーム", "ホームでの1試合平均勝点", "ホームゲームで1試合あたりに取った勝点（満点は3点）", lambda t: ppg(t["home"]), True, "{:.2f}", "点"),
+        ("away", "アウェイ", "アウェイでの1試合平均勝点", "アウェイゲームで1試合あたりに取った勝点（満点は3点）", lambda t: ppg(t["away"]), True, "{:.2f}", "点"),
+    ]
+    toc = "".join(f'<a href="#{c[0]}">{c[1]}</a>' for c in cats)
+    secs = []
+    for cid, short, title, desc, fn, high, fmt, unit in cats:
+        vals = {t["id"]: fn(t) for t in T.values()}
+        ranked = sorted(T.values(), key=lambda t: -vals[t["id"]] if high else vals[t["id"]])
+        hi, lo = max(vals.values()), min(vals.values())
+        width = lambda v: (v / hi * 100 if hi else 0) if high else (lo / v * 100 if v else 100)
+        row = lambda i, t: (f'<a class="rk" href="team/{t["id"]}.html"><span class="n no{" top" if i <= 3 else ""}">{i}</span>{kit(t["id"])}<span class="nm">{e(t["name"])}</span>'
+                            f'<div class="gauge"><i style="width:{width(vals[t["id"]]):.0f}%"></i></div><span class="n v">{fmt.format(vals[t["id"]])}<small class="u">{unit}</small></span></a>')
+        rows = "".join(row(i, t) for i, t in enumerate(ranked[:10], 1))
+        if len(ranked) > 10:
+            rows += '<details class="more"><summary>11位以下を見る</summary>' + "".join(row(i, t) for i, t in enumerate(ranked[10:], 11)) + "</details>"
+        secs.append(f'<section class="panel" id="{cid}"><h2>{title}ランキング</h2><p class="lead">{desc}</p>{rows}</section>')
+    gf = sorted(T.values(), key=lambda t: -t["GF"])[:5]
+    ga = sorted(T.values(), key=lambda t: t["GA"])[:5]
+    mini = lambda lst, key, unit: "".join(f'<a class="row" href="team/{t["id"]}.html"><span class="n" style="width:20px;color:var(--sub)">{i}</span>{kit(t["id"])}<span style="flex:1;font-weight:700;font-size:13px">{e(t["short"])}</span><span class="n" style="font-size:16px">{t[key]}</span><span class="sub" style="font-size:11px">{unit}</span></a>' for i, t in enumerate(lst, 1))
+    body = f"""<main>
+<div class="about-hero"><h1>J1 チーム別データランキング</h1><p>今季の成績を項目ごとにランキング。第{D['round']-1}節終了時点。</p></div>
+<nav class="toc" aria-label="ランキングの種類">{toc}<a href="#goals">総得点・総失点</a></nav>
+{''.join(secs)}
+<section class="panel" id="goals"><h2>総得点・総失点</h2><p class="lead">今季の合計 ・ 総得点の多いトップ5</p>{mini(gf, "GF", "点")}<p class="lead" style="margin-top:14px">総失点の少ないトップ5</p>{mini(ga, "GA", "失点")}</section>
+</main>"""
+    page("ranking.html", f"J1 チーム別データランキング（平均得点・失点・勝点）｜{SITE}",
+         "J1全チームの1試合平均得点・平均失点、直近5試合の勝点、ホーム/アウェイの平均勝点をランキングで比較。", body, "ranking")
+
+
+def build_standings():
+    rows = "".join(f'<tr><td class="n">{s["rank"]}</td><td><a href="team/{s["id"]}.html" style="display:flex;align-items:center;gap:6px">{kit(s["id"])}<b>{e(T[s["id"]]["short"])}</b></a></td><td class="n">{s["P"]}</td><td class="n">{s["W"]}</td><td class="n">{s["D"]}</td><td class="n">{s["L"]}</td><td class="n">{s["GF"]}</td><td class="n">{s["GA"]}</td><td class="n">{(lambda d: "±0" if d == 0 else f"{d:+d}")(s["GF"]-s["GA"])}</td><td class="n" style="color:var(--acc)">{s["Pts"]}</td></tr>' for s in D["standings"])
+    body = f'<main><section class="panel"><h1 style="font-size:16px">J1リーグ 順位表</h1><p class="lead">{D["season"]}シーズン ・ 第{D["round"]-1}節終了時点</p><div style="overflow-x:auto"><table class="std"><thead><tr><th>順</th><th>チーム</th><th>試</th><th>勝</th><th>分</th><th>敗</th><th>得</th><th>失</th><th>差</th><th>点</th></tr></thead><tbody>{rows}</tbody></table></div></section></main>'
+    page("standings.html", f"J1リーグ 順位表（第{D['round']-1}節終了時点）｜{SITE}", "J1リーグの最新順位表。勝点・得点・失点・得失点差と各チームのデータページへのリンク。", body, "standings")
+
+
+def build_about():
+    m = D["matches"][0]
+    h, a = T[m["home"]], T[m["away"]]
+    flow = "".join(f'<div class="st"><b class="n">{i}</b><div><strong>{t}</strong><span>{d}</span></div></div>' for i, (t, d) in enumerate([
+        ("試合記録を集める", "J1全試合の得点・失点と、怪我人の情報を毎朝取得"),
+        ("チームの強さを数字にする", "攻撃力と守備力を、リーグ平均と比べて計算（最近の試合ほど重視）"),
+        ("期待得点を出す", "自分の攻撃力と相手の守備力から、何点取りそうかを計算"),
+        ("スコアの確率を出す", "期待得点から各スコアの確率を出し、勝ち・分け・負けの確率と予想スコアを決定")], 1))
+    body = f"""<main>
+<div class="about-hero"><h1>予想の仕組み</h1><p>人の勘は入れず、試合記録だけを使った統計モデルで、毎朝すべての試合を計算し直しています。</p>
+<div class="flow">{flow}</div></div>
+<section class="panel"><h2>たとえば今節のSランク予想</h2>
+<p style="margin:0;font-size:13px">{e(h['short'])}の期待得点は <b class="n">{m['xg'][0]}</b>、{e(a['short'])}は <b class="n">{m['xg'][1]}</b>。ここから計算すると、{e(h['short'])}の勝ち <b class="n">{pct(m['p_home'])}</b> ・ 引き分け <b class="n">{pct(m['p_draw'])}</b> ・ {e(a['short'])}の勝ち <b class="n">{pct(m['p_away'])}</b> となり、予想スコアは <b class="n" style="color:var(--acc)">{m['score'][0]}–{m['score'][1]}</b> です。</p>
+<a class="btn" href="match/{m['id']}.html">この試合の根拠を見る<span aria-hidden="true">→</span></a></section>
+<section class="panel rank-tbl"><h2>ランクの決め方</h2>
+<div class="row"><span class="rank rank-S">S</span><b>今節で一番確率が高い試合</b><span>50%以上</span></div>
+<div class="row"><span class="rank rank-A">A</span><b>かなり根拠がそろった試合</b><span>58%以上</span></div>
+<div class="row"><span class="rank rank-B">B</span><b>やや傾きがある試合</b><span>46%以上</span></div>
+<div class="row"><span class="rank rank-C">C</span><b>読みにくい試合</b><span>46%未満</span></div>
+<p class="sub" style="font-size:12px;margin:8px 0 0">勝ち・分け・負けのうち一番高い確率で決めています。</p></section>
+<p class="sample-note">予想は確率であり、結果を保証するものではありません。</p>
+</main>"""
+    page("about.html", f"予想の仕組み｜{SITE}", "J1スコア予想ラボの予想方法。攻撃力・守備力から期待得点を出し、スコアの確率を計算する統計モデルをかんたんに解説。", body, "")
+
+
+def build_season():
+    sim = D["simulation"]
+    rows_ = sorted(sim["teams"].items(), key=lambda x: (x[1]["exp_rank"]))
+    def cell(p, color):
+        a = min(1, p * 1.6)
+        ink = "color:#1C1B22;" if a * 0.85 >= 0.45 else ""
+        return f'<span class="pc" style="{ink}background:color-mix(in srgb, {color} {a*85:.0f}%, transparent)">{p*100:.0f}%</span>' if p >= 0.005 else '<span class="pc sub">—</span>'
+    rows = "".join(f'<a class="sim" href="team/{t}.html"><span class="n sub">{i}</span><span class="nm">{kit(t)}<span>{e(T[t]["short"])}</span></span>{cell(v["p_title"], "var(--acc)")}{cell(v["p_releg"], "var(--neg)")}<span class="n pts">{v["exp_pts"]:.0f}</span></a>' for i, (t, v) in enumerate(rows_, 1))
+    def span(dist, lo=0.1, hi=0.9):
+        acc, a_, b_ = 0, None, None
+        for i, p in enumerate(dist, 1):
+            acc += p
+            if a_ is None and acc >= lo: a_ = i
+            if b_ is None and acc >= hi: b_ = i
+        return a_, b_
+    N = len(rows_)
+    rng = ""
+    for t, v in rows_:
+        a_, b_ = span(v["dist"])
+        left, width = (a_ - 1) / N * 100, (b_ - a_ + 1) / N * 100
+        rng += (f'<a class="rng" href="team/{t}.html"><span class="nm">{kit(t)}<span>{e(T[t]["short"])}</span></span>'
+                f'<span class="track"><i class="zone" style="left:{(N-3)/N*100:.1f}%;width:{3/N*100:.1f}%"></i><i class="band" style="left:{left:.1f}%;width:{width:.1f}%;background:{tcol(t)}"></i></span>'
+                f'<span class="n rv">{a_}〜{b_}位</span></a>')
+    body = f"""<main>
+<div class="about-hero"><h1>J1 順位予想（優勝・降格の確率）</h1><p>残り{sim['remaining']}試合を{sim['runs']:,}回シミュレーションした結果です。第{D['round']-1}節終了時点、毎朝更新。</p></div>
+<section class="panel"><div class="sim head"><span></span><span>予想順位</span><span class="head-r">優勝する<br>確率</span><span class="head-r">降格する<br>確率</span><span class="head-r">予想<br>勝点</span></div>{rows}
+<p class="sub" style="font-size:12px;margin:10px 0 0">シーズン終了時に1位になる確率と、下位{sim['relegation']}チーム（J2降格）に入る確率です。「—」は0.5%未満。</p></section>
+<section class="panel"><h2>最終順位の予想範囲</h2><p class="lead">8割の確率でこの順位の範囲に入る見込み ・ 右端の赤い帯は降格圏</p>
+<div class="rng rng-h"><span></span><span class="track-h"><span>1位</span><span>10位</span><span>20位</span></span><span></span></div>{rng}</section>
+</main>"""
+    page("season.html", f"J1 順位予想 優勝・降格の確率（第{D['round']-1}節終了時点）｜{SITE}",
+         "J1リーグの残り試合を1万回シミュレーションし、各チームの優勝確率・上位確率・降格確率と予想勝点を算出。毎朝更新。", body, "season")
+
+
+def build_results():
+    rd = D["rounds"]
+    cur, prev = D["round"], D["round"] - 1
+    pred = {m["id"]: m for m in D["matches"]}
+    def fx(x):
+        if x["status"] == "FT":
+            mid = f'<span class="m">{x["hg"]}–{x["ag"]}<small>終了</small></span>'
+        elif x["id"] in pred:
+            p = pred[x["id"]]["score"]
+            mid = f'<span class="m pred">{p[0]}–{p[1]}<small>予想</small></span>'
+        else:
+            mid = f'<span class="m" style="font-size:13px">{dt(x["date"]).split(" ")[-1]}<small>{dt(x["date"], False)}</small></span>'
+        inner = f'<span class="h">{e(T[x["home"]]["short"])}{kit(x["home"])}</span>{mid}<span class="a">{kit(x["away"])}{e(T[x["away"]]["short"])}</span>'
+        return f'<a class="fx" href="match/{x["id"]}.html">{inner}</a>' if x["id"] in pred else f'<div class="fx">{inner}</div>'
+    def rlist(r):
+        head = '<div class="fx fxh"><span class="h">ホーム</span><span class="m"></span><span class="a">アウェイ</span></div>'
+        return head + "".join(fx(x) for x in rd.get(str(r), rd.get(r, [])))
+    keys = sorted(int(k) for k in rd)
+    first_date = lambda r: dt(rd.get(str(r), rd.get(r))[0]["date"], False)
+    past = "".join(f'<details class="round"><summary>第{r}節<span>{first_date(r)}〜</span></summary>{rlist(r)}</details>' for r in reversed([k for k in keys if k < prev]))
+    future = "".join(f'<details class="round"><summary>第{r}節<span>{first_date(r)}〜</span></summary>{rlist(r)}</details>' for r in [k for k in keys if cur < k <= cur + 3])
+    body = f"""<main>
+<div class="about-hero"><h1>J1 日程・結果</h1><p>試合結果と今後の日程。今節の試合はタップで予想の根拠へ。</p></div>
+<section class="panel"><h2>今節 第{cur}節</h2><p class="lead">色付きの数字は予想スコア</p>{rlist(cur)}</section>
+<section class="panel"><h2>前節 第{prev}節の結果</h2>{rlist(prev)}</section>
+<section class="panel"><h2>この先の日程</h2>{future}</section>
+<section class="panel"><h2>過去の結果</h2>{past}</section>
+</main>"""
+    page("results.html", f"J1 日程・結果（第{cur}節）｜{SITE}", f"J1リーグ第{prev}節の結果と第{cur}節以降の日程。今節の全試合はスコア予想付き。", body, "results")
+
+
+def main():
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    (DIST / "assets").mkdir(parents=True)
+    shutil.copy(ROOT / "assets" / "style.css", DIST / "assets" / "style.css")
+    build_index()
+    for m in D["matches"]:
+        build_match(m)
+    for t in T.values():
+        build_team(t)
+    build_ranking()
+    build_standings()
+    build_about()
+    build_season()
+    build_results()
+    base = CFG["base_url"].rstrip("/")
+    urls = [p.relative_to(DIST).as_posix() for p in DIST.rglob("*.html")]
+    (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        "".join(f"<url><loc>{base}/{u.replace('index.html', '')}</loc></url>\n" for u in sorted(urls)) + "</urlset>\n", encoding="utf-8")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
+    print(f"built {len(urls)} pages into {DIST}")
+
+
+if __name__ == "__main__":
+    main()

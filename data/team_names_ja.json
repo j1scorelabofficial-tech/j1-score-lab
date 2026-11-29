@@ -1,0 +1,227 @@
+{
+ "kashima": {
+  "name": "鹿島アントラーズ",
+  "short": "鹿島",
+  "colors": [
+   "#B5121B",
+   "#B5121B"
+  ]
+ },
+ "urawa": {
+  "name": "浦和レッズ",
+  "short": "浦和",
+  "colors": [
+   "#E60012",
+   "#FFFFFF"
+  ]
+ },
+ "kashiwa": {
+  "name": "柏レイソル",
+  "short": "柏",
+  "colors": [
+   "#FFE100",
+   "#111111"
+  ]
+ },
+ "fc tokyo": {
+  "name": "FC東京",
+  "short": "FC東京",
+  "colors": [
+   "#1C3F94",
+   "#1C3F94"
+  ]
+ },
+ "verdy": {
+  "name": "東京ヴェルディ",
+  "short": "東京V",
+  "colors": [
+   "#00843D",
+   "#00843D"
+  ]
+ },
+ "machida": {
+  "name": "FC町田ゼルビア",
+  "short": "町田",
+  "colors": [
+   "#0A3A9A",
+   "#0A3A9A"
+  ]
+ },
+ "kawasaki": {
+  "name": "川崎フロンターレ",
+  "short": "川崎F",
+  "colors": [
+   "#3FB2E8",
+   "#111111"
+  ]
+ },
+ "marinos": {
+  "name": "横浜F・マリノス",
+  "short": "横浜FM",
+  "colors": [
+   "#0B3B8C",
+   "#FFFFFF"
+  ]
+ },
+ "yokohama fc": {
+  "name": "横浜FC",
+  "short": "横浜FC",
+  "colors": [
+   "#00A0E9",
+   "#FFFFFF"
+  ]
+ },
+ "shonan": {
+  "name": "湘南ベルマーレ",
+  "short": "湘南",
+  "colors": [
+   "#48B648",
+   "#003F98"
+  ]
+ },
+ "albirex": {
+  "name": "アルビレックス新潟",
+  "short": "新潟",
+  "colors": [
+   "#F26522",
+   "#003C8F"
+  ]
+ },
+ "shimizu": {
+  "name": "清水エスパルス",
+  "short": "清水",
+  "colors": [
+   "#F39800",
+   "#F39800"
+  ]
+ },
+ "jubilo": {
+  "name": "ジュビロ磐田",
+  "short": "磐田",
+  "colors": [
+   "#6BAED6",
+   "#003C8F"
+  ]
+ },
+ "nagoya": {
+  "name": "名古屋グランパス",
+  "short": "名古屋",
+  "colors": [
+   "#D40C1D",
+   "#D40C1D"
+  ]
+ },
+ "kyoto": {
+  "name": "京都サンガF.C.",
+  "short": "京都",
+  "colors": [
+   "#7B1D7E",
+   "#7B1D7E"
+  ]
+ },
+ "gamba": {
+  "name": "ガンバ大阪",
+  "short": "G大阪",
+  "colors": [
+   "#003F98",
+   "#111111"
+  ]
+ },
+ "cerezo": {
+  "name": "セレッソ大阪",
+  "short": "C大阪",
+  "colors": [
+   "#E8488C",
+   "#1B2A6B"
+  ]
+ },
+ "vissel": {
+  "name": "ヴィッセル神戸",
+  "short": "神戸",
+  "colors": [
+   "#9B1B30",
+   "#9B1B30"
+  ]
+ },
+ "okayama": {
+  "name": "ファジアーノ岡山",
+  "short": "岡山",
+  "colors": [
+   "#A6192E",
+   "#A6192E"
+  ]
+ },
+ "sanfrecce": {
+  "name": "サンフレッチェ広島",
+  "short": "広島",
+  "colors": [
+   "#5B2D86",
+   "#5B2D86"
+  ]
+ },
+ "avispa": {
+  "name": "アビスパ福岡",
+  "short": "福岡",
+  "colors": [
+   "#1B2A6B",
+   "#1B2A6B"
+  ]
+ },
+ "nagasaki": {
+  "name": "V・ファーレン長崎",
+  "short": "長崎",
+  "colors": [
+   "#0E4DA4",
+   "#0E4DA4"
+  ]
+ },
+ "sapporo": {
+  "name": "北海道コンサドーレ札幌",
+  "short": "札幌",
+  "colors": [
+   "#D40C1D",
+   "#111111"
+  ]
+ },
+ "mito": {
+  "name": "水戸ホーリーホック",
+  "short": "水戸",
+  "colors": [
+   "#0B3B8C",
+   "#0B3B8C"
+  ]
+ },
+ "chiba": {
+  "name": "ジェフユナイテッド千葉",
+  "short": "千葉",
+  "colors": [
+   "#FFE100",
+   "#00843D"
+  ]
+ },
+ "tokushima": {
+  "name": "徳島ヴォルティス",
+  "short": "徳島",
+  "colors": [
+   "#1B2A6B",
+   "#00A0E9"
+  ]
+ },
+ "sendai": {
+  "name": "ベガルタ仙台",
+  "short": "仙台",
+  "colors": [
+   "#F2C200",
+   "#1B2A6B"
+  ]
+ },
+ "oita": {
+  "name": "大分トリニータ",
+  "short": "大分",
+  "colors": [
+   "#003C8F",
+   "#F2C200"
+  ]
+ },
+ "_note": "colors は [ユニフォーム（シャツ）, パンツ] のホーム1stの色。シーズンごとに見直す"
+}
