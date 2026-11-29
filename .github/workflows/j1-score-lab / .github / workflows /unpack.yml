@@ -1,0 +1,26 @@
+# 初回だけ使う：アップロードした j1-score-lab.zip を展開してリポジトリに並べる
+name: setup-unpack
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: zip を展開
+        run: |
+          unzip -o j1-score-lab.zip -d _tmp
+          cp -r _tmp/j1lab/. .
+          rm -rf _tmp j1-score-lab.zip
+      - name: 保存
+        run: |
+          git config user.name "j1lab-bot"
+          git config user.email "j1lab-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "初期ファイルを展開"
+          git push
