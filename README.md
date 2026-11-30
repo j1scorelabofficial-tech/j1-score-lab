@@ -66,4 +66,4 @@ Search Console で「HTMLタグ」の確認方法を選ぶと `<meta name="googl
 
 ## iPhoneだけで初回セットアップする方法
 
-手順書（PDF）の STEP 2 を参照してください。zip をアップロードし、`.github/workflows/unpack.yml` を実行して展開します。
+手順書（PDF）の STEP 2 を参照してください。zip をアップロードし、`.github/workflows/unpack.yml` を実行して展開します。 
