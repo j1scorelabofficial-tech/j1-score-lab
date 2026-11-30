@@ -1,0 +1,227 @@
+"""X（旧Twitter）投稿用の画像と投稿文を作る。
+
+出力（dist/share/ ・検索には載せない）:
+  index.html  … スマホで開いて「画像を保存 → 文をコピー → Xを開く」ができる投稿用ページ
+  yosou.png   … 今節のスコア予想（1200×675）
+  kekka.png   … 直近の節の答え合わせ（予想の記録がある節だけ）
+
+画像はサイトと同じHTML＋CSSで描き、Chrome（ヘッドレス）で写真にする。
+画像づくりに失敗してもサイトの更新は止めない（build.py から呼ぶときに例外を握る）。
+"""
+import html
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import urllib.parse
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+OUT = DIST / "share"
+CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+D = json.loads((ROOT / "data" / "predictions.json").read_text(encoding="utf-8"))
+T = D["teams"]
+BASE = CFG["base_url"].rstrip("/")
+WD = "月火水木金土日"
+e = html.escape
+
+
+def col(tid):
+    """カードの色帯：シャツの色（白・グレーに近いときはパンツの色）。"""
+    c = T[tid]["colors"]
+    h = c[0].lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    if abs(r - g) < 16 and abs(g - b) < 16 and r > 150:
+        return c[1]
+    if 0.299 * r + 0.587 * g + 0.114 * b < 70:  # 紺など暗い色は背景に沈むので、同じ色味のまま明るくする
+        r, g, b = (int(v + (255 - v) * 0.45) for v in (r, g, b))
+        return f"#{r:02X}{g:02X}{b:02X}"
+    return c[0]
+
+
+def day(iso):
+    d = datetime.fromisoformat(iso)
+    return f"{d.month}/{d.day}（{WD[d.weekday()]}）"
+
+
+CSS = """
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:675px;overflow:hidden;background:#1D1240;color:#fff;
+ font-family:'Noto Sans JP','Noto Sans CJK JP','Hiragino Sans',sans-serif;font-feature-settings:'palt'}
+.card{position:relative;width:1200px;height:675px;padding:34px 48px 0;
+ background:radial-gradient(900px 420px at 85% -10%,#3B2A8C 0%,rgba(59,42,140,0) 70%),#1D1240}
+.top{display:flex;align-items:flex-end;justify-content:space-between;height:86px}
+.brand{font-size:20px;font-weight:700;color:#CCFF4D;letter-spacing:.06em}
+h1{font-size:44px;font-weight:700;line-height:1.15;margin-top:6px}
+.meta{font-size:20px;color:#D3C9F7;text-align:right}
+.meta b{font-size:34px;color:#CCFF4D;font-family:'Chakra Petch','Noto Sans JP',sans-serif}
+.rows{margin-top:18px}
+.row{display:grid;grid-template-columns:44px 1fr 150px 1fr 190px;align-items:center;height:46px;
+ border-top:1px solid #44328A;font-size:25px;font-weight:700}
+.rk{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+ font-size:17px;font-family:'Chakra Petch',sans-serif;background:#3D2D7A;color:#D3C9F7;transform:skewX(-8deg)}
+.rk.S{background:#CCFF4D;color:#141F00}.rk.A{background:#8B74F0;color:#fff}
+.h,.a{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.h{justify-content:flex-end}
+.bar{width:7px;height:28px;border-radius:2px}
+.sc{text-align:center;font-family:'Chakra Petch','Noto Sans JP',sans-serif;font-size:32px;color:#CCFF4D;letter-spacing:.02em}
+.sc small{display:block;font-size:13px;color:#D3C9F7;font-family:'Noto Sans JP',sans-serif;margin-top:-6px}
+.pr{text-align:right;font-size:18px;color:#D3C9F7;font-weight:400}
+.pr b{color:#fff;font-weight:700}
+.ok{color:#CCFF4D}.ng{color:#FF8FAD}
+.foot{position:absolute;left:48px;right:48px;bottom:18px;display:flex;justify-content:space-between;font-size:18px;color:#D3C9F7}
+.foot b{color:#fff}
+"""
+
+
+def page(body):
+    return ("<!doctype html><html lang='ja'><head><meta charset='utf-8'>"
+            "<link href='https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Chakra+Petch:wght@600;700&display=swap' rel='stylesheet'>"
+            f"<style>{CSS}</style></head><body><div class='card'>{body}</div></body></html>")
+
+
+def pick(m):
+    """予想した側とその確率の文。"""
+    s = max((m["p_home"], "H"), (m["p_draw"], "D"), (m["p_away"], "A"))
+    if s[1] == "D":
+        return f"引分 <b>{round(s[0] * 100)}%</b>"
+    t = T[m["home"] if s[1] == "H" else m["away"]]["short"]
+    return f"{e(t)}勝ち <b>{round(s[0] * 100)}%</b>"
+
+
+def team_cell(tid, cls):
+    bar = f"<i class='bar' style='background:{col(tid)}'></i>"
+    name = e(T[tid]["short"])
+    return f"<div class='{cls}'>{name}{bar}</div>" if cls == "h" else f"<div class='{cls}'>{bar}{name}</div>"
+
+
+def yosou_html():
+    ms = D["matches"]
+    first = min(m["date"] for m in ms)
+    rows = "".join(
+        f"<div class='row'><span class='rk {m['rank']}'>{m['rank']}</span>{team_cell(m['home'], 'h')}"
+        f"<div class='sc'>{m['score'][0]}–{m['score'][1]}</div>{team_cell(m['away'], 'a')}<div class='pr'>{pick(m)}</div></div>"
+        for m in ms[:10])
+    return page(f"<div class='top'><div><div class='brand'>J1スコア予想ラボ</div><h1>J1 第{D['round']}節 スコア予想</h1></div>"
+                f"<div class='meta'>{day(first)}〜<br>全{len(ms)}試合</div></div><div class='rows'>{rows}</div>"
+                f"<div class='foot'><span>自信度の高い順 ・ 左がホーム</span><span>根拠データは <b>{e(BASE.split('//')[-1])}</b></span></div>")
+
+
+def kekka():
+    """予想の記録がある最新の『終わった節』の答え合わせ。記録がなければ None。"""
+    raw = json.loads((ROOT / "data" / "raw.json").read_text(encoding="utf-8"))
+    logp = ROOT / "data" / "prediction_log.json"
+    log = json.loads(logp.read_text(encoding="utf-8")) if logp.exists() else {}
+    done = [f for f in raw["fixtures"] if f["status"] == "FT" and f["id"] in log]
+    if not done:
+        return None
+    r = max(f["round"] for f in done)
+    fs = sorted((f for f in done if f["round"] == r), key=lambda f: f["date"])
+    out = []
+    for f in fs:
+        p = log[f["id"]]
+        act = "H" if f["home_goals"] > f["away_goals"] else "D" if f["home_goals"] == f["away_goals"] else "A"
+        out.append({"f": f, "p": p, "hit": p["side"] == act, "exact": list(p["score"]) == [f["home_goals"], f["away_goals"]]})
+    return r, out
+
+
+def kekka_html(r, out):
+    hit = sum(x["hit"] for x in out)
+    exact = sum(x["exact"] for x in out)
+    rows = "".join(
+        f"<div class='row' style='grid-template-columns:44px 1fr 150px 1fr 190px'>"
+        f"<span class='rk {'S' if x['exact'] else ''}'>{'◎' if x['exact'] else '○' if x['hit'] else '×'}</span>"
+        f"{team_cell(x['f']['home_id'], 'h')}<div class='sc' style='color:#fff'>{x['f']['home_goals']}–{x['f']['away_goals']}</div>"
+        f"{team_cell(x['f']['away_id'], 'a')}<div class='pr'>予想 <b class='{'ok' if x['hit'] else 'ng'}'>{x['p']['score'][0]}–{x['p']['score'][1]}</b></div></div>"
+        for x in out[:10])
+    return page(f"<div class='top'><div><div class='brand'>J1スコア予想ラボ</div><h1>J1 第{r}節 予想の答え合わせ</h1></div>"
+                f"<div class='meta'>勝敗的中 <b>{hit}/{len(out)}</b><br>スコアぴったり {exact}試合</div></div><div class='rows'>{rows}</div>"
+                f"<div class='foot'><span>◎ スコアぴったり ・ ○ 勝敗的中 ・ × はずれ</span><span>次節の予想は <b>{e(BASE.split('//')[-1])}</b></span></div>")
+
+
+def ensure_font():
+    """GitHub の実行環境に日本語フォントがなければ入れる（ない状態で撮ると文字が□になる）。"""
+    try:
+        has = subprocess.run(["fc-list", ":lang=ja"], capture_output=True, text=True, timeout=20).stdout.strip()
+    except Exception:
+        has = ""
+    if not has and os.environ.get("GITHUB_ACTIONS"):
+        subprocess.run("sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk", shell=True, timeout=300)
+
+
+def shoot(doc, png):
+    chrome = next((c for c in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser") if shutil.which(c)), None)
+    if not chrome:
+        raise RuntimeError("Chrome が見つからないので画像を作れません")
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / "card.html"
+        src.write_text(doc, encoding="utf-8")
+        subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+                        "--window-size=1200,675", "--virtual-time-budget=6000", f"--user-data-dir={tmp}/prof",
+                        f"--screenshot={png}", src.as_uri()], capture_output=True, timeout=120, check=True)
+    if not png.exists():
+        raise RuntimeError("画像の書き出しに失敗しました")
+
+
+def post_yosou():
+    ms = D["matches"]
+    top = ms[0]
+    h, a = T[top["home"]]["short"], T[top["away"]]["short"]
+    s = pick(top).replace("<b>", "").replace("</b>", "")
+    return (f"【J1 第{D['round']}節 スコア予想】\n"
+            f"今節の{top['rank']}ランク：{h} {top['score'][0]}-{top['score'][1]} {a}（{s}）\n"
+            f"全{len(ms)}試合の予想と根拠データはこちら\n{BASE}/\n#Jリーグ #J1 #toto予想")
+
+
+def post_kekka(r, out):
+    hit = sum(x["hit"] for x in out)
+    exact = [x for x in out if x["exact"]]
+    line = ""
+    if exact:
+        f = exact[0]["f"]
+        line = f"スコアぴったり：{T[f['home_id']]['short']} {f['home_goals']}-{f['away_goals']} {T[f['away_id']]['short']}\n"
+    return (f"【J1 第{r}節 予想の答え合わせ】\n勝敗的中 {hit}/{len(out)}（{round(hit / len(out) * 100)}%）\n{line}"
+            f"次節の予想はこちら\n{BASE}/\n#Jリーグ #J1")
+
+
+def share_page(items):
+    blocks = ""
+    for i, (title, img, text, when) in enumerate(items):
+        intent = "https://x.com/intent/post?text=" + urllib.parse.quote(text)
+        blocks += f"""<section class="panel"><h2>{e(title)}</h2><p class="lead">{e(when)}</p>
+<img src="{img}?v={D['round']}-{datetime.now():%m%d%H%M}" alt="{e(title)}" style="width:100%;border-radius:10px;display:block">
+<p class="lead" style="margin-top:8px">① 画像を長押し →「"写真"に保存」</p>
+<textarea id="t{i}" readonly style="width:100%;height:150px;margin-top:4px;border-radius:10px;border:1px solid #5B45AD;background:#1D1240;color:#fff;padding:10px;font:inherit;font-size:13px">{e(text)}</textarea>
+<div style="display:flex;gap:10px;margin-top:8px"><button class="btn ghost" style="flex:1;margin:0" onclick="navigator.clipboard.writeText(document.getElementById('t{i}').value);this.textContent='コピーしました'">② 文をコピー</button>
+<a class="btn" style="flex:1;margin:0" href="{intent}">③ Xで投稿する</a></div>
+<p class="lead" style="margin-top:8px">③で開く画面には文が入っています。写真アイコンから①の画像を付けて投稿してください。</p></section>"""
+    if not items:
+        blocks = '<section class="panel"><p>まだ投稿できるものがありません。</p></section>'
+    doc = f"""<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>X投稿用｜{e(CFG['site_name'])}</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
+<div class="about-hero"><h1>X投稿用ページ</h1><p>運営者用。検索には出ません。毎朝の更新で中身が新しくなります。</p></div>{blocks}</div></body></html>"""
+    (OUT / "index.html").write_text(doc, encoding="utf-8")
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    ensure_font()
+    items = []
+    shoot(yosou_html(), OUT / "yosou.png")
+    first = min(m["date"] for m in D["matches"])
+    items.append((f"第{D['round']}節の予想", "yosou.png", post_yosou(), f"おすすめ：{day(first)}の前日か当日の朝に投稿"))
+    k = kekka()
+    if k:
+        shoot(kekka_html(*k), OUT / "kekka.png")
+        items.append((f"第{k[0]}節の答え合わせ", "kekka.png", post_kekka(*k), "おすすめ：結果を入力した翌朝に投稿"))
+    share_page(items)
+    print(f"share: {', '.join(i[0] for i in items)}")
+
+
+if __name__ == "__main__":
+    main()

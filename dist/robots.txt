@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /share/
 Sitemap: https://j1-score-lab.pages.dev/sitemap.xml

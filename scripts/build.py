@@ -68,6 +68,8 @@ def page(path, title, desc, body, nav="", jsonld=None):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE}">
+<meta property="og:image" content="{CFG["base_url"].rstrip("/")}/share/yosou.png?v={D['round']}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1D1240">
 {gsv}
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -470,8 +472,13 @@ def main():
     urls = [p.relative_to(DIST).as_posix() for p in DIST.rglob("*.html")]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"<url><loc>{base}/{u.replace('index.html', '')}</loc></url>\n" for u in sorted(urls)) + "</urlset>\n", encoding="utf-8")
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /share/\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     print(f"built {len(urls)} pages into {DIST}")
+    try:  # X投稿用の画像づくり。失敗してもサイトの更新は続ける
+        import share
+        share.main()
+    except Exception as ex:
+        print(f"X投稿用の画像は作れませんでした（サイトは更新済み）: {ex}")
 
 
 if __name__ == "__main__":
