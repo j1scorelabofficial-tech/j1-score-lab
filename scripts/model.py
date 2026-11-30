@@ -19,8 +19,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_GOALS = 7
-HALF_LIFE = 8     # 何節前の試合で重みが半分になるか
-SHRINK = 6        # 平均へ寄せる強さ（試合数に換算）
+HALF_LIFE_WEEKS = 60  # 何週間前の試合で重みが半分になるか（過去2シーズンで検証して決定）
+SHRINK = 9            # 平均へ寄せる強さ（試合数に換算）
+PREV_SEASON_W = 0.75  # 過去のJ1リーグ戦の重み（今季の試合を1としたとき）
+# ファイル別の重み。百年構想リーグは今季と同じ1.0が最も当たった（2026/11検証）
+HISTORY_WEIGHTS = {"j1_100nen_2026.csv": 1.0}
+RHO = 0.05            # 引き分けの補正（Dixon-Coles）。0-0と1-1を少し増やし、1-0と0-1を少し減らす
 RESULT_JA = {"W": "勝", "D": "分", "L": "敗"}
 
 
@@ -32,33 +36,51 @@ def pois(k, lam):
     return math.exp(-lam) * lam ** k / math.factorial(k)
 
 
+def load_history():
+    """前シーズンまでの結果（data/history/*.csv）。予想の土台に使う。"""
+    import csv
+    out = []
+    for f in sorted((ROOT / "data" / "history").glob("*.csv")):
+        for r in csv.DictReader(open(f, encoding="utf-8")):
+            out.append({"date": r["日付"] + "T00:00:00+09:00", "home_id": r["ホーム"], "away_id": r["アウェイ"],
+                        "home_goals": int(r["ホーム得点"]), "away_goals": int(r["アウェイ得点"]), "status": "FT", "prev": True,
+                        "w": HISTORY_WEIGHTS.get(f.name, PREV_SEASON_W)})
+    return out
+
+
+HISTORY = None
+
+
 def fit(fixtures, upto_round):
-    """upto_round より前の試合だけで、チームごとの強さを計算する。"""
-    played = [f for f in fixtures if f["status"] == "FT" and f["round"] < upto_round]
+    """upto_round の試合より前に終わった試合（前シーズン分を含む）で、チームごとの強さを計算する。
+    新しい試合ほど重く（60週で半分）、過去のJ1は0.75倍・百年構想は1倍。試合数が少ないチームは平均に寄せる。"""
+    global HISTORY
+    if HISTORY is None:
+        HISTORY = load_history()
+    days = [f["date"] for f in fixtures if f["round"] == upto_round]
+    now = datetime.fromisoformat(min(days)) if days else datetime.fromisoformat(max(f["date"] for f in fixtures))
+    played = [f for f in fixtures if f["status"] == "FT" and datetime.fromisoformat(f["date"]) < now] + HISTORY
     if not played:
         return None
-    w = lambda f: 0.5 ** ((upto_round - f["round"]) / HALF_LIFE)
+    def w(f):
+        weeks = (now - datetime.fromisoformat(f["date"])).days / 7
+        return 0.5 ** (weeks / HALF_LIFE_WEEKS) * (f["w"] if f.get("prev") else 1)
     tw = sum(w(f) for f in played)
     avg_h = sum(w(f) * f["home_goals"] for f in played) / tw
     avg_a = sum(w(f) * f["away_goals"] for f in played) / tw
+    avg = (avg_h + avg_a) / 2
     acc = defaultdict(lambda: defaultdict(float))
     for f in played:
         k = w(f)
         h, a = acc[f["home_id"]], acc[f["away_id"]]
-        h["gf_h"] += k * f["home_goals"]; h["ga_h"] += k * f["away_goals"]; h["n_h"] += k
-        a["gf_a"] += k * f["away_goals"]; a["ga_a"] += k * f["home_goals"]; a["n_a"] += k
+        h["gf"] += k * f["home_goals"]; h["ga"] += k * f["away_goals"]; h["n"] += k
+        a["gf"] += k * f["away_goals"]; a["ga"] += k * f["home_goals"]; a["n"] += k
     r = {}
     for t, s in acc.items():
-        n_h, n_a = s["n_h"], s["n_a"]
-        att_h = (s["gf_h"] + SHRINK * avg_h) / ((n_h + SHRINK) * avg_h)
-        def_h = (s["ga_h"] + SHRINK * avg_a) / ((n_h + SHRINK) * avg_a)
-        att_a = (s["gf_a"] + SHRINK * avg_a) / ((n_a + SHRINK) * avg_a)
-        def_a = (s["ga_a"] + SHRINK * avg_h) / ((n_a + SHRINK) * avg_h)
-        att = (s["gf_h"] + s["gf_a"] + SHRINK * (avg_h + avg_a) / 2) / ((n_h + n_a + SHRINK) * (avg_h + avg_a) / 2)
-        dfn = (s["ga_h"] + s["ga_a"] + SHRINK * (avg_h + avg_a) / 2) / ((n_h + n_a + SHRINK) * (avg_h + avg_a) / 2)
-        # 会場別とシーズン全体を半々で混ぜて、ブレを抑える
-        r[t] = {"att_h": (att_h + att) / 2, "def_h": (def_h + dfn) / 2,
-                "att_a": (att_a + att) / 2, "def_a": (def_a + dfn) / 2, "att": att, "def": dfn}
+        att = (s["gf"] + SHRINK * avg) / ((s["n"] + SHRINK) * avg)
+        dfn = (s["ga"] + SHRINK * avg) / ((s["n"] + SHRINK) * avg)
+        # ホーム・アウェイ別に分けると試合数が減ってブレるため、検証の結果シーズン全体の値だけを使う
+        r[t] = {"att_h": att, "def_h": dfn, "att_a": att, "def_a": dfn, "att": att, "def": dfn}
     return {"avg_h": avg_h, "avg_a": avg_a, "teams": r}
 
 
@@ -69,12 +91,10 @@ def predict(model, home, away, inj_home=0, inj_away=0):
     la = model["avg_a"] * ta["att_a"] * th["def_h"]
     calc = {"avg_h": round(model["avg_h"], 2), "avg_a": round(model["avg_a"], 2),
             "att_h": round(th["att_h"], 2), "def_a": round(ta["def_a"], 2), "att_a": round(ta["att_a"], 2), "def_h": round(th["def_h"], 2)}
-    # 極端な予想にならないよう、リーグ平均へ少し寄せる
-    lh = 0.8 * lh + 0.2 * model["avg_h"]
-    la = 0.8 * la + 0.2 * model["avg_a"]
     lh *= 0.95 ** inj_home
     la *= 0.95 ** inj_away
     grid = [[pois(i, lh) * pois(j, la) for j in range(MAX_GOALS + 1)] for i in range(MAX_GOALS + 1)]
+    grid[0][0] *= 1 - lh * la * RHO; grid[0][1] *= 1 + lh * RHO; grid[1][0] *= 1 + la * RHO; grid[1][1] *= 1 - RHO
     total = sum(map(sum, grid))
     grid = [[p / total for p in row] for row in grid]
     ph = sum(grid[i][j] for i in range(MAX_GOALS + 1) for j in range(MAX_GOALS + 1) if i > j)
@@ -189,7 +209,7 @@ def backtest(fixtures, rounds):
     hits = total = exact = 0
     for r in rounds:
         m = fit(fixtures, r)
-        if not m or r < 4:
+        if not m:
             continue
         for f in (x for x in fixtures if x["round"] == r and x["status"] == "FT"):
             p = predict(m, f["home_id"], f["away_id"])
