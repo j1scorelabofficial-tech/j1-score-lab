@@ -62,17 +62,29 @@ class Rows(HTMLParser):
             self.cell.append(d)
 
 
+CUR20 = "kasm mito uraw chib kasw fctk tk-v mcd ka-f y-fm shim nago kyot g-os c-os kobe okay hiro fuku ngsk".split()
+KNOWN = {
+    "2026": CUR20, "sp": CUR20,
+    "2025": "hiro kobe okay ka-f mcd g-os fuku c-os kasw kyot shim kasm uraw y-fc shon fctk nago y-fm tk-v niig".split(),
+    "2024": "kobe hiro mcd g-os kasm tk-v fctk kyot ka-f y-fm c-os nago fuku uraw kasw shon niig iwat sapp tosu".split(),
+}
+
+
 def team_slugs(paths):
     slugs = []
     for p in paths:
-        for s in re.findall(r'href="/([a-z0-9\-]{2,5})/(?:\?year=\d+)?"', get(p)):
+        for s in re.findall(r'href="(?:https://www\.football-lab\.jp)?/([a-z0-9\-]{2,5})/(?:\?year=\d+)?"', get(p)):
             if s not in slugs and s not in ("summary", "column", "pages", "japan"):
                 slugs.append(s)
     return slugs
 
 
+PAGE_HEAD = [""]
+
+
 def match_rows(slug, year):
     page = get(f"/{slug}/match/" + (f"?year={year}" if year else ""))
+    PAGE_HEAD[0] = page[:2000]
     p = Rows()
     p.feed(page)
     out = []
@@ -94,20 +106,25 @@ def main():
     keep_old = [r for r in old if r["シーズン"] not in {s for s, _, _ in todo}]
     rows, log = [], []
     for season, year, summary in todo:
+        slugs = list(KNOWN.get(season, []))
         try:
-            slugs = team_slugs(summary)
+            for x in team_slugs(summary):
+                if x not in slugs and len(slugs) < 24:
+                    slugs.append(x)
         except Exception as e:  # noqa
             log.append(f"{season}: チーム一覧の取得に失敗 {e}")
-            continue
         for slug in slugs:
             try:
                 got = match_rows(slug, year)
                 rows += [dict(シーズン=season, チーム=slug, **r) for r in got]
                 log.append(f"{season} {slug}: {len(got)}試合")
+                if not got:
+                    log.append("  先頭: " + re.sub(r"\s+", " ", PAGE_HEAD[0])[:300])
             except Exception as e:  # noqa
                 log.append(f"{season} {slug}: 失敗 {e}")
+    (OUT.parent / "fl_log.txt").write_text("\n".join(log), encoding="utf-8")
     if not rows:
-        print("Football LAB: 取得0件（何も変更しません）", *log[:5], sep="\n ")
+        print("Football LAB: 取得0件", *log[:5], sep="\n ")
         return
     with open(OUT, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["シーズン", "チーム"] + KEEP)
