@@ -143,6 +143,11 @@ def main():
     (ROOT / "data" / "raw.json").write_text(json.dumps(raw, ensure_ascii=False, indent=1), encoding="utf-8")
     done = sum(f["status"] == "FT" for f in fixtures)
     print(f"試合 {len(fixtures)}（結果入力済み {done}）・欠場者 {len(injuries)}")
+    try:  # 検証用：Football LAB のシュート数などを集める（予想には使わない・失敗しても無視）
+        import flstats
+        flstats.main()
+    except Exception as e:  # noqa
+        print(f"Football LAB の取得をスキップ: {e}")
 
 
 if __name__ == "__main__":
