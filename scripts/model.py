@@ -284,6 +284,12 @@ def update_log(matches, fixtures):
         if f["status"] != "FT":  # 試合前なら最新の予想で上書き
             side = max((m["p_home"], "H"), (m["p_draw"], "D"), (m["p_away"], "A"))[1]
             log[str(m["id"])] = {"score": m["score"], "side": side, "rank": m["rank"], "made_at": datetime.now().isoformat(timespec="minutes")}
+            # 試合後もページを残すため、試合前の予想をまるごと保存しておく（試合が始まったら上書きしない）
+            arc = ROOT / "data" / "archive"
+            arc.mkdir(parents=True, exist_ok=True)
+            keep = {k: m[k] for k in ("id", "round", "date", "home", "away", "venue", "p_home", "p_draw", "p_away", "score", "xg", "top_scores", "points", "rank") if k in m}
+            keep["made_at"] = datetime.now().isoformat(timespec="minutes")
+            (arc / f"{m['id']}.json").write_text(json.dumps(keep, ensure_ascii=False, indent=1), encoding="utf-8")
     hits = exact = n = 0
     for fid, p in log.items():
         f = status.get(fid)

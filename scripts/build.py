@@ -291,6 +291,66 @@ def build_match(m):
          f"{dt(m['date'])} {h['name']}対{a['name']}の予想スコアは{m['score'][0]}-{m['score'][1]}。{h['short']}の勝利確率{pct(m['p_home'])}。根拠データ付き。", body, "top", ld)
 
 
+# ---------- 終わった試合（予想と結果の答え合わせ） ----------
+def build_archive():
+    """data/archive/ に残した試合前の予想から、試合後のページを作る。今節の試合は通常の試合ページがあるので作らない。"""
+    arc = ROOT / "data" / "archive"
+    if not arc.exists():
+        return
+    current = {m["id"] for m in D["matches"]}
+    result = {x["id"]: x for v in D["rounds"].values() for x in v}
+    for f in sorted(arc.glob("*.json")):
+        m = json.loads(f.read_text(encoding="utf-8"))
+        if m["id"] in current or m["home"] not in T or m["away"] not in T:
+            continue
+        h, a = T[m["home"]], T[m["away"]]
+        x = result.get(m["id"], {})
+        done = x.get("status") == "FT"
+        side = max((m["p_home"], "H"), (m["p_draw"], "D"), (m["p_away"], "A"))[1]
+        verdict = {"H": f"{h['short']}の勝ち", "D": "引き分け", "A": f"{a['short']}の勝ち"}[side]
+        if done:
+            act = "H" if x["hg"] > x["ag"] else "D" if x["hg"] == x["ag"] else "A"
+            exact = list(m["score"]) == [x["hg"], x["ag"]]
+            hit = act == side
+            mark = "スコアもぴったり的中" if exact else ("勝敗は的中" if hit else "予想は外れ")
+            cls = "var(--acc)" if hit else "var(--neg)"
+            res_block = (f'<section class="panel"><h2>結果と答え合わせ</h2>'
+                         f'<div class="row" style="justify-content:space-between"><span>結果</span><b class="n" style="font-size:22px">{x["hg"]}–{x["ag"]}</b></div>'
+                         f'<div class="row" style="justify-content:space-between"><span>予想</span><b class="n" style="font-size:22px">{m["score"][0]}–{m["score"][1]}</b></div>'
+                         f'<div class="row" style="justify-content:space-between"><span>判定</span><b style="color:{cls}">{mark}</b></div></section>')
+            title_tail = f"結果{x['hg']}-{x['ag']}と予想の答え合わせ"
+            desc = f"{dt(m['date'], False)} {h['name']}対{a['name']}は{x['hg']}-{x['ag']}。試合前の予想は{m['score'][0]}-{m['score'][1]}（{verdict} {pct(max(m['p_home'], m['p_draw'], m['p_away']))}）で{mark}。"
+        else:
+            res_block = '<section class="panel"><h2>結果</h2><p class="sub" style="font-size:13px;margin:0">この試合の結果はまだ入っていません（延期・未入力など）。</p></section>'
+            title_tail = "スコア予想"
+            desc = f"{h['name']}対{a['name']}（J1第{m['round']}節）の試合前のスコア予想と確率。"
+        mx = max(s_["p"] for s_ in m["top_scores"])
+        color = {"H": "var(--bar)", "D": "var(--mid)", "A": "var(--neg)"}
+        odds = "".join(f'<div class="odds"><span class="n" style="font-size:16px">{s_["s"]}</span><div class="bar"><i style="width:{s_["p"]/mx*100:.0f}%;background:{color[s_["side"]]}"></i></div><span class="n" style="text-align:right">{pct(s_["p"])}</span></div>' for s_ in m["top_scores"])
+        pts = "".join(f'<div class="row" style="align-items:flex-start;padding:8px 0"><span class="n" style="color:var(--acc)">{i:02d}</span><span>{e(t)}</span></div>' for i, t in enumerate(m.get("points", []), 1))
+        body = f"""<main>
+<section class="hero">
+<div class="hero-head"><span class="rank rank-{m['rank']}">{m['rank']}</span><div><b>試合前の予想（{m['rank']}ランク）</b><small>J1 第{m['round']}節 ・ {dt(m['date'])} ・ {e(m.get('venue') or h['stadium'])}</small></div></div>
+<h1 class="sub" style="font-size:12px;font-weight:400;margin-top:12px">{e(h['name'])} vs {e(a['name'])} {title_tail}</h1>
+<div class="versus">
+<a class="team" href="../team/{h['id']}.html" style="--tc:{tcol(h['id'])}"><div class="name" style="font-size:{nfs(h['name'])}px">{e(h['name'])}</div><div class="meta">ホーム</div></a>
+<p class="n big-score">{m['score'][0]}<span>–</span>{m['score'][1]}</p>
+<a class="team" href="../team/{a['id']}.html" style="--tc:{tcol(a['id'])}"><div class="name" style="font-size:{nfs(a['name'])}px">{e(a['name'])}</div><div class="meta">アウェイ</div></a>
+</div>
+{probbar({**m})}
+<div class="problabels"><span>{e(h['short'])}の勝ち <b class="n">{pct(m['p_home'])}</b></span><span>引き分け <b class="n">{pct(m['p_draw'])}</b></span><span>{e(a['short'])}の勝ち <b class="n">{pct(m['p_away'])}</b></span></div>
+</section>
+{res_block}
+<section class="panel"><h2>試合前の予想のポイント</h2>{pts or '<p class="sub" style="font-size:13px;margin:0">記録なし</p>'}</section>
+<section class="panel"><h2>スコア別の確率（試合前）</h2><p class="lead">期待得点 {e(h['short'])} <span class="n">{m['xg'][0]}</span> ・ {e(a['short'])} <span class="n">{m['xg'][1]}</span></p>{odds}</section>
+<section class="panel"><h2>この先のデータ</h2><p style="font-size:13px;margin:0"><a href="../team/{h['id']}.html" style="color:var(--acc)">{e(h['name'])}のデータ ›</a><br><a href="../team/{a['id']}.html" style="color:var(--acc)">{e(a['name'])}のデータ ›</a><br><a href="../index.html" style="color:var(--acc)">今節の予想 ›</a></p></section>
+</main>"""
+        ld = {"@context": "https://schema.org", "@type": "SportsEvent", "name": f"{h['name']} vs {a['name']}", "startDate": m["date"],
+              "location": {"@type": "Place", "name": m.get("venue") or h["stadium"]},
+              "homeTeam": {"@type": "SportsTeam", "name": h["name"]}, "awayTeam": {"@type": "SportsTeam", "name": a["name"]}}
+        page(f"match/{m['id']}.html", f"{h['name']} vs {a['name']} {title_tail}（J1第{m['round']}節）｜{SITE}", desc, body, "top", ld)
+
+
 # ---------- チーム ----------
 def build_team(t):
     nxt = next((m for m in D["matches"] if t["id"] in (m["home"], m["away"])), None)
@@ -427,6 +487,7 @@ def build_results():
     rd = D["rounds"]
     cur, prev = D["round"], D["round"] - 1
     pred = {m["id"]: m for m in D["matches"]}
+    archived = {f.stem for f in (ROOT / "data" / "archive").glob("*.json")} if (ROOT / "data" / "archive").exists() else set()
     def fx(x):
         if x["status"] == "FT":
             mid = f'<span class="m">{x["hg"]}–{x["ag"]}<small>終了</small></span>'
@@ -436,7 +497,7 @@ def build_results():
         else:
             mid = f'<span class="m" style="font-size:13px">{dt(x["date"]).split(" ")[-1]}<small>{dt(x["date"], False)}</small></span>'
         inner = f'<span class="h">{e(T[x["home"]]["short"])}{kit(x["home"])}</span>{mid}<span class="a">{kit(x["away"])}{e(T[x["away"]]["short"])}</span>'
-        return f'<a class="fx" href="match/{x["id"]}.html">{inner}</a>' if x["id"] in pred else f'<div class="fx">{inner}</div>'
+        return f'<a class="fx" href="match/{x["id"]}.html">{inner}</a>' if (x["id"] in pred or x["id"] in archived) else f'<div class="fx">{inner}</div>'
     def rlist(r):
         head = '<div class="fx fxh"><span class="h">ホーム</span><span class="m"></span><span class="a">アウェイ</span></div>'
         return head + "".join(fx(x) for x in rd.get(str(r), rd.get(r, [])))
@@ -582,6 +643,7 @@ def main():
     build_season()
     build_results()
     build_toto()
+    build_archive()
     base = CFG["base_url"].rstrip("/")
     urls = [p.relative_to(DIST).as_posix() for p in DIST.rglob("*.html")]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
