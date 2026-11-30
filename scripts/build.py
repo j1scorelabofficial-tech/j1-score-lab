@@ -45,7 +45,7 @@ def page(path, title, desc, body, nav="", jsonld=None):
     depth = path.count("/")
     up = "../" * depth
     canonical = CFG["base_url"].rstrip("/") + "/" + path.replace("index.html", "")
-    navs = [("index.html", "今節の予想", "top"), ("standings.html", "順位表", "standings"), ("season.html", "順位予想", "season"),
+    navs = [("index.html", "今節の予想", "top"), ("toto.html", "toto予想", "toto"), ("standings.html", "順位表", "standings"), ("season.html", "順位予想", "season"),
             ("results.html", "日程・結果", "results"), ("ranking.html", "データランキング", "ranking")]
     navhtml = "".join(f'<a href="{up}{h}"{" aria-current=\"page\"" if k == nav else ""}>{t}</a>' for h, t, k in navs)
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
@@ -243,7 +243,8 @@ def build_index():
 </section>
 <div class="list-head"><div><h1>J1 第{D['round']}節 全試合のスコア予想</h1><p>自信度の高い順 ・ チーム名をタップでチームのデータへ</p></div><a class="more-link" href="about.html">予想の仕組み ›</a></div>
 <div class="cards">{cards}</div>
-<section class="panel" style="margin-top:22px"><h2>今節の見どころ</h2><p class="lead">今節の予想データから</p>{highlights}</section>
+<a class="panel" href="toto.html" style="display:flex;align-items:center;gap:10px;margin-top:22px"><span style="flex:1"><b style="font-size:15px">toto予想（1・0・2）</b><br><span class="sub" style="font-size:12px">今節のJ1全試合のおすすめとダブル候補</span></span><span aria-hidden="true" style="color:var(--acc);font-size:20px">›</span></a>
+<section class="panel" style="margin-top:12px"><h2>今節の見どころ</h2><p class="lead">今節の予想データから</p>{highlights}</section>
 {inj_block}
 </main>"""
     page("index.html", f"J1リーグ 第{D['round']}節 スコア予想とデータ｜{SITE}",
@@ -453,6 +454,118 @@ def build_results():
     page("results.html", f"J1 日程・結果（第{cur}節）｜{SITE}", f"J1リーグ第{prev}節の結果と第{cur}節以降の日程。今節の全試合はスコア予想付き。", body, "results")
 
 
+# ---------- toto予想 ----------
+# 過去の検証（2025年・百年構想・2026/27第1〜17節のうち、toto対象の週末64回・J1 618試合。2026/11/30時点）
+TOTO_BACKTEST = {"rounds": 64, "plans": [(0, 1, 5.0), (1, 2, 5.4), (2, 4, 5.7), (3, 8, 6.1), (4, 16, 6.3)]}
+TOTO_MARK = {"H": "1", "D": "0", "A": "2"}
+
+
+def toto_numbers():
+    """data/input/toto.txt（任意）：1行に「節 回号」。例「19 1690」。書いた節だけ回号を表示する。"""
+    f = ROOT / "data" / "input" / "toto.txt"
+    out = {}
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            p = line.split("#")[0].split()
+            if len(p) >= 2 and p[0].isdigit() and p[1].isdigit():
+                out[int(p[0])] = int(p[1])
+    return out
+
+
+def weekend_only(ms):
+    """totoの対象は週末の試合。いちばん試合が多い週の金〜日の試合だけを残す（平日開催・延期分を外す）。"""
+    from collections import Counter
+    if not ms:
+        return []
+    wk = Counter(datetime.fromisoformat(m["date"]).isocalendar()[:2] for m in ms).most_common(1)[0][0]
+    return [m for m in ms if datetime.fromisoformat(m["date"]).isocalendar()[:2] == wk and datetime.fromisoformat(m["date"]).weekday() >= 4]
+
+
+def toto_plan(ms, k):
+    """1つ選ぶなら確率がいちばん高い結果。ダブルは1番目と2番目の差が小さい試合から順に、2番目の結果を足す（過去64回でいちばん当たった方法）。"""
+    rows = []
+    for m in ms:
+        p = {"H": m["p_home"], "D": m["p_draw"], "A": m["p_away"]}
+        order = sorted(p, key=p.get, reverse=True)
+        rows.append({"m": m, "p": p, "pick": order[0], "second": order[1], "gap": p[order[0]] - p[order[1]]})
+    for i, r in enumerate(sorted(rows, key=lambda r: r["gap"])):
+        r["dbl_rank"] = i + 1
+    for r in rows:
+        r["double"] = r["dbl_rank"] <= k
+    return rows
+
+
+def build_toto():
+    cur = D["round"]
+    nums = toto_numbers()
+    ms = sorted(weekend_only(D["matches"]), key=lambda m: (m["date"], m["id"]))
+    rows = toto_plan(ms, 2)
+    exp1 = sum(r["p"][r["pick"]] for r in rows)
+    exp2 = exp1 + sum(r["p"][r["second"]] for r in rows if r["double"])
+    no = f"toto 第{nums[cur]}回 ・ " if cur in nums else ""
+    t3h = '<span class="t3 t3h"><span>1</span><span>0</span><span>2</span></span>'
+    trs = ""
+    for i, r in enumerate(rows, 1):
+        m = r["m"]; h, a = T[m["home"]], T[m["away"]]
+        cells = ""
+        for k in ("H", "D", "A"):
+            cls = "pk" if k == r["pick"] else ("db" if r["double"] and k == r["second"] else "")
+            cells += f'<span class="{cls}">{pct(r["p"][k])}</span>'
+        note = ""
+        if r["dbl_rank"] == 1:
+            note = f'今節いちばんの接戦（{pct(r["p"][r["pick"]])} vs {pct(r["p"][r["second"]])}）：ダブル候補'
+        elif r["double"]:
+            note = f'接戦：{TOTO_MARK[r["second"]]} も押さえたい'
+        elif m["rank"] == "S":
+            note = "Sランク：今節いちばん自信あり"
+        notehtml = f'<p class="note">{e(note)}</p>' if note else ""
+        trs += (f'<div class="trow"><div class="l"><span class="no">{i}</span><a class="mt" href="match/{m["id"]}.html"><b>{e(h["short"])} <span class="sub" style="font-weight:400;font-size:12px">vs</span> {e(a["short"])}</b>'
+                f'<small>{dt(m["date"])}</small></a><span class="t3">{cells}</span></div>{notehtml}</div>')
+    if len(rows) < 10:
+        trs += f'<p class="sub" style="font-size:12px;margin:8px 0 0">今節の週末開催は{len(rows)}試合です。平日開催・延期の試合はtotoの対象外のため載せていません。</p>'
+    dbl = sorted([r for r in rows if r["double"]], key=lambda r: r["dbl_rank"])
+    dbl_names = " と ".join(f'{T[r["m"]["home"]]["short"]} vs {T[r["m"]["away"]]["short"]}' for r in dbl)
+    more = sorted(rows, key=lambda r: r["dbl_rank"])[2:4]
+    more_names = " と ".join(f'{T[r["m"]["home"]]["short"]} vs {T[r["m"]["away"]]["short"]}' for r in more)
+    bt = {k: v for k, _, v in [(x[0], x[1], x[2]) for x in TOTO_BACKTEST["plans"]]}
+    plans = (f'<div class="plan"><div class="h">シングルのみ<span class="k">1口</span></div><p>全部いちばん確率が高い結果を1つずつ。過去の検証では10試合中平均{bt[0]}試合的中。</p></div>'
+             f'<div class="plan"><div class="h">接戦2試合をダブル<span class="badge">おすすめ</span><span class="k">4口</span></div><p>{e(dbl_names)} を2つ選ぶ。過去の検証では平均{bt[2]}試合的中。</p></div>'
+             f'<div class="plan"><div class="h">接戦4試合をダブル<span class="k">16口</span></div><p>上の2試合に {e(more_names)} を追加。過去の検証では平均{bt[4]}試合的中。</p></div>')
+    # 答え合わせ（予想の記録が残っている節だけ）
+    log = json.loads((ROOT / "data" / "prediction_log.json").read_text(encoding="utf-8")) if (ROOT / "data" / "prediction_log.json").exists() else {}
+    hist = ""
+    for r in sorted((int(k) for k in D["rounds"]), reverse=True):
+        if r >= cur:
+            continue
+        fx = [x for x in weekend_only(D["rounds"][str(r)]) if x["status"] == "FT" and x["id"] in log]
+        if len(fx) < 5:
+            continue
+        hit = sum(("H" if x["hg"] > x["ag"] else "D" if x["hg"] == x["ag"] else "A") == log[x["id"]]["side"] for x in fx)
+        tag = f"toto 第{nums[r]}回" if r in nums else "toto"
+        hist += f'<div class="row"><span style="flex:1">第{r}節 <span class="sub" style="font-size:12px">（{tag}）</span></span><span><b class="n" style="color:var(--acc);font-size:16px">{hit}</b> <span class="sub">/ {len(fx)}試合</span></span></div>'
+    if not hist:
+        hist = '<p class="sub" style="font-size:13px;margin:0">答え合わせは第18節の結果から、ここに毎節たまっていきます。外れた節もそのまま載せます。</p>'
+    body = f"""<main>
+<div class="about-hero"><p class="sub" style="margin:0;font-size:12px">{no}J1 第{cur}節</p><h1>toto予想 1・0・2 と確率</h1>
+<p>totoの対象試合のうち、J1の試合を予想しています。数字はその結果になる確率です。J2・J3の試合はデータ対象外です。</p></div>
+<div class="tstats"><div><small>おすすめどおりなら</small><b>{exp1:.1f}<span>/{len(rows)}</span></b><small>試合的中の目安</small></div>
+<div><small>接戦2試合をダブルなら</small><b>{exp2:.1f}<span>/{len(rows)}</span></b><small>試合的中の目安</small></div>
+<div><small>過去{TOTO_BACKTEST['rounds']}回の検証</small><b>{bt[0]}<span>試合</span></b><small>1口の平均的中</small></div></div>
+<section class="panel"><div class="l" style="display:flex;gap:8px;font-size:11px;color:var(--sub);padding-bottom:6px"><span style="width:22px">No.</span><span style="flex:1">ホーム vs アウェイ</span>{t3h}</div>{trs}</section>
+<p class="tleg"><span><i style="background:var(--acc)"></i>おすすめ（いちばん確率が高い）</span><span><i style="border:1.5px solid var(--acc);box-sizing:border-box"></i>ダブルで足す候補</span></p>
+<section class="panel"><h2>買い方の例（J1の試合ぶん）</h2>{plans}<p class="sub" style="font-size:11px;margin:8px 0 0">J2・J3の試合の選び方で口数はさらに変わります。</p></section>
+<section class="panel"><h2>予想の決め方</h2>
+<p style="font-size:13px;margin:0">2025年・百年構想リーグ・今季のtoto対象{TOTO_BACKTEST['rounds']}回（J1 618試合）で、いろいろな選び方を試して一番当たった方法を使っています。</p>
+<ul style="font-size:13px;padding-left:18px;margin:8px 0 0"><li>1つ選ぶなら、確率がいちばん高い結果（引き分けをわざと狙うと、かえって当たりにくくなりました）</li>
+<li>ダブルは、1番目と2番目の確率の差が小さい試合（接戦）から順に、2番目の結果を足す</li></ul>
+<p class="sub" style="font-size:11px;margin:8px 0 0">検証は終わった試合をあとから予想し直したもので、実際の購入成績ではありません。</p></section>
+<section class="panel"><h2>答え合わせ（toto対象のJ1試合）</h2>{hist}</section>
+<p class="sub" style="font-size:11px;margin:16px 16px 0;line-height:1.7">確率は統計モデルによる目安で、結果を保証するものではありません。toto は19歳未満の方は購入できません。くじは無理のない範囲でお楽しみください。当サイトは独立行政法人日本スポーツ振興センターとは関係ありません。</p>
+</main>"""
+    page("toto.html", f"toto予想 J1第{cur}節 1・0・2の確率とダブル候補｜{SITE}",
+         f"{no}J1第{cur}節のtoto予想。対象のJ1全試合の1（ホーム勝ち）・0（引分）・2（アウェイ勝ち）の確率と、接戦のダブル候補。過去{TOTO_BACKTEST['rounds']}回の検証つき。", body, "toto")
+
+
 def main():
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -468,6 +581,7 @@ def main():
     build_about()
     build_season()
     build_results()
+    build_toto()
     base = CFG["base_url"].rstrip("/")
     urls = [p.relative_to(DIST).as_posix() for p in DIST.rglob("*.html")]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
