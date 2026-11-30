@@ -132,6 +132,11 @@ def main():
         w.writerows(keep_old + rows)
     (OUT.parent / "fl_log.txt").write_text("\n".join(log), encoding="utf-8")
     print(f"Football LAB: {len(rows)}行を保存（{len(log)}ページ）")
+    try:  # 検証（シュート数を混ぜると当たるか）。結果は data/stats/fl_result.txt
+        import flexp
+        flexp.main()
+    except Exception as e:  # noqa
+        (OUT.parent / "fl_result.txt").write_text(f"検証エラー: {e!r}\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
