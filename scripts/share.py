@@ -201,10 +201,16 @@ def share_page(items):
     if not items:
         blocks = '<section class="panel"><p>まだ投稿できるものがありません。</p></section>'
     doc = f"""<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>X投稿用｜{e(CFG['site_name'])}</title>
+<meta name="robots" content="noindex,nofollow"><title>運営者ページ｜{e(CFG['site_name'])}</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
-<div class="about-hero"><h1>X投稿用ページ</h1><p>運営者用。検索には出ません。毎朝の更新で中身が新しくなります。</p></div>{blocks}</div></body></html>"""
+<div class="about-hero"><h1>運営者ページ</h1><p>運営者用。検索には出ません。毎朝の更新で中身が新しくなります。</p></div>
+<section class="panel"><h2>よく使うリンク</h2>
+<a class="btn" style="margin:8px 0 0" href="https://claude.ai/artifact/FA9Kv2vZHWVPMYKxGLvTib">手順書を開く</a>
+<a class="btn ghost" style="margin:8px 0 0" href="https://github.com/j1scorelabofficial-tech/j1-score-lab/edit/main/data/input/results.txt">結果を入力する（results.txt）</a>
+<a class="btn ghost" style="margin:8px 0 0" href="https://github.com/j1scorelabofficial-tech/j1-score-lab/actions/workflows/daily.yml">今すぐ更新する（Run workflow）</a>
+<a class="btn ghost" style="margin:8px 0 0" href="../index.html">サイトを見る</a></section>
+<div class="list-head"><div><h1>X投稿</h1></div></div>{blocks}</div></body></html>"""
     (OUT / "index.html").write_text(doc, encoding="utf-8")
 
 
