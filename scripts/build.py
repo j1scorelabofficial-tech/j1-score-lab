@@ -716,7 +716,7 @@ def main():
     base = CFG["base_url"].rstrip("/")
     urls = [p.relative_to(DIST).as_posix() for p in DIST.rglob("*.html") if not p.relative_to(DIST).as_posix().startswith("share/")]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        "".join(f"<url><loc>{base}/{clean_url(u)}</loc></url>\n" for u in sorted(urls)) + "</urlset>\n", encoding="utf-8")
+        "".join(f"<url><loc>{base}/{clean_url(u)}</loc><lastmod>{D['data_updated_at'][:10]}</lastmod></url>\n" for u in sorted(urls)) + "</urlset>\n", encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /share/\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     print(f"built {len(urls)} pages into {DIST}")
     try:  # X投稿用の画像づくり。失敗してもサイトの更新は続ける
