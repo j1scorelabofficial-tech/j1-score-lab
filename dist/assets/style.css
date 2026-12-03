@@ -373,3 +373,19 @@ table.std td.n { font-size: 14px; }
 .col-card { display: grid; gap: 4px; padding: 14px 16px; border-radius: var(--radius); background: var(--panel); border: var(--panel-border); }
 .col-card b { font-size: 15px; line-height: 1.5; }
 .col-card .sub { font-size: 12px; }
+
+/* メニューの横スクロール：白いスクロールバーを出さず、端をフェードさせて「続きがある」ことを示す */
+.nav, .toc { scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-padding: 0 16px;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+          mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+.nav::-webkit-scrollbar, .toc::-webkit-scrollbar { display: none; }
+.nav.at-end, .toc.at-end { -webkit-mask-image: none; mask-image: none; }
+@media (hover: hover) and (pointer: fine) {
+  /* PC：マウスでも動かせるよう、テーマ色の細いバーをホバー時だけ出す */
+  .nav, .toc { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  .nav:hover, .toc:hover { scrollbar-color: var(--mid) transparent; }
+  .nav::-webkit-scrollbar, .toc::-webkit-scrollbar { display: block; height: 4px; }
+  .nav::-webkit-scrollbar-thumb, .toc::-webkit-scrollbar-thumb { background: transparent; border-radius: 4px; }
+  .nav:hover::-webkit-scrollbar-thumb, .toc:hover::-webkit-scrollbar-thumb { background: var(--mid); }
+  .nav::-webkit-scrollbar-track, .toc::-webkit-scrollbar-track { background: transparent; }
+}
