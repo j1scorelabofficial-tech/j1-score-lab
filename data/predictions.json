@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-03T07:02",
- "data_updated_at": "2026-12-03T16:01+09:00",
+ "generated_at": "2026-12-03T07:28",
+ "data_updated_at": "2026-12-03T16:27+09:00",
  "season": "2026/27",
  "league_name": "J1リーグ",
  "source": "manual",
@@ -7489,7 +7489,7 @@
    },
    {
     "id": "verdy-urawa",
-    "date": "2027-02-14T00:00:00+09:00",
+    "date": "2027-02-14T14:00:00+09:00",
     "home": "verdy",
     "away": "urawa",
     "venue": "MUFGスタジアム（国立競技場）",
@@ -7505,16 +7505,6 @@
     "home": "cerezo",
     "away": "vissel",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "fctokyo-nagasaki",
-    "date": "2027-02-20T00:00:00+09:00",
-    "home": "fctokyo",
-    "away": "nagasaki",
-    "venue": "MUFGスタジアム（国立競技場）",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7598,6 +7588,16 @@
     "hg": null,
     "ag": null,
     "status": "NS"
+   },
+   {
+    "id": "fctokyo-nagasaki",
+    "date": "2027-02-20T15:00:00+09:00",
+    "home": "fctokyo",
+    "away": "nagasaki",
+    "venue": "MUFGスタジアム（国立競技場）",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
    }
   ],
   "23": [
@@ -7652,16 +7652,6 @@
     "status": "NS"
    },
    {
-    "id": "kawasaki-machida",
-    "date": "2027-02-27T00:00:00+09:00",
-    "home": "kawasaki",
-    "away": "machida",
-    "venue": "MUFGスタジアム（国立競技場）",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
     "id": "marinos-cerezo",
     "date": "2027-02-27T00:00:00+09:00",
     "home": "marinos",
@@ -7697,6 +7687,16 @@
     "home": "nagasaki",
     "away": "kashiwa",
     "venue": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "kawasaki-machida",
+    "date": "2027-02-27T13:55:00+09:00",
+    "home": "kawasaki",
+    "away": "machida",
+    "venue": "MUFGスタジアム（国立競技場）",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7739,16 +7739,6 @@
     "home": "kawasaki",
     "away": "urawa",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "verdy-marinos",
-    "date": "2027-03-06T00:00:00+09:00",
-    "home": "verdy",
-    "away": "marinos",
-    "venue": "MUFGスタジアム（国立競技場）",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7799,6 +7789,16 @@
     "home": "kashima",
     "away": "chiba",
     "venue": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "verdy-marinos",
+    "date": "2027-03-06T15:00:00+09:00",
+    "home": "verdy",
+    "away": "marinos",
+    "venue": "MUFGスタジアム（国立競技場）",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7999,7 +7999,7 @@
    },
    {
     "id": "chiba-urawa",
-    "date": "2027-03-14T00:00:00+09:00",
+    "date": "2027-03-14T14:00:00+09:00",
     "home": "chiba",
     "away": "urawa",
     "venue": "MUFGスタジアム（国立競技場）",
@@ -8101,7 +8101,7 @@
    },
    {
     "id": "shimizu-kashima",
-    "date": "2027-03-21T00:00:00+09:00",
+    "date": "2027-03-21T18:00:00+09:00",
     "home": "shimizu",
     "away": "kashima",
     "venue": "MUFGスタジアム（国立競技場）",
@@ -9019,10 +9019,10 @@
    },
    {
     "id": "fukuoka-kashima",
-    "date": "2027-05-22T00:00:00+09:00",
+    "date": "2027-05-22T14:00:00+09:00",
     "home": "fukuoka",
     "away": "kashima",
-    "venue": "",
+    "venue": "MUFGスタジアム（国立競技場）",
     "hg": null,
     "ag": null,
     "status": "NS"

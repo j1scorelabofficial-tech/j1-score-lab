@@ -2,7 +2,7 @@
  "source": "manual",
  "season": "2026/27",
  "league_name": "J1リーグ",
- "updated_at": "2026-12-03T16:01+09:00",
+ "updated_at": "2026-12-03T16:27+09:00",
  "teams": [
   {
    "id": "kashima",
@@ -2508,7 +2508,7 @@
   {
    "id": "verdy-urawa",
    "round": 21,
-   "date": "2027-02-14T00:00:00+09:00",
+   "date": "2027-02-14T14:00:00+09:00",
    "home_id": "verdy",
    "away_id": "urawa",
    "venue": "MUFGスタジアム（国立競技場）",
@@ -2530,7 +2530,7 @@
   {
    "id": "fctokyo-nagasaki",
    "round": 22,
-   "date": "2027-02-20T00:00:00+09:00",
+   "date": "2027-02-20T15:00:00+09:00",
    "home_id": "fctokyo",
    "away_id": "nagasaki",
    "venue": "MUFGスタジアム（国立競技場）",
@@ -2684,7 +2684,7 @@
   {
    "id": "kawasaki-machida",
    "round": 23,
-   "date": "2027-02-27T00:00:00+09:00",
+   "date": "2027-02-27T13:55:00+09:00",
    "home_id": "kawasaki",
    "away_id": "machida",
    "venue": "MUFGスタジアム（国立競技場）",
@@ -2783,7 +2783,7 @@
   {
    "id": "verdy-marinos",
    "round": 24,
-   "date": "2027-03-06T00:00:00+09:00",
+   "date": "2027-03-06T15:00:00+09:00",
    "home_id": "verdy",
    "away_id": "marinos",
    "venue": "MUFGスタジアム（国立競技場）",
@@ -3058,7 +3058,7 @@
   {
    "id": "chiba-urawa",
    "round": 26,
-   "date": "2027-03-14T00:00:00+09:00",
+   "date": "2027-03-14T14:00:00+09:00",
    "home_id": "chiba",
    "away_id": "urawa",
    "venue": "MUFGスタジアム（国立競技場）",
@@ -3168,7 +3168,7 @@
   {
    "id": "shimizu-kashima",
    "round": 27,
-   "date": "2027-03-21T00:00:00+09:00",
+   "date": "2027-03-21T18:00:00+09:00",
    "home_id": "shimizu",
    "away_id": "kashima",
    "venue": "MUFGスタジアム（国立競技場）",
@@ -4158,10 +4158,10 @@
   {
    "id": "fukuoka-kashima",
    "round": 36,
-   "date": "2027-05-22T00:00:00+09:00",
+   "date": "2027-05-22T14:00:00+09:00",
    "home_id": "fukuoka",
    "away_id": "kashima",
-   "venue": "",
+   "venue": "MUFGスタジアム（国立競技場）",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
