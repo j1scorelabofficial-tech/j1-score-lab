@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J1の勝敗予想はどう計算している？ 確率の出し方と的中率をすべて公開｜J1スコア予想ラボ</title>
+<meta name="description" content="J1スコア予想ラボの勝敗確率とスコア予想の出し方を解説。使っているデータ、的中率、試して採用しなかった方法、予想にできないことまで正直に公開しています。">
+<link rel="canonical" href="https://j1-score-lab.pages.dev/column/how-it-works.html">
+<meta property="og:title" content="J1の勝敗予想はどう計算している？ 確率の出し方と的中率をすべて公開｜J1スコア予想ラボ">
+<meta property="og:description" content="J1スコア予想ラボの勝敗確率とスコア予想の出し方を解説。使っているデータ、的中率、試して採用しなかった方法、予想にできないことまで正直に公開しています。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="J1スコア予想ラボ">
+<meta property="og:image" content="https://j1-score-lab.pages.dev/share/yosou.png?v=18">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1D1240">
+<meta name="google-site-verification" content="Och0-Gz13_Udrz8w82XogwrXIbncr_-zRRynU5No3zg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "J1の勝敗予想はどう計算している？ 確率の出し方と的中率をすべて公開", "description": "J1スコア予想ラボの勝敗確率とスコア予想の出し方を解説。使っているデータ、的中率、試して採用しなかった方法、予想にできないことまで正直に公開しています。", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@type": "Organization", "name": "J1スコア予想ラボ", "url": "https://j1-score-lab.pages.dev/"}, "publisher": {"@type": "Organization", "name": "J1スコア予想ラボ"}, "mainEntityOfPage": "https://j1-score-lab.pages.dev/column/how-it-works.html"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://j1-score-lab.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://j1-score-lab.pages.dev/column/"}, {"@type": "ListItem", "position": 3, "name": "J1の勝敗予想はどう計算している？ 確率の出し方と的中率をすべて公開"}]}]</script>
+</head>
+<body>
+<div class="wrap">
+<header class="hdr">
+<a class="hdr-back" href="../index.html" onclick="if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return false}" aria-label="前のページに戻る">‹</a><a class="logo" href="../index.html"><svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5" fill="#3B2A8C"/><path d="M6 15l4-8 3 5 3-3" stroke="#C6FF3D" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>J1スコア予想ラボ</a>
+<span class="round">J1 第18節</span>
+</header>
+<nav class="nav" aria-label="メインメニュー"><a href="../index.html">今節の予想</a><a href="../toto.html">toto予想</a><a href="../standings.html">順位表</a><a href="../season.html">順位予想</a><a href="../results.html">日程・結果</a><a href="../ranking.html">データランキング</a><a href="../column/index.html" aria-current="page">コラム</a></nav>
+
+<main>
+<nav class="crumbs" aria-label="パンくずリスト"><a href="../index.html">トップ</a> › <a href="index.html">コラム</a></nav>
+<article class="article">
+<h1>J1の勝敗予想はどう計算している？ 確率の出し方と的中率をすべて公開</h1>
+<p class="meta">2026年12月3日 ・ J1スコア予想ラボ</p>
+<p>J1スコア予想ラボでは、J1の全試合について「ホーム勝ち・引き分け・アウェイ勝ち」の確率と、いちばん起こりやすいスコアを毎日更新しています。この記事では、その数字をどうやって出しているのかを、専門知識がなくても分かるように説明します。いいところだけでなく、当たらない部分や予想にできないことも書きました。</p>
+<h3>この記事で分かること</h3>
+<ul><li>予想に使っているデータ</li><li>勝ち・分け・負けの確率とスコアの出し方</li><li>実際の的中率（今季とSランク）</li><li>試したけれど採用しなかった方法</li><li>この予想にできないこと</li></ul>
+<h3>使っているデータは「試合結果」だけ</h3>
+<p>予想のもとになっているのは、J1の試合結果（どちらが何点取ったか）です。</p>
+<div class="tbl"><table><thead><tr><th>データ</th><th>扱い</th></tr></thead><tbody><tr><td>今季（2026-27シーズン）のJ1</td><td>いちばん重く使う</td></tr><tr><td>2026年の百年構想リーグ</td><td>今季と同じくらい重く使う</td></tr><tr><td>2024年・2025年のJ1</td><td>少し軽くして使う</td></tr></tbody></table></div>
+<p>さらに、同じシーズンの中でも新しい試合ほど重く扱っています。目安として、1年あまり（約60週）前の試合は今週の試合の半分くらいの重さです。チームの調子や顔ぶれは時間とともに変わるので、最近の結果を信じる、という考え方です。</p>
+<p>試合結果だけを使う理由は、だれでも確かめられる公式の記録だからです。記事の数字は、Jリーグ公式の試合結果と照らし合わせれば誰でも検算できます。</p>
+<h3>確率の出し方：3つのステップ</h3>
+<p><strong>ステップ1：各チームの「攻撃力」と「守備力」を出す</strong></p>
+<p>「どの相手から何点取ったか」「何点取られたか」から、チームごとの攻撃力と守備力を数字にします。強い相手から取った1点は高く、弱い相手から取った1点は少し低く評価されます。ホームで戦う有利さもここで数えます。</p>
+<p><strong>ステップ2：その試合で何点入りそうかを出す</strong></p>
+<p>「ホームチームの攻撃力」と「アウェイチームの守備力」を組み合わせて、ホームチームが平均して何点取りそうかを出します。逆も同じです。サイトに出ている「予想得点」はこの数字です。</p>
+<p><strong>ステップ3：スコアごとの確率を足し上げる</strong></p>
+<p>平均の得点が分かると、0-0、1-0、2-1……とスコアごとの起こりやすさが計算できます。サッカーの得点の入り方によく合う、統計学の定番の計算方法（ポアソン分布）を使っています。0-0や1-1のような少ない点の引き分けは、そのままだと少なめに出るため、実際の試合に合うように少し補正しています。</p>
+<p>こうして出たスコアごとの確率を、「ホームが多く取るスコア」「同点のスコア」「アウェイが多く取るスコア」に分けて足すと、勝ち・分け・負けの確率になります。いちばん確率の高いスコアが「予想スコア」です。</p>
+<h3>試合数が少ないチームは「平均に寄せて」考える</h3>
+<p>昇格したばかりのチームなど、J1での試合が少ないチームは、たまたま大勝・大敗しただけで数字が大きくぶれます。そこで、試合数が少ないうちはリーグの平均に近い力だと考え、試合が増えるほどそのチームの本当の数字に近づけていきます。シーズン序盤に極端な予想が出にくいのはこのためです。</p>
+<h3>的中率：だいたい2試合に1試合</h3>
+<div class="tbl"><table><thead><tr><th>対象</th><th>勝ち・分け・負けの的中率</th></tr></thead><tbody><tr><td>今季の全試合（第17節まで）</td><td>約51.5%</td></tr><tr><td>Sランク（いちばん自信のある予想）※</td><td>約60%</td></tr></tbody></table></div>
+<p>※Sランクは、終わった試合をあとから予想し直して確かめた数字です（過去75節）。</p>
+<p>結果は3通りあるので、でたらめに選ぶと約33%です。それよりは当たりますが、半分は外れます。サッカーは1点で結果が変わり、引き分けも4試合に1試合ほどある競技です。「必ず当たる予想」はどこにもない、というのが正直なところです。外れた試合も<a href="../results.html">日程・結果</a>にすべて残しています。</p>
+<h3>試したけれど採用しなかった方法</h3>
+<p>「入れたほうが当たりそう」と思える方法を、過去の試合で1つずつ確かめました。当たりが増えなかったものは使っていません。</p>
+<div class="tbl"><table><thead><tr><th>試した方法</th><th>結果</th></tr></thead><tbody><tr><td>2023年のJ1の結果も加える</td><td>当たりは増えなかった</td></tr><tr><td>前の年の順位を加える</td><td>当たりは増えなかった</td></tr><tr><td>昇格チームを特別扱いする</td><td>当たりは増えなかった</td></tr><tr><td>シュート数・xG（決定機の質）を加える</td><td>当たりは増えなかった</td></tr></tbody></table></div>
+<p>特にシュート数やxGは「内容では勝っていた」を表す人気の指標ですが、少なくとも今のデータでは、試合結果だけで予想したときと差が出ませんでした。データを増やせば増やすほど当たるわけではない、というのが検証して分かったことです。</p>
+<h3>この予想にできないこと</h3>
+<ul><li><strong>けが人・出場停止・ターンオーバー</strong>：主力の欠場は基本的に入っていません</li><li><strong>監督交代や大型補強</strong>：結果に表れるまで、数字には反映されません</li><li><strong>天気・ピッチ・移動の疲れ</strong>：入っていません</li><li><strong>モチベーション</strong>：優勝や残留がかかった試合かどうかは区別していません</li></ul>
+<p>試合前にスタメンやニュースを見て、「この予想に何が入っていないか」を考えながら使ってもらうのがおすすめです。</p>
+<h3>更新のタイミング</h3>
+<p>予想は毎朝6時ごろに自動で更新されます。結果が入るたびに攻撃力・守備力が計算し直されるので、同じ試合でも試合が近づくにつれて確率が少し変わることがあります。試合後は、キックオフ直前の予想と実際の結果を見比べられる「答え合わせ」ページを残しています。</p>
+<h3>よくある質問</h3>
+<p><strong>Q. 予想は人が手で決めていますか？</strong><br>A. いいえ。上の計算を毎日自動で行っています。人の好みで数字を動かすことはしていません。</p>
+<p><strong>Q. 確率60%なら、その結果になりますか？</strong><br>A. 10回同じ試合をしたら6回くらいはそうなる、という意味です。残りの4回は別の結果になります。</p>
+<p><strong>Q. totoの予想にも使えますか？</strong><br>A. <a href="../toto.html">toto予想</a>のページで、この確率をもとに1口の選び方とダブルの置き方を出しています。過去64回分で確かめた結果も載せています。</p>
+<h3>まとめ</h3>
+<ul><li>使うのは公式の試合結果だけ。新しい試合ほど重く扱う</li><li>攻撃力と守備力から得点を予想し、スコアごとの確率を足して勝ち・分け・負けを出す</li><li>今季の的中率は約51.5%。外れた試合も含めてすべて公開</li><li>当たりが増えなかった方法は使わない</li><li>けが人や監督交代などは入っていない</li></ul>
+
+</article>
+<section class="panel"><h2>関連ページ</h2><ul class="col-list"><li><a href="../index.html">今節のスコア予想</a></li><li><a href="../season.html">順位予想（優勝・降格の確率）</a></li><li><a href="../toto.html">toto予想</a></li></ul></section>
+
+</main>
+<div style="padding:20px 16px 0;display:flex;gap:10px"><a class="btn ghost" href="../index.html" onclick="if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return false}" style="flex:1;margin:0">‹ 前のページへ</a><a class="btn ghost" href="../index.html" style="flex:1;margin:0">トップへ</a></div>
+<footer class="foot">
+<p>データは毎朝6時に自動更新 ・ 最終更新 12/3（木） 15:27</p>
+<p>予想は統計モデルによる確率で、結果を保証するものではありません。<a href="../about.html">予想の仕組み</a></p>
+<p>© J1スコア予想ラボ</p>
+</footer>
+</div>
+</body>
+</html>
