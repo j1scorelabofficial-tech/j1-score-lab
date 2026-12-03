@@ -57,6 +57,20 @@ def clean_url(path):
     return path[:-5] if path.endswith(".html") else path
 
 
+def breadcrumb(path, title):
+    """検索結果に「ホーム › 順位表 › チーム名」のような道筋を出すための構造化データ。"""
+    if path == "index.html":
+        return None
+    base = CFG["base_url"].rstrip("/")
+    items = [("ホーム", base + "/")]
+    parent = {"match": ("今節の予想", "index.html"), "team": ("順位表", "standings.html"), "column": ("コラム", "column/index.html")}.get(path.split("/")[0]) if "/" in path else None
+    if parent and path != parent[1]:
+        items.append((parent[0], base + "/" + clean_url(parent[1])))
+    items.append((title.split("｜")[0], base + "/" + clean_url(path)))
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(items, 1)]}
+
+
 def page(path, title, desc, body, nav="", jsonld=None):
     depth = path.count("/")
     up = "../" * depth
@@ -65,6 +79,9 @@ def page(path, title, desc, body, nav="", jsonld=None):
             ("results.html", "日程・結果", "results"), ("ranking.html", "データランキング", "ranking"), ("column/index.html", "コラム", "column")]
     navhtml = "".join(f'<a href="{up}{h}"{" aria-current=\"page\"" if k == nav else ""}>{t}</a>' for h, t, k in navs)
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
+    bc = breadcrumb(path, title)
+    if bc and "BreadcrumbList" not in ld:
+        ld += f'\n<script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>'
     note = ""
     back_js = "if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return false}"
     is_top = path == "index.html"
@@ -109,6 +126,7 @@ def page(path, title, desc, body, nav="", jsonld=None):
 <footer class="foot">
 <p>データは毎朝6時に自動更新 ・ 最終更新 {dt(D['data_updated_at'])}</p>
 <p>予想は統計モデルによる確率で、結果を保証するものではありません。<a href="{up}about.html">予想の仕組み</a></p>
+<p class="foot-links"><a href="{up}operator.html">運営者情報</a><a href="{up}privacy.html">プライバシーポリシー</a><a href="{up}contact.html">お問い合わせ</a></p>
 <p>© {SITE}</p>
 </footer>
 </div>
@@ -687,6 +705,8 @@ def main():
     build_results()
     build_toto()
     build_archive()
+    import legal
+    legal.build(page, SITE)
     try:
         import columns
         n = columns.build(page, SITE, CFG, ROOT)
@@ -694,7 +714,7 @@ def main():
     except Exception as ex:
         print(f"コラムのページは作れませんでした: {ex}")
     base = CFG["base_url"].rstrip("/")
-    urls = [p.relative_to(DIST).as_posix() for p in DIST.rglob("*.html")]
+    urls = [p.relative_to(DIST).as_posix() for p in DIST.rglob("*.html") if not p.relative_to(DIST).as_posix().startswith("share/")]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"<url><loc>{base}/{clean_url(u)}</loc></url>\n" for u in sorted(urls)) + "</urlset>\n", encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /share/\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")

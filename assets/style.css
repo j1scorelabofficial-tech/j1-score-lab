@@ -422,3 +422,15 @@ table.std td.n { font-size: 14px; }
 .toto-ans b { display: block; font-size: 22px; color: var(--acc); letter-spacing: .06em; margin-top: 2px; }
 .season-sum { margin: 6px 0 8px !important; padding: 10px 12px; border-radius: 12px; background: var(--panel-2); border: var(--panel-border); color: var(--ink) !important; font-size: 13.5px; line-height: 1.75; }
 .season-sum b { color: var(--acc); }
+
+/* 運営者情報・プライバシー・お問い合わせ */
+.legal p { font-size: 13.5px; line-height: 1.9; margin: 0 0 10px; }
+.legal p:last-child { margin-bottom: 0; }
+.legal a { color: var(--acc); }
+.kv { display: grid; grid-template-columns: 5.5em 1fr; gap: 8px 12px; margin: 0; font-size: 13.5px; }
+.kv dt { color: var(--sub); }
+.kv dd { margin: 0; word-break: break-all; }
+.kv a, .mail-big a { color: var(--acc); }
+.mail-big { font-size: 17px !important; font-weight: 700; word-break: break-all; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.foot-links a { color: inherit; }
