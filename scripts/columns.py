@@ -10,6 +10,7 @@
     最後に「comment: 〜」の行を書くと「運営者のひとこと」として表示する（任意）。
 ファイル名の先頭を 001- のような番号にしておくと、一覧で新しい順に並ぶ。
 """
+import datetime
 import html
 import json
 import re
@@ -117,8 +118,9 @@ def build(page, site, cfg, root):
         body = f"""<main>
 <nav class="crumbs" aria-label="パンくずリスト"><a href="../index.html">トップ</a> › <a href="index.html">コラム</a></nav>
 <article class="article">
+<header class="art-head"><span class="col-tag">{e(a.get("tag", "コラム"))}</span>
 <h1>{e(a['title'])}</h1>
-<p class="meta">{datestr} ・ {e(site)}</p>
+<p class="meta">{datestr} ・ 約{max(1, round(len(re.sub(r"<[^>]+>", "", a["html"])) / 500))}分で読めます ・ {e(site)}</p></header>
 {a['html']}
 {cm}
 </article>
@@ -134,11 +136,25 @@ def build(page, site, cfg, root):
                   {"@type": "ListItem", "position": 2, "name": "コラム", "item": base + "/column/"},
                   {"@type": "ListItem", "position": 3, "name": a["title"]}]}]
         page(f"column/{a['slug']}.html", f"{a['title']}｜{site}", a.get("description", a["title"]), body, "column", ld)
-    items = "".join(f'<a class="col-card" href="{a["slug"]}.html"><span class="sub">{e(a.get("date", ""))}</span><b>{e(a["title"])}</b><span class="sub">{e(a.get("description", ""))}</span></a>' for a in arts)
+    today = datetime.date.today()
+    cards = []
+    for i, a in enumerate(arts):
+        tag = e(a.get("tag", "コラム"))
+        mins = max(1, round(len(re.sub(r"<[^>]+>", "", a["html"])) / 500))
+        try:
+            new = (today - datetime.date.fromisoformat(a.get("date", ""))).days <= 14
+        except ValueError:
+            new = False
+        num = len(arts) - i
+        cards.append(f'<a class="col-card" href="{a["slug"]}.html"><span class="col-no n">{num:02d}</span>'
+                     f'<span class="col-tags"><span class="col-tag">{tag}</span>{'<span class="col-new">NEW</span>' if new else ""}</span>'
+                     f'<b>{e(a["title"])}</b><span class="col-desc">{e(a.get("description", ""))}</span>'
+                     f'<span class="col-foot"><span class="n">{e(a.get("date", "").replace("-", "."))}</span><span>約{mins}分で読めます</span><span class="col-go">読む →</span></span></a>')
+    items = "".join(cards)
     if not items:
         items = '<p class="sub" style="padding:0 16px">準備中です。</p>'
     body = f"""<main>
-<div class="about-hero"><h1>コラム</h1><p>J1のデータと予想の検証から分かったことを書いています。予想の仕組みや当たり外れも、すべて正直に公開しています。</p></div>
+<div class="col-hero"><span class="col-kicker n">COLUMN</span><h1>コラム</h1><p>J1のデータと予想の検証から分かったことを書いています。予想の仕組みや当たり外れも、すべて正直に公開しています。</p><span class="col-count">記事 <b class="n">{len(arts)}</b> 本</span></div>
 <div class="col-cards">{items}</div>
 </main>"""
     page("column/index.html", f"コラム｜{site}", "J1のデータと予想の検証から分かったことをまとめたコラム。予想の仕組み、的中率、優勝・降格の確率など。", body, "column")
