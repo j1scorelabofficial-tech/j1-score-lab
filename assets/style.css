@@ -345,3 +345,31 @@ table.std td.n { font-size: 14px; }
 .plan .h .k { margin-left: auto; font-family: var(--num); color: var(--acc); }
 .plan p { margin: 2px 0 0; font-size: 12px; color: var(--sub); }
 .badge { font-size: 11px; background: var(--acc); color: var(--acc-ink); border-radius: 999px; padding: 1px 8px; font-weight: 700; }
+
+/* コラム */
+.crumbs { padding: 12px 16px 0; font-size: 12px; color: var(--sub); }
+.crumbs a { color: var(--sub); text-decoration: underline; text-underline-offset: 2px; }
+.article { padding: 8px 20px 4px; }
+.article h1 { font-size: 22px; line-height: 1.45; margin-top: 6px; }
+.article .meta { font-size: 12px; color: var(--sub); margin: 6px 0 16px; }
+.article h2, .article h3 { font-size: 17px; margin: 28px 0 8px; padding-left: 10px; border-left: 4px solid var(--acc); line-height: 1.5; }
+.article p { margin: 0 0 14px; }
+.article ul, .article ol { margin: 0 0 14px; padding-left: 1.4em; }
+.article li { margin-bottom: 4px; }
+.article strong { color: var(--acc); }
+.article a { color: var(--acc); text-decoration: underline; text-underline-offset: 2px; }
+.article blockquote { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; background: var(--panel); color: var(--sub); font-size: 13px; }
+.article .tbl { overflow-x: auto; margin: 0 0 16px; }
+.article table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.article th, .article td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.article th { color: var(--sub); font-weight: 700; background: var(--panel); }
+.op-comment { margin: 20px 0 8px; padding: 14px 16px; border-radius: 12px; background: var(--panel-2); border: var(--panel-border); }
+.op-comment b { font-size: 13px; color: var(--acc); }
+.op-comment p { margin: 6px 0 0; }
+.col-list { margin: 0; padding-left: 1.2em; font-size: 13px; }
+.col-list li { margin: 6px 0; }
+.col-list a { text-decoration: underline; text-underline-offset: 2px; }
+.col-cards { display: grid; gap: 10px; padding: 8px 16px 0; }
+.col-card { display: grid; gap: 4px; padding: 14px 16px; border-radius: var(--radius); background: var(--panel); border: var(--panel-border); }
+.col-card b { font-size: 15px; line-height: 1.5; }
+.col-card .sub { font-size: 12px; }

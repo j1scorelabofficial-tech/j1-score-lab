@@ -46,7 +46,7 @@ def page(path, title, desc, body, nav="", jsonld=None):
     up = "../" * depth
     canonical = CFG["base_url"].rstrip("/") + "/" + path.replace("index.html", "")
     navs = [("index.html", "今節の予想", "top"), ("toto.html", "toto予想", "toto"), ("standings.html", "順位表", "standings"), ("season.html", "順位予想", "season"),
-            ("results.html", "日程・結果", "results"), ("ranking.html", "データランキング", "ranking")]
+            ("results.html", "日程・結果", "results"), ("ranking.html", "データランキング", "ranking"), ("column/index.html", "コラム", "column")]
     navhtml = "".join(f'<a href="{up}{h}"{" aria-current=\"page\"" if k == nav else ""}>{t}</a>' for h, t, k in navs)
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     note = ""
@@ -428,8 +428,8 @@ def build_about():
     m = D["matches"][0]
     h, a = T[m["home"]], T[m["away"]]
     flow = "".join(f'<div class="st"><b class="n">{i}</b><div><strong>{t}</strong><span>{d}</span></div></div>' for i, (t, d) in enumerate([
-        ("試合記録を集める", "今季と前シーズンのJ1全試合の得点・失点、欠場者の情報を毎朝読み込む"),
-        ("チームの強さを数字にする", "攻撃力と守備力を、リーグ平均と比べて計算（最近の試合ほど重視し、前シーズンの成績も土台にする）"),
+        ("試合記録を集める", "今季・百年構想リーグ・2024〜2025年のJ1全試合の得点と失点、欠場者の情報を毎朝読み込む"),
+        ("チームの強さを数字にする", "攻撃力と守備力を、リーグ平均と比べて計算（最近の試合ほど重視し、過去のシーズンも土台にする）"),
         ("期待得点を出す", "自分の攻撃力と相手の守備力から、何点取りそうかを計算"),
         ("スコアの確率を出す", "期待得点から各スコアの確率を出し、勝ち・分け・負けの確率と予想スコアを決定")], 1))
     body = f"""<main>
@@ -444,6 +444,8 @@ def build_about():
 <div class="row"><span class="rank rank-B">B</span><b>やや傾きがある試合</b><span>46%以上</span></div>
 <div class="row"><span class="rank rank-C">C</span><b>読みにくい試合</b><span>46%未満</span></div>
 <p class="sub" style="font-size:12px;margin:8px 0 0">勝ち・分け・負けのうち一番高い確率で決めています。</p></section>
+<section class="panel"><h2>もっとくわしく</h2><p style="margin:0;font-size:13px">使っているデータ、的中率、試して採用しなかった方法、予想にできないことまで、コラムでくわしく公開しています。</p>
+<a class="btn" href="column/how-it-works.html">確率の出し方と的中率を読む<span aria-hidden="true">→</span></a></section>
 <p class="sample-note">予想は確率であり、結果を保証するものではありません。</p>
 </main>"""
     page("about.html", f"予想の仕組み｜{SITE}", "J1スコア予想ラボの予想方法。攻撃力・守備力から期待得点を出し、スコアの確率を計算する統計モデルをかんたんに解説。", body, "")
@@ -644,6 +646,12 @@ def main():
     build_results()
     build_toto()
     build_archive()
+    try:
+        import columns
+        n = columns.build(page, SITE, CFG, ROOT)
+        print(f"columns: {n}")
+    except Exception as ex:
+        print(f"コラムのページは作れませんでした: {ex}")
     base = CFG["base_url"].rstrip("/")
     urls = [p.relative_to(DIST).as_posix() for p in DIST.rglob("*.html")]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
