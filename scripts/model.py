@@ -274,6 +274,18 @@ def results_by_round(fixtures):
     return rounds
 
 
+def kicked_off(iso):
+    """キックオフ時刻を過ぎたか。時刻未定（00:00）の試合は、その日になったら始まったものとみなす。"""
+    try:
+        ko = datetime.fromisoformat(iso)
+    except ValueError:
+        return False
+    now = datetime.now(ko.tzinfo) if ko.tzinfo else datetime.now()
+    if ko.hour == 0 and ko.minute == 0:
+        return now.date() >= ko.date()
+    return now >= ko
+
+
 def update_log(matches, fixtures):
     """試合前の予想を記録し、終わった試合の的中率を出す（サイトには出さず裏で保存）。"""
     path = ROOT / "data" / "prediction_log.json"
@@ -281,7 +293,7 @@ def update_log(matches, fixtures):
     status = {str(f["id"]): f for f in fixtures}
     for m in matches:
         f = status[str(m["id"])]
-        if f["status"] != "FT":  # 試合前なら最新の予想で上書き
+        if f["status"] != "FT" and not kicked_off(f["date"]):  # キックオフ前だけ最新の予想で上書き（試合が始まったら記録を固定）
             side = max((m["p_home"], "H"), (m["p_draw"], "D"), (m["p_away"], "A"))[1]
             log[str(m["id"])] = {"score": m["score"], "side": side, "rank": m["rank"], "made_at": datetime.now().isoformat(timespec="minutes")}
             # 試合後もページを残すため、試合前の予想をまるごと保存しておく（試合が始まったら上書きしない）

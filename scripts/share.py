@@ -219,6 +219,11 @@ def main():
     ensure_font()
     items = []
     shoot(yosou_html(), OUT / "yosou.png")
+    try:  # SNSのリンクカード用（/share/ は検索エンジン向けに止めているので、トップ直下にも置く）
+        import shutil
+        shutil.copy(OUT / "yosou.png", DIST / "og.png")
+    except Exception as ex:
+        print(f"og.png のコピーに失敗: {ex}")
     first = min(m["date"] for m in D["matches"])
     items.append((f"第{D['round']}節の予想", "yosou.png", post_yosou(), f"おすすめ：{day(first)}の前日か当日の朝に投稿"))
     k = kekka()

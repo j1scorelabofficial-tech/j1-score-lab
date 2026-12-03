@@ -75,7 +75,7 @@ def page(path, title, desc, body, nav="", jsonld=None):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE}">
-<meta property="og:image" content="{CFG["base_url"].rstrip("/")}/share/yosou.png?v={D['round']}">
+<meta property="og:image" content="{CFG["base_url"].rstrip("/")}/og.png?v={D['round']}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1D1240">
 {gsv}
@@ -232,7 +232,7 @@ def build_index():
                 f'<span class="hl-v"><b class="n">{value}</b><small>{note_}</small></span></a>')
     highlights = (hl("ゴールが一番多そう", goals, f'{goals["xg"][0] + goals["xg"][1]:.1f}', "予想される合計得点")
                   + hl("引き分けになりやすい", draw, pct(draw["p_draw"]), "引き分けの確率")
-                  + hl("番狂わせが起きそう", up_m, pct(up_p), f'{T[up_t]["short"]}（{rank_of_team[up_t]}位）が勝つ確率'))
+                  + hl("下位チームに勝機", up_m, pct(up_p), f'{T[up_t]["short"]}（{rank_of_team[up_t]}位）が勝つ確率'))
     injs = [i for m in ms for i in m["injuries"]]
     seen = set(); inj_rows = ""
     for i in injs:
@@ -543,12 +543,13 @@ def toto_numbers():
 
 
 def weekend_only(ms):
-    """totoの対象は週末の試合。いちばん試合が多い週の金〜日の試合だけを残す（平日開催・延期分を外す）。"""
+    """totoの対象は土日の試合。いちばん試合が多い週の土・日の試合だけを残す。
+    金曜の試合はtotoの販売締切より前に行われるため対象外（例：toto第1673回は第15節の土曜7試合のみ）。平日開催・延期分も外す。"""
     from collections import Counter
     if not ms:
         return []
     wk = Counter(datetime.fromisoformat(m["date"]).isocalendar()[:2] for m in ms).most_common(1)[0][0]
-    return [m for m in ms if datetime.fromisoformat(m["date"]).isocalendar()[:2] == wk and datetime.fromisoformat(m["date"]).weekday() >= 4]
+    return [m for m in ms if datetime.fromisoformat(m["date"]).isocalendar()[:2] == wk and datetime.fromisoformat(m["date"]).weekday() >= 5]
 
 
 def toto_plan(ms, k):
@@ -592,7 +593,7 @@ def build_toto():
         trs += (f'<div class="trow"><div class="l"><span class="no">{i}</span><a class="mt" href="match/{m["id"]}.html"><b>{e(h["short"])} <span class="sub" style="font-weight:400;font-size:12px">vs</span> {e(a["short"])}</b>'
                 f'<small>{dt(m["date"])}</small></a><span class="t3">{cells}</span></div>{notehtml}</div>')
     if len(rows) < 10:
-        trs += f'<p class="sub" style="font-size:12px;margin:8px 0 0">今節の週末開催は{len(rows)}試合です。平日開催・延期の試合はtotoの対象外のため載せていません。</p>'
+        trs += f'<p class="sub" style="font-size:12px;margin:8px 0 0">今節の土日開催は{len(rows)}試合です。金曜などの平日開催・延期の試合はtotoの対象外のため載せていません。</p>'
     dbl = sorted([r for r in rows if r["double"]], key=lambda r: r["dbl_rank"])
     dbl_names = " と ".join(f'{T[r["m"]["home"]]["short"]} vs {T[r["m"]["away"]]["short"]}' for r in dbl)
     more = sorted(rows, key=lambda r: r["dbl_rank"])[2:4]
@@ -617,7 +618,7 @@ def build_toto():
         hist = '<p class="sub" style="font-size:13px;margin:0">答え合わせは第18節の結果から、ここに毎節たまっていきます。外れた節もそのまま載せます。</p>'
     body = f"""<main>
 <div class="about-hero"><p class="sub" style="margin:0;font-size:12px">{no}J1 第{cur}節</p><h1>toto予想 1・0・2 と確率</h1>
-<p>totoの対象試合のうち、J1の試合を予想しています。数字はその結果になる確率です。J2・J3の試合はデータ対象外です。</p></div>
+<p>今節の土日に行われるJ1の試合（totoの対象になる試合）を予想しています。数字はその結果になる確率です。実際の対象試合と並び順はtoto公式サイトで確認してください。J2・J3の試合はデータ対象外です。</p></div>
 <div class="tstats"><div><small>おすすめどおりなら</small><b>{exp1:.1f}<span>/{len(rows)}</span></b><small>試合的中の目安</small></div>
 <div><small>接戦2試合をダブルなら</small><b>{exp2:.1f}<span>/{len(rows)}</span></b><small>試合的中の目安</small></div>
 <div><small>過去{TOTO_BACKTEST['rounds']}回の検証</small><b>{bt[0]}<span>試合</span></b><small>1口の平均的中</small></div></div>
