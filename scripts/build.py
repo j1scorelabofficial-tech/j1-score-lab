@@ -41,6 +41,9 @@ def kit(tid):
     return f'<span class="kit" aria-hidden="true"><i style="background:{tcol(tid)}"></i></span>'
 
 
+NAV_JS = """<script>(function(){var n=document.querySelector('.nav');if(!n)return;var a=n.querySelector('[aria-current]');if(a){n.scrollLeft=(a.getBoundingClientRect().left-n.getBoundingClientRect().left)-(n.clientWidth-a.offsetWidth)/2;}function f(){n.classList.toggle('at-end',n.scrollLeft+n.clientWidth>=n.scrollWidth-4);}n.addEventListener('scroll',f,{passive:true});f();})();</script>"""  # メニューの今いるページを中央に寄せ、右端まで来たらフェードを消す
+
+
 def clean_url(path):
     """Cloudflare Pages は .html を外したURLに転送するので、正式なURLも .html なしにそろえる。"""
     if path.endswith("index.html"):
@@ -92,6 +95,7 @@ def page(path, title, desc, body, nav="", jsonld=None):
 <span class="round">J1 第{D['round']}節</span>
 </header>
 <nav class="nav" aria-label="メインメニュー">{navhtml}</nav>
+{NAV_JS}
 {note}
 {body}
 {backbottom}
