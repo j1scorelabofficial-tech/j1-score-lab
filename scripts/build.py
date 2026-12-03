@@ -19,6 +19,11 @@ WD = "月火水木金土日"
 e = html.escape
 
 
+def upd_short():
+    d = datetime.fromisoformat(D["data_updated_at"])
+    return f"{d.month}/{d.day} {d.hour}:{d.minute:02d}"
+
+
 def dt(iso, with_time=True):
     d = datetime.fromisoformat(iso)
     s = f"{d.month}/{d.day}（{WD[d.weekday()]}）"
@@ -84,7 +89,8 @@ def page(path, title, desc, body, nav="", jsonld=None):
 {gsv}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="{up}assets/style.css">
 {ld}
 </head>
@@ -92,7 +98,7 @@ def page(path, title, desc, body, nav="", jsonld=None):
 <div class="wrap">
 <header class="hdr">
 {hdrback}<a class="logo" href="{up}index.html"><svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5" fill="#3B2A8C"/><path d="M6 15l4-8 3 5 3-3" stroke="#C6FF3D" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>{SITE}</a>
-<span class="round">J1 第{D['round']}節</span>
+<span class="round">J1 第{D['round']}節<small>{upd_short()} 更新</small></span>
 </header>
 <nav class="nav" aria-label="メインメニュー">{navhtml}</nav>
 {NAV_JS}
@@ -462,6 +468,18 @@ def build_about():
     page("about.html", f"予想の仕組み｜{SITE}", "J1スコア予想ラボの予想方法。攻撃力・守備力から期待得点を出し、スコアの確率を計算する統計モデルをかんたんに解説。", body, "")
 
 
+def season_summary(rows_):
+    """表の上に置く一言まとめ。優勝争いの先頭と、降格の危険がいちばん高いチーム。"""
+    (t1, v1), (t2, v2) = sorted(rows_, key=lambda x: -x[1]["p_title"])[:2]
+    tr, vr = max(rows_, key=lambda x: x[1]["p_releg"])
+    if v1["p_title"] >= 0.9:
+        head = f'優勝は<b>{e(T[t1]["short"])}</b>がほぼ確実（{v1["p_title"]*100:.0f}%）'
+    else:
+        head = f'優勝争いは<b>{e(T[t1]["short"])}</b>がリード（{v1["p_title"]*100:.0f}%）、追うのは{e(T[t2]["short"])}（{v2["p_title"]*100:.0f}%）'
+    tail = f'。降格の危険がいちばん高いのは<b>{e(T[tr]["short"])}</b>（{vr["p_releg"]*100:.0f}%）' if vr["p_releg"] >= 0.005 else ""
+    return head + tail + "。"
+
+
 def build_season():
     sim = D["simulation"]
     rows_ = sorted(sim["teams"].items(), key=lambda x: (x[1]["exp_rank"]))
@@ -486,7 +504,7 @@ def build_season():
                 f'<span class="track"><i class="zone" style="left:{(N-3)/N*100:.1f}%;width:{3/N*100:.1f}%"></i><i class="band" style="left:{left:.1f}%;width:{width:.1f}%;background:{tcol(t)}"></i></span>'
                 f'<span class="n rv">{a_}〜{b_}位</span></a>')
     body = f"""<main>
-<div class="about-hero"><h1>J1 順位予想（優勝・降格の確率）</h1><p>残り{sim['remaining']}試合を{sim['runs']:,}回シミュレーションした結果です。第{D['round']-1}節終了時点、毎朝更新。</p></div>
+<div class="about-hero"><h1>J1 順位予想（優勝・降格の確率）</h1><p class="season-sum">{season_summary(rows_)}</p><p>残り{sim['remaining']}試合を{sim['runs']:,}回シミュレーションした結果です。第{D['round']-1}節終了時点、毎朝更新。</p></div>
 <section class="panel"><div class="sim head"><span></span><span>予想順位</span><span class="head-r">優勝する<br>確率</span><span class="head-r">降格する<br>確率</span><span class="head-r">予想<br>勝点</span></div>{rows}
 <p class="sub" style="font-size:12px;margin:10px 0 0">シーズン終了時に1位になる確率と、下位{sim['relegation']}チーム（J2降格）に入る確率です。「—」は0.5%未満。</p></section>
 <section class="panel"><h2>最終順位の予想範囲</h2><p class="lead">8割の確率でこの順位の範囲に入る見込み ・ 右端の赤い帯は降格圏</p>
@@ -622,12 +640,14 @@ def build_toto():
         hist = '<p class="sub" style="font-size:13px;margin:0">答え合わせは第18節の結果から、ここに毎節たまっていきます。外れた節もそのまま載せます。</p>'
     body = f"""<main>
 <div class="about-hero"><p class="sub" style="margin:0;font-size:12px">{no}J1 第{cur}節</p><h1>toto予想 1・0・2 と確率</h1>
-<p>今節の土日に行われるJ1の試合（totoの対象になる試合）を予想しています。数字はその結果になる確率です。実際の対象試合と並び順はtoto公式サイトで確認してください。J2・J3の試合はデータ対象外です。</p></div>
+<p class="toto-ans">おすすめ（上から順に）<b class="n">{"・".join(TOTO_MARK[r["pick"]] for r in rows)}</b></p>
+<p>数字はその結果になる確率です。接戦の{len(dbl)}試合はダブルも候補です。</p></div>
 <div class="tstats"><div><small>おすすめどおりなら</small><b>{exp1:.1f}<span>/{len(rows)}</span></b><small>試合的中の目安</small></div>
 <div><small>接戦2試合をダブルなら</small><b>{exp2:.1f}<span>/{len(rows)}</span></b><small>試合的中の目安</small></div>
 <div><small>過去{TOTO_BACKTEST['rounds']}回の検証</small><b>{bt[0]}<span>試合</span></b><small>1口の平均的中</small></div></div>
 <section class="panel"><div class="l" style="display:flex;gap:8px;font-size:11px;color:var(--sub);padding-bottom:6px"><span style="width:22px">No.</span><span style="flex:1">ホーム vs アウェイ</span>{t3h}</div>{trs}</section>
 <p class="tleg"><span><i style="background:var(--acc)"></i>おすすめ（いちばん確率が高い）</span><span><i style="border:1.5px solid var(--acc);box-sizing:border-box"></i>ダブルで足す候補</span></p>
+<p class="sub" style="font-size:12px;margin:8px 16px 0;line-height:1.7">今節の土日に行われるJ1の試合（totoの対象になる試合）を予想しています。実際の対象試合と並び順はtoto公式サイトで確認してください。J2・J3の試合はデータ対象外です。</p>
 <section class="panel"><h2>買い方の例（J1の試合ぶん）</h2>{plans}<p class="sub" style="font-size:11px;margin:8px 0 0">J2・J3の試合の選び方で口数はさらに変わります。</p></section>
 <section class="panel"><h2>予想の決め方</h2>
 <p style="font-size:13px;margin:0">2025年・百年構想リーグ・今季のtoto対象{TOTO_BACKTEST['rounds']}回（J1 618試合）で、いろいろな選び方を試して一番当たった方法を使っています。</p>
