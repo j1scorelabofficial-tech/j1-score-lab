@@ -5,6 +5,7 @@
 """
 import html
 import json
+import re
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -89,8 +90,8 @@ def page(path, title, desc, body, nav="", jsonld=None):
 {gsv}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="{up}assets/style.css">
 {ld}
 </head>
@@ -661,11 +662,19 @@ def build_toto():
          f"{no}J1第{cur}節のtoto予想。対象のJ1全試合の1（ホーム勝ち）・0（引分）・2（アウェイ勝ち）の確率と、接戦のダブル候補。過去{TOTO_BACKTEST['rounds']}回の検証つき。", body, "toto")
 
 
+def minify_css(css):
+    """コメントと余分な空白を削って転送量を減らす。"""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
+    return css.replace(";}", "}").strip()
+
+
 def main():
     if DIST.exists():
         shutil.rmtree(DIST)
     (DIST / "assets").mkdir(parents=True)
-    shutil.copy(ROOT / "assets" / "style.css", DIST / "assets" / "style.css")
+    (DIST / "assets" / "style.css").write_text(minify_css((ROOT / "assets" / "style.css").read_text(encoding="utf-8")), encoding="utf-8")
     build_index()
     for m in D["matches"]:
         build_match(m)

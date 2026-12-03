@@ -4,11 +4,12 @@
   --ink: #FFFFFF; --sub: #D3C9F7; --acc: #CCFF4D; --acc-ink: #141F00; --bar: #CCFF4D; --neg: #FF8FAD;
   --mid: #7B68C4; --track: #3D2D7A; --radius: 16px; --badge-skew: skewX(-8deg);
   --btn-bg: #C6FF3D; --btn-ink: #141F00; --plus-bg: #3D2D7A; --plus-ink: #CCFF4D; --minus-bg: #55204A; --minus-ink: #FFB3C7;
-  --num: 'Chakra Petch', 'Noto Sans JP', sans-serif;
+  --jp: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Noto Sans CJK JP', 'Yu Gothic UI', Meiryo, system-ui, sans-serif;
+  --num: 'Chakra Petch', var(--jp);
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Noto Sans JP', system-ui, sans-serif; font-size: 14px; line-height: 1.7; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--jp); font-size: 14px; line-height: 1.7; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, p, .p { font-feature-settings: 'palt'; letter-spacing: 0.03em; }
 h1, h2, h3 { font-weight: 700; margin: 0; }
@@ -217,7 +218,7 @@ details.more[open] summary { display: none; }
 .fx .h { text-align: right; font-weight: 700; }
 .fx .a { font-weight: 700; }
 .fx .m { text-align: center; font-family: var(--num); font-weight: 600; font-size: 17px; }
-.fx .m small { display: block; font-family: 'Noto Sans JP', sans-serif; font-size: 10px; color: var(--sub); font-weight: 400; }
+.fx .m small { display: block; font-family: var(--jp); font-size: 10px; color: var(--sub); font-weight: 400; }
 .fx .m.pred { color: var(--acc); }
 details.round { border-top: 1px solid var(--line); }
 details.round summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; min-height: 46px; align-items: center; font-weight: 700; font-size: 14px; }
@@ -291,7 +292,7 @@ details.round summary span { font-weight: 400; font-size: 12px; color: var(--sub
 .hl-v small { display: block; font-size: 11px; color: var(--sub); }
 /* ランキングの単位 */
 .rk { grid-template-columns: 22px auto minmax(0, 1fr) 72px 56px; }
-.rk .v small.u { font-size: 10px; color: var(--sub); margin-left: 2px; font-family: 'Noto Sans JP', sans-serif; }
+.rk .v small.u { font-size: 10px; color: var(--sub); margin-left: 2px; font-family: var(--jp); }
 /* ページ内移動で見出しが隠れないように */
 section[id] { scroll-margin-top: 68px; }
 /* 順位予想 */
