@@ -41,10 +41,17 @@ def kit(tid):
     return f'<span class="kit" aria-hidden="true"><i style="background:{tcol(tid)}"></i></span>'
 
 
+def clean_url(path):
+    """Cloudflare Pages は .html を外したURLに転送するので、正式なURLも .html なしにそろえる。"""
+    if path.endswith("index.html"):
+        return path[:-len("index.html")]
+    return path[:-5] if path.endswith(".html") else path
+
+
 def page(path, title, desc, body, nav="", jsonld=None):
     depth = path.count("/")
     up = "../" * depth
-    canonical = CFG["base_url"].rstrip("/") + "/" + path.replace("index.html", "")
+    canonical = CFG["base_url"].rstrip("/") + "/" + clean_url(path)
     navs = [("index.html", "今節の予想", "top"), ("toto.html", "toto予想", "toto"), ("standings.html", "順位表", "standings"), ("season.html", "順位予想", "season"),
             ("results.html", "日程・結果", "results"), ("ranking.html", "データランキング", "ranking"), ("column/index.html", "コラム", "column")]
     navhtml = "".join(f'<a href="{up}{h}"{" aria-current=\"page\"" if k == nav else ""}>{t}</a>' for h, t, k in navs)
@@ -655,7 +662,7 @@ def main():
     base = CFG["base_url"].rstrip("/")
     urls = [p.relative_to(DIST).as_posix() for p in DIST.rglob("*.html")]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        "".join(f"<url><loc>{base}/{u.replace('index.html', '')}</loc></url>\n" for u in sorted(urls)) + "</urlset>\n", encoding="utf-8")
+        "".join(f"<url><loc>{base}/{clean_url(u)}</loc></url>\n" for u in sorted(urls)) + "</urlset>\n", encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /share/\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     print(f"built {len(urls)} pages into {DIST}")
     try:  # X投稿用の画像づくり。失敗してもサイトの更新は続ける

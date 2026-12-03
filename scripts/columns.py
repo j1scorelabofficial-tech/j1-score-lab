@@ -128,7 +128,7 @@ def build(page, site, cfg, root):
         ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a.get("description", ""),
                "datePublished": a.get("date", ""), "dateModified": a.get("updated", a.get("date", "")),
                "author": {"@type": "Organization", "name": site, "url": base + "/"},
-               "publisher": {"@type": "Organization", "name": site}, "mainEntityOfPage": f"{base}/column/{a['slug']}.html"},
+               "publisher": {"@type": "Organization", "name": site}, "mainEntityOfPage": f"{base}/column/{a['slug']}"},
               {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                   {"@type": "ListItem", "position": 1, "name": "トップ", "item": base + "/"},
                   {"@type": "ListItem", "position": 2, "name": "コラム", "item": base + "/column/"},
