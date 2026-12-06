@@ -96,7 +96,7 @@
   ],
   "side": "A",
   "rank": "S",
-  "made_at": "2026-12-06T22:46"
+  "made_at": "2026-12-06T22:57"
  },
  "nagoya-mito": {
   "score": [
@@ -105,7 +105,7 @@
   ],
   "side": "H",
   "rank": "B",
-  "made_at": "2026-12-06T22:46"
+  "made_at": "2026-12-06T22:57"
  },
  "kyoto-chiba": {
   "score": [
@@ -114,7 +114,7 @@
   ],
   "side": "H",
   "rank": "B",
-  "made_at": "2026-12-06T22:46"
+  "made_at": "2026-12-06T22:57"
  },
  "marinos-nagasaki": {
   "score": [
@@ -123,7 +123,7 @@
   ],
   "side": "H",
   "rank": "B",
-  "made_at": "2026-12-06T22:46"
+  "made_at": "2026-12-06T22:57"
  },
  "shimizu-vissel": {
   "score": [
@@ -132,7 +132,7 @@
   ],
   "side": "A",
   "rank": "B",
-  "made_at": "2026-12-06T22:46"
+  "made_at": "2026-12-06T22:57"
  },
  "gamba-verdy": {
   "score": [
@@ -141,7 +141,7 @@
   ],
   "side": "H",
   "rank": "B",
-  "made_at": "2026-12-06T22:46"
+  "made_at": "2026-12-06T22:57"
  },
  "cerezo-machida": {
   "score": [
@@ -150,7 +150,7 @@
   ],
   "side": "A",
   "rank": "B",
-  "made_at": "2026-12-06T22:46"
+  "made_at": "2026-12-06T22:57"
  },
  "hiroshima-kashima": {
   "score": [
@@ -159,7 +159,7 @@
   ],
   "side": "H",
   "rank": "C",
-  "made_at": "2026-12-06T22:46"
+  "made_at": "2026-12-06T22:57"
  },
  "okayama-kashiwa": {
   "score": [
@@ -168,7 +168,7 @@
   ],
   "side": "A",
   "rank": "C",
-  "made_at": "2026-12-06T22:46"
+  "made_at": "2026-12-06T22:57"
  },
  "urawa-kawasaki": {
   "score": [
@@ -177,6 +177,6 @@
   ],
   "side": "H",
   "rank": "C",
-  "made_at": "2026-12-06T22:46"
+  "made_at": "2026-12-06T22:57"
  }
 }
