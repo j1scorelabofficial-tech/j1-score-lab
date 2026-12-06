@@ -88,5 +88,95 @@
   "side": "H",
   "rank": "C",
   "made_at": "2026-12-05T21:37"
+ },
+ "fukuoka-fctokyo": {
+  "score": [
+   0,
+   1
+  ],
+  "side": "A",
+  "rank": "S",
+  "made_at": "2026-12-06T12:51"
+ },
+ "nagoya-mito": {
+  "score": [
+   1,
+   0
+  ],
+  "side": "H",
+  "rank": "B",
+  "made_at": "2026-12-06T12:51"
+ },
+ "kyoto-chiba": {
+  "score": [
+   1,
+   0
+  ],
+  "side": "H",
+  "rank": "B",
+  "made_at": "2026-12-06T12:51"
+ },
+ "marinos-nagasaki": {
+  "score": [
+   1,
+   0
+  ],
+  "side": "H",
+  "rank": "B",
+  "made_at": "2026-12-06T12:51"
+ },
+ "shimizu-vissel": {
+  "score": [
+   0,
+   1
+  ],
+  "side": "A",
+  "rank": "B",
+  "made_at": "2026-12-06T12:51"
+ },
+ "gamba-verdy": {
+  "score": [
+   1,
+   0
+  ],
+  "side": "H",
+  "rank": "B",
+  "made_at": "2026-12-06T12:51"
+ },
+ "cerezo-machida": {
+  "score": [
+   0,
+   1
+  ],
+  "side": "A",
+  "rank": "B",
+  "made_at": "2026-12-06T12:51"
+ },
+ "hiroshima-kashima": {
+  "score": [
+   1,
+   0
+  ],
+  "side": "H",
+  "rank": "C",
+  "made_at": "2026-12-06T12:51"
+ },
+ "okayama-kashiwa": {
+  "score": [
+   0,
+   1
+  ],
+  "side": "A",
+  "rank": "C",
+  "made_at": "2026-12-06T12:51"
+ },
+ "urawa-kawasaki": {
+  "score": [
+   2,
+   1
+  ],
+  "side": "H",
+  "rank": "C",
+  "made_at": "2026-12-06T12:51"
  }
 }
