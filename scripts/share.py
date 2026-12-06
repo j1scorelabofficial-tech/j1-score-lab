@@ -78,6 +78,21 @@ h1{font-size:44px;font-weight:700;line-height:1.15;margin-top:6px}
 .row.miss{opacity:.55;font-weight:400}
 .pr em{font-style:normal;font-size:15px;font-weight:700;background:#CCFF4D;color:#141F00;border-radius:6px;padding:2px 8px;margin-right:10px}
 .pr em.w{background:transparent;color:#CCFF4D;border:1.5px solid #CCFF4D}
+.hero{margin-top:14px;height:132px;border-radius:14px;padding:12px 20px;background:rgba(204,255,77,.10);border:2px solid #CCFF4D;
+ display:grid;grid-template-columns:210px 1fr;column-gap:24px;align-items:center}
+.hl{display:flex;flex-direction:column;justify-content:center;gap:6px;align-items:flex-start}
+.hr{display:flex;flex-direction:column}
+.hl b{font-size:22px;color:#CCFF4D}.hl span:not(.rk){font-size:16px;color:#D3C9F7}
+.hl .rk{width:38px;height:38px;font-size:22px}
+.hm{display:grid;grid-template-columns:1fr 170px 1fr;align-items:center;height:62px}
+.bt{display:flex;align-items:center;gap:12px;font-size:34px;font-weight:700;color:#B9AEE6;white-space:nowrap}
+.hm .bt:first-child{justify-content:flex-start;flex-direction:row-reverse}.bt.win{color:#fff}
+.bs{text-align:center;font-family:'Chakra Petch',sans-serif;font-size:56px;font-weight:700;color:#CCFF4D;line-height:1}
+.pb{display:flex;gap:3px;height:10px;margin-top:6px}.pb i{display:block;height:10px;border-radius:3px;background:#4A3A92}.pb i.on{background:#CCFF4D}
+.pl{display:flex;justify-content:space-between;font-size:15px;color:#D3C9F7;margin-top:4px}
+.rows{margin-top:10px}
+.row.sm{height:38px;font-size:22px}.row.sm .sc{font-size:27px}.row.sm .pr{font-size:16px}
+.dim{color:#9C90CF;font-weight:400}
 .foot{position:absolute;left:48px;right:48px;bottom:18px;display:flex;justify-content:space-between;font-size:18px;color:#D3C9F7}
 .foot b{color:#fff}
 """
@@ -105,15 +120,30 @@ def team_cell(tid, cls):
 
 
 def yosou_html():
+    """一番自信のある試合を上に大きく出し、残りは予想した勝ち側のチーム名を明るくして並べる。"""
     ms = D["matches"]
     first = min(m["date"] for m in ms)
-    rows = "".join(
-        f"<div class='row'><span class='rk {m['rank']}'>{m['rank']}</span>{team_cell(m['home'], 'h')}"
-        f"<div class='sc'>{m['score'][0]}–{m['score'][1]}</div>{team_cell(m['away'], 'a')}<div class='pr'>{pick(m)}</div></div>"
-        for m in ms[:10])
+    top, rest = ms[0], ms[1:10]
+    side = max((top["p_home"], "H"), (top["p_draw"], "D"), (top["p_away"], "A"))[1]
+    def big(tid, win):
+        return f"<div class='bt {'win' if win else ''}'><i class='bar' style='background:{col(tid)}'></i>{e(T[tid]['short'])}</div>"
+    ph, pd, pa = (round(top[k] * 100) for k in ("p_home", "p_draw", "p_away"))
+    d = datetime.fromisoformat(top["date"])
+    hero = (f"<div class='hero'><div class='hl'><span class='rk {top['rank']}'>{top['rank']}</span><b>今節の自信No.1</b>"
+            f"<span>{day(top['date'])} {d:%H:%M}{' ・ ' + e(top['venue']) if top.get('venue') else ''}</span></div>"
+            f"<div class='hr'><div class='hm'>{big(top['home'], side == 'H')}<div class='bs'>{top['score'][0]}–{top['score'][1]}</div>{big(top['away'], side == 'A')}</div>"
+            f"<div class='pb'><i style='width:{ph}%' class='{'on' if side == 'H' else ''}'></i><i style='width:{pd}%' class='{'on' if side == 'D' else ''}'></i><i style='width:{pa}%' class='{'on' if side == 'A' else ''}'></i></div>"
+            f"<div class='pl'><span>{e(T[top['home']]['short'])}勝ち {ph}%</span><span>引き分け {pd}%</span><span>{e(T[top['away']]['short'])}勝ち {pa}%</span></div></div></div>")
+    def row(m):
+        sd = max((m["p_home"], "H"), (m["p_draw"], "D"), (m["p_away"], "A"))[1]
+        hc = team_cell(m["home"], "h").replace("class='h'", f"class='h {'dim' if sd == 'A' else ''}'")
+        ac = team_cell(m["away"], "a").replace("class='a'", f"class='a {'dim' if sd == 'H' else ''}'")
+        return (f"<div class='row sm'><span class='rk {m['rank']}'>{m['rank']}</span>{hc}"
+                f"<div class='sc'>{m['score'][0]}–{m['score'][1]}</div>{ac}<div class='pr'>{pick(m)}</div></div>")
+    rows = "".join(row(m) for m in rest)
     return page(f"<div class='top'><div><div class='brand'>J1スコア予想ラボ</div><h1>J1 第{D['round']}節 スコア予想</h1></div>"
-                f"<div class='meta'>{day(first)}〜<br>全{len(ms)}試合</div></div><div class='rows'>{rows}</div>"
-                f"<div class='foot'><span>自信度の高い順 ・ 左がホーム</span><span>根拠データは <b>{e(BASE.split('//')[-1])}</b></span></div>")
+                f"<div class='meta'>{day(first)}〜<br>全{len(ms)}試合</div></div>{hero}<div class='rows'>{rows}</div>"
+                f"<div class='foot'><span>自信度の高い順 ・ 左がホーム ・ 明るい方が予想の勝ち</span><span>根拠データは <b>{e(BASE.split('//')[-1])}</b></span></div>")
 
 
 def kekka():
