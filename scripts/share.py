@@ -72,6 +72,12 @@ h1{font-size:44px;font-weight:700;line-height:1.15;margin-top:6px}
 .pr{text-align:right;font-size:18px;color:#D3C9F7;font-weight:400}
 .pr b{color:#fff;font-weight:700}
 .ok{color:#CCFF4D}.ng{color:#FF8FAD}
+.row.hit{background:rgba(204,255,77,.10);border-left:5px solid #CCFF4D;padding-right:4px}
+.row.ex{background:rgba(204,255,77,.22);border-left:5px solid #CCFF4D;padding-right:4px}
+.row.ex .sc,.row.hit .sc{color:#CCFF4D!important}
+.row.miss{opacity:.55;font-weight:400}
+.pr em{font-style:normal;font-size:15px;font-weight:700;background:#CCFF4D;color:#141F00;border-radius:6px;padding:2px 8px;margin-right:10px}
+.pr em.w{background:transparent;color:#CCFF4D;border:1.5px solid #CCFF4D}
 .foot{position:absolute;left:48px;right:48px;bottom:18px;display:flex;justify-content:space-between;font-size:18px;color:#D3C9F7}
 .foot b{color:#fff}
 """
@@ -129,14 +135,19 @@ def kekka():
 
 
 def kekka_html(r, out):
+    """当たった試合を上に並べ、色で目立たせる（ぴったり → 勝敗的中 → はずれ の順）。"""
     hit = sum(x["hit"] for x in out)
     exact = sum(x["exact"] for x in out)
-    rows = "".join(
-        f"<div class='row' style='grid-template-columns:44px 1fr 150px 1fr 190px'>"
-        f"<span class='rk {'S' if x['exact'] else ''}'>{'◎' if x['exact'] else '○' if x['hit'] else '×'}</span>"
-        f"{team_cell(x['f']['home_id'], 'h')}<div class='sc' style='color:#fff'>{x['f']['home_goals']}–{x['f']['away_goals']}</div>"
-        f"{team_cell(x['f']['away_id'], 'a')}<div class='pr'>予想 <b class='{'ok' if x['hit'] else 'ng'}'>{x['p']['score'][0]}–{x['p']['score'][1]}</b></div></div>"
-        for x in out[:10])
+    order = sorted(out[:10], key=lambda x: (not x["exact"], not x["hit"], x["f"]["date"]))
+    def row(x):
+        cls = "row ex" if x["exact"] else "row hit" if x["hit"] else "row miss"
+        mark = "◎" if x["exact"] else "○" if x["hit"] else "×"
+        tag = "<em>ぴったり</em>" if x["exact"] else "<em class='w'>的中</em>" if x["hit"] else ""
+        return (f"<div class='{cls}' style='grid-template-columns:44px 1fr 150px 1fr 190px'>"
+                f"<span class='rk {'S' if x['hit'] else ''}'>{mark}</span>"
+                f"{team_cell(x['f']['home_id'], 'h')}<div class='sc' style='color:#fff'>{x['f']['home_goals']}–{x['f']['away_goals']}</div>"
+                f"{team_cell(x['f']['away_id'], 'a')}<div class='pr'>{tag}予想 <b class='{'ok' if x['hit'] else 'ng'}'>{x['p']['score'][0]}–{x['p']['score'][1]}</b></div></div>")
+    rows = "".join(row(x) for x in order)
     return page(f"<div class='top'><div><div class='brand'>J1スコア予想ラボ</div><h1>J1 第{r}節 予想の答え合わせ</h1></div>"
                 f"<div class='meta'>勝敗的中 <b>{hit}/{len(out)}</b><br>スコアぴったり {exact}試合</div></div><div class='rows'>{rows}</div>"
                 f"<div class='foot'><span>◎ スコアぴったり ・ ○ 勝敗的中 ・ × はずれ</span><span>次節の予想は <b>{e(BASE.split('//')[-1])}</b></span></div>")
@@ -207,7 +218,10 @@ def post_kekka(r, out):
     line = ""
     if exact:
         f = exact[0]["f"]
-        line = f"スコアぴったり：{T[f['home_id']]['short']} {f['home_goals']}-{f['away_goals']} {T[f['away_id']]['short']}\n"
+        line = f"◎スコアぴったり：{T[f['home_id']]['short']} {f['home_goals']}-{f['away_goals']} {T[f['away_id']]['short']}\n"
+    for x in [x for x in out if x["hit"] and not x["exact"]][:3]:
+        f = x["f"]
+        line += f"○的中：{T[f['home_id']]['short']} {f['home_goals']}-{f['away_goals']} {T[f['away_id']]['short']}\n"
     ids = (exact[0]["f"]["home_id"], exact[0]["f"]["away_id"]) if exact else ()
     return with_tags(f"【J1 第{r}節 予想の答え合わせ】\n勝敗的中 {hit}/{len(out)}（{round(hit / len(out) * 100)}%）\n{line}"
                      f"次節の予想はこちら\n{BASE}/", ["Jリーグ", "J1", "サッカー", "toto", "答え合わせ"], club_tags(*ids))
