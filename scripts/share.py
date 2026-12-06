@@ -166,14 +166,39 @@ def shoot(doc, png):
         raise RuntimeError("画像の書き出しに失敗しました")
 
 
+TAG_FIX = {"横浜F・マリノス": "横浜Fマリノス", "京都サンガF.C.": "京都サンガ", "V・ファーレン長崎": "Vファーレン長崎"}
+
+
+def xlen(text):
+    """Xの文字数の数え方（日本語は2、URLは23）。上限は280。"""
+    import re
+    text = re.sub(r"https?://\S+", "x" * 23, text)
+    return sum(1 if ord(c) < 0x1100 else 2 for c in text)
+
+
+def with_tags(body, base, extra=()):
+    """ハッシュタグを付ける。280を超えるならクラブ名のタグから削る。"""
+    extra = list(extra)
+    while True:
+        text = body + "\n" + " ".join("#" + t for t in base + extra)
+        if xlen(text) <= 280 or not extra:
+            return text
+        extra.pop()
+
+
+def club_tags(*ids):
+    return [TAG_FIX.get(T[i]["name"], T[i]["name"]).replace(" ", "") for i in ids if i in T]
+
+
 def post_yosou():
     ms = D["matches"]
     top = ms[0]
     h, a = T[top["home"]]["short"], T[top["away"]]["short"]
     s = pick(top).replace("<b>", "").replace("</b>", "")
-    return (f"【J1 第{D['round']}節 スコア予想】\n"
+    return with_tags(f"【J1 第{D['round']}節 スコア予想】\n"
             f"今節の{top['rank']}ランク：{h} {top['score'][0]}-{top['score'][1]} {a}（{s}）\n"
-            f"全{len(ms)}試合の予想と根拠データはこちら\n{BASE}/\n#Jリーグ #J1 #toto予想")
+            f"全{len(ms)}試合の予想と根拠データはこちら\n{BASE}/",
+            ["Jリーグ", "J1", "サッカー", "toto", "toto予想", "WINNER"], club_tags(top["home"], top["away"]))
 
 
 def post_kekka(r, out):
@@ -183,8 +208,32 @@ def post_kekka(r, out):
     if exact:
         f = exact[0]["f"]
         line = f"スコアぴったり：{T[f['home_id']]['short']} {f['home_goals']}-{f['away_goals']} {T[f['away_id']]['short']}\n"
-    return (f"【J1 第{r}節 予想の答え合わせ】\n勝敗的中 {hit}/{len(out)}（{round(hit / len(out) * 100)}%）\n{line}"
-            f"次節の予想はこちら\n{BASE}/\n#Jリーグ #J1")
+    ids = (exact[0]["f"]["home_id"], exact[0]["f"]["away_id"]) if exact else ()
+    return with_tags(f"【J1 第{r}節 予想の答え合わせ】\n勝敗的中 {hit}/{len(out)}（{round(hit / len(out) * 100)}%）\n{line}"
+                     f"次節の予想はこちら\n{BASE}/", ["Jリーグ", "J1", "サッカー", "toto", "答え合わせ"], club_tags(*ids))
+
+
+def latest_column():
+    """いちばん新しいコラム（公開から14日以内）の投稿文。記事の頭に x_tags: を書けばそのタグも付く。"""
+    from datetime import date
+    best = None
+    for f in sorted((ROOT / "data" / "columns").glob("*.md")):
+        head = {}
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if line.strip() == "---":
+                break
+            if ":" in line:
+                k, v = line.split(":", 1)
+                head[k.strip()] = v.strip()
+        if head.get("draft") or not head.get("slug") or not head.get("date"):
+            continue
+        if best is None or head["date"] > best["date"]:
+            best = head
+    if not best or (date.today() - date.fromisoformat(best["date"])).days > 14:
+        return None
+    tags = ["Jリーグ", "J1", "サッカー", "コラム"] + best.get("x_tags", "").replace("#", "").split()
+    text = with_tags(f"【コラム更新】\n{best['title']}\n{BASE}/column/{best['slug']}", tags)
+    return best, text
 
 
 def share_page(items):
@@ -192,12 +241,12 @@ def share_page(items):
     for i, (title, img, text, when) in enumerate(items):
         intent = "https://x.com/intent/post?text=" + urllib.parse.quote(text)
         blocks += f"""<section class="panel"><h2>{e(title)}</h2><p class="lead">{e(when)}</p>
-<img src="{img}?v={D['round']}-{datetime.now():%m%d%H%M}" alt="{e(title)}" style="width:100%;border-radius:10px;display:block">
-<p class="lead" style="margin-top:8px">① 画像を長押し →「"写真"に保存」</p>
+{f'''<img src="{img}?v={D['round']}-{datetime.now():%m%d%H%M}" alt="{e(title)}" style="width:100%;border-radius:10px;display:block">
+<p class="lead" style="margin-top:8px">① 画像を長押し →「"写真"に保存」</p>''' if img else '<p class="lead" style="margin-top:8px">① 画像は不要です（URLを入れると記事のカードが自動で付きます）</p>'}
 <textarea id="t{i}" readonly style="width:100%;height:150px;margin-top:4px;border-radius:10px;border:1px solid #5B45AD;background:#1D1240;color:#fff;padding:10px;font:inherit;font-size:13px">{e(text)}</textarea>
 <div style="display:flex;gap:10px;margin-top:8px"><button class="btn ghost" style="flex:1;margin:0" onclick="navigator.clipboard.writeText(document.getElementById('t{i}').value);this.textContent='コピーしました'">② 文をコピー</button>
 <a class="btn" style="flex:1;margin:0" href="{intent}">③ Xで投稿する</a></div>
-<p class="lead" style="margin-top:8px">③で開く画面には文が入っています。写真アイコンから①の画像を付けて投稿してください。</p></section>"""
+<p class="lead" style="margin-top:8px">{"③で開く画面には文が入っています。写真アイコンから①の画像を付けて投稿してください。" if img else "③で開く画面には文が入っています。そのまま投稿してください。"}</p></section>"""
     if not items:
         blocks = '<section class="panel"><p>まだ投稿できるものがありません。</p></section>'
     doc = f"""<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -230,6 +279,9 @@ def main():
     if k:
         shoot(kekka_html(*k), OUT / "kekka.png")
         items.append((f"第{k[0]}節の答え合わせ", "kekka.png", post_kekka(*k), "おすすめ：結果を入力した翌朝に投稿"))
+    c = latest_column()
+    if c:
+        items.append((f"コラム「{c[0]['title'][:24]}…」", "", c[1], f"公開日 {c[0]['date']}。公開した日か翌日に投稿"))
     share_page(items)
     print(f"share: {', '.join(i[0] for i in items)}")
 
