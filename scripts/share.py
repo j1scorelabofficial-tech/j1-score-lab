@@ -257,10 +257,10 @@ def post_kekka(r, out):
                      f"次節の予想はこちら\n{BASE}/", ["Jリーグ", "J1", "サッカー", "toto", "答え合わせ"], club_tags(*ids))
 
 
-def latest_column():
-    """いちばん新しいコラム（公開から14日以内）の投稿文。記事の頭に x_tags: を書けばそのタグも付く。"""
+def latest_columns():
+    """公開から14日以内のコラム（新しい順、最大3本）の投稿文。記事の頭に x_tags: を書けばそのタグも付く。"""
     from datetime import date
-    best = None
+    found = []
     for f in sorted((ROOT / "data" / "columns").glob("*.md")):
         head = {}
         for line in f.read_text(encoding="utf-8").splitlines():
@@ -271,13 +271,13 @@ def latest_column():
                 head[k.strip()] = v.strip()
         if head.get("draft") or not head.get("slug") or not head.get("date"):
             continue
-        if best is None or head["date"] > best["date"]:
-            best = head
-    if not best or (date.today() - date.fromisoformat(best["date"])).days > 14:
-        return None
-    tags = ["Jリーグ", "J1", "サッカー", "コラム"] + best.get("x_tags", "").replace("#", "").split()
-    text = with_tags(f"【コラム更新】\n{best['title']}\n{BASE}/column/{best['slug']}", tags)
-    return best, text
+        if (date.today() - date.fromisoformat(head["date"])).days <= 14:
+            found.append((head["date"], f.name, head))
+    out = []
+    for _, _, h in sorted(found, reverse=True)[:3]:
+        tags = ["Jリーグ", "J1", "サッカー", "コラム"] + h.get("x_tags", "").replace("#", "").split()
+        out.append((h, with_tags(f"【コラム更新】\n{h['title']}\n{BASE}/column/{h['slug']}", tags)))
+    return out
 
 
 def share_page(items):
@@ -323,9 +323,8 @@ def main():
     if k:
         shoot(kekka_html(*k), OUT / "kekka.png")
         items.append((f"第{k[0]}節の答え合わせ", "kekka.png", post_kekka(*k), "おすすめ：結果を入力した翌朝に投稿"))
-    c = latest_column()
-    if c:
-        items.append((f"コラム「{c[0]['title'][:24]}…」", "", c[1], f"公開日 {c[0]['date']}。公開した日か翌日に投稿"))
+    for h, text in latest_columns():
+        items.append((f"コラム「{h['title'][:24]}…」", "", text, f"公開日 {h['date']}。1日1本ずつ投稿するのがおすすめ"))
     share_page(items)
     print(f"share: {', '.join(i[0] for i in items)}")
 
