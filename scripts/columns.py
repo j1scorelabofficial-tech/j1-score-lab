@@ -112,6 +112,9 @@ def build(page, site, cfg, root):
     for a in arts:
         y, mo, d = (a.get("date", "") + "--").split("-")[:3]
         datestr = f"{y}年{int(mo)}月{int(d)}日" if mo and d else ""
+        if a.get("updated") and a.get("updated") != a.get("date"):
+            uy, umo, ud = (a["updated"].split("-") + ["", "", ""])[:3]
+            datestr += f"（{int(umo)}月{int(ud)}日更新）"
         cm = f'<aside class="op-comment"><b>運営者のひとこと</b><p>{_inline(a["comment"])}</p></aside>' if a["comment"] else ""
         others = "".join(f'<li><a href="{o["slug"]}.html">{e(o["title"])}</a></li>' for o in arts if o is not a)[:4000]
         more = f'<section class="panel"><h2>ほかのコラム</h2><ul class="col-list">{others}</ul></section>' if others else ""
@@ -129,8 +132,9 @@ def build(page, site, cfg, root):
 </main>"""
         ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a.get("description", ""),
                "datePublished": a.get("date", ""), "dateModified": a.get("updated", a.get("date", "")),
-               "author": {"@type": "Organization", "name": site, "url": base + "/"},
-               "publisher": {"@type": "Organization", "name": site}, "mainEntityOfPage": f"{base}/column/{a['slug']}"},
+               "author": {"@type": "Person", "name": f"{site} 運営者", "url": base + "/operator"},
+               "publisher": {"@type": "Organization", "name": site, "url": base + "/", "logo": {"@type": "ImageObject", "url": base + "/icon-512.png"}},
+               "image": [base + "/og.png"], "inLanguage": "ja", "mainEntityOfPage": f"{base}/column/{a['slug']}"},
               {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                   {"@type": "ListItem", "position": 1, "name": "トップ", "item": base + "/"},
                   {"@type": "ListItem", "position": 2, "name": "コラム", "item": base + "/column/"},
