@@ -2,7 +2,7 @@
  "source": "manual",
  "season": "2026/27",
  "league_name": "J1リーグ",
- "updated_at": "2026-12-14T06:51+09:00",
+ "updated_at": "2026-12-14T06:59+09:00",
  "teams": [
   {
    "id": "kashima",
@@ -2193,9 +2193,9 @@
    "home_id": "cerezo",
    "away_id": "machida",
    "venue": "",
-   "status": "NS",
-   "home_goals": null,
-   "away_goals": null
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 2
   },
   {
    "id": "shimizu-vissel",
@@ -2204,9 +2204,9 @@
    "home_id": "shimizu",
    "away_id": "vissel",
    "venue": "",
-   "status": "NS",
-   "home_goals": null,
-   "away_goals": null
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 2
   },
   {
    "id": "gamba-verdy",
@@ -2215,9 +2215,9 @@
    "home_id": "gamba",
    "away_id": "verdy",
    "venue": "",
-   "status": "NS",
-   "home_goals": null,
-   "away_goals": null
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 0
   },
   {
    "id": "marinos-nagasaki",
@@ -2226,9 +2226,9 @@
    "home_id": "marinos",
    "away_id": "nagasaki",
    "venue": "",
-   "status": "NS",
-   "home_goals": null,
-   "away_goals": null
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 0
   },
   {
    "id": "kyoto-chiba",
@@ -2237,9 +2237,9 @@
    "home_id": "kyoto",
    "away_id": "chiba",
    "venue": "",
-   "status": "NS",
-   "home_goals": null,
-   "away_goals": null
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 3
   },
   {
    "id": "okayama-kashiwa",
@@ -2248,9 +2248,9 @@
    "home_id": "okayama",
    "away_id": "kashiwa",
    "venue": "",
-   "status": "NS",
-   "home_goals": null,
-   "away_goals": null
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 0
   },
   {
    "id": "hiroshima-kashima",
@@ -2259,9 +2259,9 @@
    "home_id": "hiroshima",
    "away_id": "kashima",
    "venue": "",
-   "status": "NS",
-   "home_goals": null,
-   "away_goals": null
+   "status": "FT",
+   "home_goals": 3,
+   "away_goals": 1
   },
   {
    "id": "nagoya-mito",
@@ -2270,9 +2270,9 @@
    "home_id": "nagoya",
    "away_id": "mito",
    "venue": "",
-   "status": "NS",
-   "home_goals": null,
-   "away_goals": null
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 1
   },
   {
    "id": "urawa-kawasaki",
@@ -2281,9 +2281,9 @@
    "home_id": "urawa",
    "away_id": "kawasaki",
    "venue": "",
-   "status": "NS",
-   "home_goals": null,
-   "away_goals": null
+   "status": "FT",
+   "home_goals": 0,
+   "away_goals": 3
   },
   {
    "id": "fukuoka-fctokyo",
@@ -2292,9 +2292,9 @@
    "home_id": "fukuoka",
    "away_id": "fctokyo",
    "venue": "",
-   "status": "NS",
-   "home_goals": null,
-   "away_goals": null
+   "status": "FT",
+   "home_goals": 1,
+   "away_goals": 3
   },
   {
    "id": "kyoto-okayama",
