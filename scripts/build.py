@@ -20,6 +20,17 @@ WD = "月火水木金土日"
 e = html.escape
 
 
+
+def count_label(ms, rnd):
+    """『全10試合』。前の節の延期分が混ざっていれば『全10試合＋第16節の延期分2試合』。"""
+    main = sum(1 for m in ms if m.get("round", rnd) == rnd)
+    other = {}
+    for m in ms:
+        if m.get("round", rnd) != rnd:
+            other[m["round"]] = other.get(m["round"], 0) + 1
+    extra = "".join(f"＋第{r}節の延期分{n}試合" for r, n in sorted(other.items()))
+    return f"全{main}試合{extra}"
+
 def upd_short():
     d = datetime.fromisoformat(D["data_updated_at"])
     return f"{d.month}/{d.day} {d.hour}:{d.minute:02d}"
@@ -231,7 +242,7 @@ def match_card(m, up=""):
     h, a = T[m["home"]], T[m["away"]]
     ch, ca = tcol(h["id"]), tcol(a["id"])
     return f"""<div class="match-card" style="--ch:{ch};--ca:{ca}">
-<div class="top"><span class="rank rank-{m['rank']}">{m['rank']}</span><span>{e(venue(m))}</span><span class="when">{dt(m['date'])}</span></div>
+<div class="top"><span class="rank rank-{m['rank']}">{m['rank']}</span><span>{e(venue(m))}</span><span class="when">{dt(m['date'])}{f"・第{m['round']}節の延期分" if m.get('round', D['round']) != D['round'] else ""}</span></div>
 <div class="teams"><a class="tn" href="{up}team/{h['id']}.html" style="font-size:{nfs(h['name'])}px">{e(h['name'])}</a><span class="n sc">{m['score'][0]}<span>–</span>{m['score'][1]}</span><a class="tn" href="{up}team/{a['id']}.html" style="font-size:{nfs(a['name'])}px">{e(a['name'])}</a></div>
 {probbar(m)}
 <div class="problabels"><span>{e(h['short'])} <b class="n">{pct(m['p_home'])}</b></span><span>分け <b class="n">{pct(m['p_draw'])}</b></span><span>{e(a['short'])} <b class="n">{pct(m['p_away'])}</b></span></div>
@@ -288,8 +299,8 @@ def build_index():
 <section class="panel" style="margin-top:12px"><h2>今節の見どころ</h2><p class="lead">今節の予想データから</p>{highlights}</section>
 {inj_block}
 </main>"""
-    page("index.html", f"J1 第{D['round']}節 スコア予想・勝敗予想（全{len(ms)}試合）｜{SITE}",
-         f"J1第{D['round']}節の全{len(ms)}試合のスコア予想と勝敗確率。今節の見どころや欠場者、得点力・守備力など予想の根拠データも掲載。", body, "top",
+    page("index.html", f"J1 第{D['round']}節 スコア予想・勝敗予想（{count_label(ms, D['round'])}）｜{SITE}",
+         f"J1第{D['round']}節（{count_label(ms, D['round'])}）のスコア予想と勝敗確率。今節の見どころや欠場者、得点力・守備力など予想の根拠データも掲載。", body, "top",
          [{"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "alternateName": ["J1予想ラボ", "j1-score-lab.pages.dev"], "url": CFG["base_url"].rstrip("/") + "/", "inLanguage": "ja"},
           {"@context": "https://schema.org", "@type": "Organization", "name": SITE, "url": CFG["base_url"].rstrip("/") + "/",
            "logo": CFG["base_url"].rstrip("/") + "/icon-512.png", "email": "j1scorelab.official@gmail.com"}])

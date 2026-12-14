@@ -29,6 +29,17 @@ WD = "月火水木金土日"
 e = html.escape
 
 
+
+def count_label(ms, rnd):
+    """『全10試合』。前の節の延期分が混ざっていれば『全10試合＋第16節の延期分2試合』。"""
+    main = sum(1 for m in ms if m.get("round", rnd) == rnd)
+    other = {}
+    for m in ms:
+        if m.get("round", rnd) != rnd:
+            other[m["round"]] = other.get(m["round"], 0) + 1
+    extra = "".join(f"＋第{r}節の延期分{n}試合" for r, n in sorted(other.items()))
+    return f"全{main}試合{extra}"
+
 def col(tid):
     """カードの色帯：シャツの色（白・グレーに近いときはパンツの色）。"""
     c = T[tid]["colors"]
@@ -91,7 +102,7 @@ h1{font-size:44px;font-weight:700;line-height:1.15;margin-top:6px}
 .pb{display:flex;gap:3px;height:10px;margin-top:6px}.pb i{display:block;height:10px;border-radius:3px;background:#4A3A92}.pb i.on{background:#CCFF4D}
 .pl{display:flex;justify-content:space-between;font-size:15px;color:#D3C9F7;margin-top:4px}
 .rows{margin-top:10px}
-.row.sm{height:38px;font-size:22px}.row.sm .sc{font-size:27px}.row.sm .pr{font-size:16px}
+.row.sm{height:38px;font-size:22px}.row.sm .sc{font-size:27px}.row.sm .pr{font-size:16px}.row.sm.xs{height:31px;font-size:19px}.row.sm.xs .sc{font-size:23px}.row.sm.xs .pr{font-size:14px}.pr small{font-size:12px;color:#CCFF4D;margin-right:2px}.hv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;display:block}
 .dim{color:#9C90CF;font-weight:400}
 .foot{position:absolute;left:48px;right:48px;bottom:18px;display:flex;justify-content:space-between;font-size:18px;color:#D3C9F7}
 .foot b{color:#fff}
@@ -123,14 +134,14 @@ def yosou_html():
     """一番自信のある試合を上に大きく出し、残りは予想した勝ち側のチーム名を明るくして並べる。"""
     ms = D["matches"]
     first = min(m["date"] for m in ms)
-    top, rest = ms[0], ms[1:10]
+    top, rest = ms[0], ms[1:]  # 延期分が混ざって11試合以上でも全部載せる
     side = max((top["p_home"], "H"), (top["p_draw"], "D"), (top["p_away"], "A"))[1]
     def big(tid, win):
         return f"<div class='bt {'win' if win else ''}'><i class='bar' style='background:{col(tid)}'></i>{e(T[tid]['short'])}</div>"
     ph, pd, pa = (round(top[k] * 100) for k in ("p_home", "p_draw", "p_away"))
     d = datetime.fromisoformat(top["date"])
     hero = (f"<div class='hero'><div class='hl'><span class='rk {top['rank']}'>{top['rank']}</span><b>今節の自信No.1</b>"
-            f"<span>{day(top['date'])} {d:%H:%M}{' ・ ' + e(top['venue']) if top.get('venue') else ''}</span></div>"
+            f"<span class='hv'>{day(top['date'])} {d:%H:%M}{' ・ ' + e(top['venue'].split('（')[0]) if top.get('venue') else ''}</span></div>"
             f"<div class='hr'><div class='hm'>{big(top['home'], side == 'H')}<div class='bs'>{top['score'][0]}–{top['score'][1]}</div>{big(top['away'], side == 'A')}</div>"
             f"<div class='pb'><i style='width:{ph}%' class='{'on' if side == 'H' else ''}'></i><i style='width:{pd}%' class='{'on' if side == 'D' else ''}'></i><i style='width:{pa}%' class='{'on' if side == 'A' else ''}'></i></div>"
             f"<div class='pl'><span>{e(T[top['home']]['short'])}勝ち {ph}%</span><span>引き分け {pd}%</span><span>{e(T[top['away']]['short'])}勝ち {pa}%</span></div></div></div>")
@@ -138,11 +149,14 @@ def yosou_html():
         sd = max((m["p_home"], "H"), (m["p_draw"], "D"), (m["p_away"], "A"))[1]
         hc = team_cell(m["home"], "h").replace("class='h'", f"class='h {'dim' if sd == 'A' else ''}'")
         ac = team_cell(m["away"], "a").replace("class='a'", f"class='a {'dim' if sd == 'H' else ''}'")
-        return (f"<div class='row sm'><span class='rk {m['rank']}'>{m['rank']}</span>{hc}"
-                f"<div class='sc'>{m['score'][0]}–{m['score'][1]}</div>{ac}<div class='pr'>{pick(m)}</div></div>")
+        late = f"<small>第{m['round']}節延期分・</small>" if m.get("round", D["round"]) != D["round"] else ""
+        return (f"<div class='row sm{' xs' if len(rest) > 9 else ''}'><span class='rk {m['rank']}'>{m['rank']}</span>{hc}"
+                f"<div class='sc'>{m['score'][0]}–{m['score'][1]}</div>{ac}<div class='pr'>{late}{pick(m)}</div></div>")
     rows = "".join(row(m) for m in rest)
+    if rows.count("<div class='row sm") != len(ms) - 1:  # 1試合も落とさない
+        raise RuntimeError("予想画像に載っていない試合があります")
     return page(f"<div class='top'><div><div class='brand'>J1スコア予想ラボ</div><h1>J1 第{D['round']}節 スコア予想</h1></div>"
-                f"<div class='meta'>{day(first)}〜<br>全{len(ms)}試合</div></div>{hero}<div class='rows'>{rows}</div>"
+                f"<div class='meta'>{day(first)}〜<br>{count_label(ms, D['round'])}</div></div>{hero}<div class='rows'>{rows}</div>"
                 f"<div class='foot'><span>自信度の高い順 ・ 左がホーム ・ 明るい方が予想の勝ち</span><span>根拠データは <b>{e(BASE.split('//')[-1])}</b></span></div>")
 
 
@@ -238,7 +252,7 @@ def post_yosou():
     s = pick(top).replace("<b>", "").replace("</b>", "")
     return with_tags(f"【J1 第{D['round']}節 スコア予想】\n"
             f"今節の{top['rank']}ランク：{h} {top['score'][0]}-{top['score'][1]} {a}（{s}）\n"
-            f"全{len(ms)}試合の予想と根拠データはこちら\n{BASE}/",
+            f"{count_label(ms, D['round'])}の予想と根拠データはこちら\n{BASE}/",
             ["Jリーグ", "J1", "サッカー", "toto", "toto予想", "WINNER"], club_tags(top["home"], top["away"]))
 
 
