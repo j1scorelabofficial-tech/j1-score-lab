@@ -243,18 +243,76 @@ def post_yosou():
 
 
 def post_kekka(r, out):
+    """答え合わせの投稿文（画像と同じく ◎ぴったり → Sランク → ○的中 の順）。
+    ◎とSランクの結果は必ず全部載せる。280字に収まらないときは
+    ○の行を後ろから削る → 書き方を短くする、の順で縮める。最後に自己チェック。"""
     hit = sum(x["hit"] for x in out)
     exact = [x for x in out if x["exact"]]
-    line = ""
-    for x in exact[:3]:
+    srank = [x for x in out if x["p"].get("rank") == "S" and not x["exact"]]
+    opt = [x for x in out if x["hit"] and not x["exact"] and x not in srank]
+
+    def sc(x):
         f = x["f"]
-        line += f"◎スコアぴったり：{T[f['home_id']]['short']} {f['home_goals']}-{f['away_goals']} {T[f['away_id']]['short']}\n"
-    for x in [x for x in out if x["hit"] and not x["exact"]][:max(0, 5 - len(exact[:3]))]:
-        f = x["f"]
-        line += f"○的中：{T[f['home_id']]['short']} {f['home_goals']}-{f['away_goals']} {T[f['away_id']]['short']}\n"
+        return f"{T[f['home_id']]['short']} {f['home_goals']}-{f['away_goals']} {T[f['away_id']]['short']}"
+
+    def ln(x, short):
+        s_ = "（S）" if short else "（Sランク）"
+        s_ = s_ if x["p"].get("rank") == "S" else ""
+        if x["exact"]:
+            return f"{'◎' if short else '◎スコアぴったり'}{s_}：{sc(x)}\n"
+        if x["hit"]:
+            return f"{'○' if short else '○的中'}{s_}：{sc(x)}\n"
+        return f"×Sランクはずれ：{sc(x)}\n"
+
     ids = (exact[0]["f"]["home_id"], exact[0]["f"]["away_id"]) if exact else ()
-    return with_tags(f"【J1 第{r}節 予想の答え合わせ】\n勝敗的中 {hit}/{len(out)}（{round(hit / len(out) * 100)}%）\n{line}"
-                     f"次節の予想はこちら\n{BASE}/", ["Jリーグ", "J1", "サッカー", "toto", "答え合わせ"], club_tags(*ids))
+    head = f"【J1 第{r}節 予想の答え合わせ】\n勝敗的中 {hit}/{len(out)}（{round(hit / len(out) * 100)}%）\n"
+    tail = f"次節の予想はこちら\n{BASE}/"
+    base = ["Jリーグ", "J1", "サッカー", "toto", "答え合わせ"]
+    text = ""
+    tiers = [(False, tail, base), (True, tail, base), (True, f"{BASE}/", ["Jリーグ", "J1", "toto"])]
+    for short, tl, bs in tiers:
+        for k in range(len(opt), -1, -1):
+            more = "" if k == len(opt) else "ほかの的中は画像で\n"
+            body = head + "".join(ln(x, short) for x in exact + srank + opt[:k]) + more + tl
+            text = with_tags(body, bs, club_tags(*ids))
+            if xlen(text) <= 280:
+                check_kekka(text, r, out, sc)
+                return text
+    # それでも入らない（ぴったりが大量）ときは、ぴったりを件数でまとめる
+    body = (head + f"◎スコアぴったり {len(exact)}試合（全部は画像で）\n"
+            + "".join(ln(x, True) for x in out if x["p"].get("rank") == "S") + f"{BASE}/")
+    text = with_tags(body, ["Jリーグ", "J1", "toto"])
+    check_kekka(text, r, out, sc)
+    return text
+
+
+def check_kekka(text, r, out, sc):
+    """投稿文の自己チェック。1つでもおかしければ止める（間違った投稿文は出さない）。"""
+    hit = sum(x["hit"] for x in out)
+    lines = text.splitlines()
+    def line_of(x):
+        return next((l for l in lines if l.endswith("：" + sc(x))), None)
+    errs = []
+    if xlen(text) > 280:
+        errs.append(f"280字オーバー（{xlen(text)}）")
+    if f"勝敗的中 {hit}/{len(out)}（" not in text:
+        errs.append("的中数が合わない")
+    n_ex = sum(x["exact"] for x in out)
+    summary = f"◎スコアぴったり {n_ex}試合（全部は画像で）" in lines
+    for x in out:
+        l = line_of(x)
+        if x["exact"] and not summary and not (l and l.startswith("◎")):
+            errs.append(f"ぴったりが抜けている：{sc(x)}")
+        if x["p"].get("rank") == "S" and not l:
+            errs.append(f"Sランクの結果が抜けている：{sc(x)}")
+        if l and l.startswith(("◎", "○")) and not x["hit"]:
+            errs.append(f"はずれを当たりと書いている：{sc(x)}")
+        if l and l.startswith("◎") and not x["exact"]:
+            errs.append(f"ぴったりでないのに◎：{sc(x)}")
+    if not summary and sum(l.startswith("◎") for l in lines) != n_ex:
+        errs.append("◎の数がぴったりの数と合わない")
+    if errs:
+        raise RuntimeError(f"第{r}節の答え合わせ投稿文チェックNG：" + " / ".join(errs) + "\n" + text)
 
 
 def latest_columns():
@@ -283,6 +341,9 @@ def latest_columns():
 def share_page(items):
     blocks = ""
     for i, (title, img, text, when) in enumerate(items):
+        if not text:
+            blocks += f'<section class="panel" style="border:2px solid #ff5c5c"><h2>{e(title)}</h2><p class="lead">{e(when)}</p></section>'
+            continue
         intent = "https://x.com/intent/post?text=" + urllib.parse.quote(text)
         blocks += f"""<section class="panel"><h2>{e(title)}</h2><p class="lead">{e(when)}</p>
 {f'''<img src="{img}?v={D['round']}-{datetime.now():%m%d%H%M}" alt="{e(title)}" style="width:100%;border-radius:10px;display:block">
@@ -322,7 +383,12 @@ def main():
     k = kekka()
     if k:
         shoot(kekka_html(*k), OUT / "kekka.png")
-        items.append((f"第{k[0]}節の答え合わせ", "kekka.png", post_kekka(*k), "おすすめ：結果を入力した翌朝に投稿"))
+        try:
+            items.append((f"第{k[0]}節の答え合わせ", "kekka.png", post_kekka(*k), "おすすめ：結果を入力した翌朝に投稿"))
+        except RuntimeError as ex:  # 自己チェックNG：投稿ボタンを出さず、はっきり止める
+            print(ex)
+            items.append((f"⚠ 第{k[0]}節の答え合わせ（まだ投稿しないで）", "", "",
+                          "自動チェックで投稿文におかしな点が見つかりました。Claude に「答え合わせのチェックNG」と伝えてください。"))
     for h, text in latest_columns():
         items.append((f"コラム「{h['title'][:24]}…」", "", text, f"公開日 {h['date']}。1日1本ずつ投稿するのがおすすめ"))
     share_page(items)
