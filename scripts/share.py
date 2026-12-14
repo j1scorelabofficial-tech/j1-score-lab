@@ -246,10 +246,10 @@ def post_kekka(r, out):
     hit = sum(x["hit"] for x in out)
     exact = [x for x in out if x["exact"]]
     line = ""
-    if exact:
-        f = exact[0]["f"]
-        line = f"◎スコアぴったり：{T[f['home_id']]['short']} {f['home_goals']}-{f['away_goals']} {T[f['away_id']]['short']}\n"
-    for x in [x for x in out if x["hit"] and not x["exact"]][:3]:
+    for x in exact[:3]:
+        f = x["f"]
+        line += f"◎スコアぴったり：{T[f['home_id']]['short']} {f['home_goals']}-{f['away_goals']} {T[f['away_id']]['short']}\n"
+    for x in [x for x in out if x["hit"] and not x["exact"]][:max(0, 5 - len(exact[:3]))]:
         f = x["f"]
         line += f"○的中：{T[f['home_id']]['short']} {f['home_goals']}-{f['away_goals']} {T[f['away_id']]['short']}\n"
     ids = (exact[0]["f"]["home_id"], exact[0]["f"]["away_id"]) if exact else ()
