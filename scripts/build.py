@@ -366,6 +366,16 @@ def build_match(m):
     lead = (f"J1第{m['round']}節、{h['name']}（{rk.get(h['id'], '-')}位）と{a['name']}（{rk.get(a['id'], '-')}位）の一戦は、"
             f"{dt(m['date'])}に{venue(m)}でキックオフ。予想スコアは{m['score'][0]}-{m['score'][1]}で、"
             f"{h['short']}の勝ち{pct(m['p_home'])}・引き分け{pct(m['p_draw'])}・{a['short']}の勝ち{pct(m['p_away'])}と、{fav}がいちばん起こりやすいと見ています。{h2h_sum}")
+    try:  # 見どころ（データだけから自動で作る。失敗してもページは作る）
+        import highlights as _hl
+        _raw = json.loads((ROOT / "data" / "raw.json").read_text(encoding="utf-8"))
+        _g = [g for g in all_results() if {g["home"], g["away"]} == {m["home"], m["away"]} and g["date"] < m["date"][:10]]
+        _hls = _hl.highlights(m, D, _raw, _g)
+    except Exception as ex:
+        print(f"見どころを作れませんでした {m['id']}: {ex}")
+        _hls = []
+    hl_html = (f'<section class="panel"><h2>この試合の見どころ</h2><p class="lead">今季の成績と過去の対戦から、データで分かることだけを自動でまとめています</p>'
+               f'<ul style="margin:6px 0 0;padding-left:1.2em;font-size:14px;line-height:1.9">{"".join(f"<li>{e(t)}</li>" for t in _hls)}</ul></section>') if _hls else ""
     inj = "".join(f'<div class="li"><span>{e(T[i["team_id"]]["short"])} {e(i["player"])}（{e(i["reason"])}）</span><span>{e(i["status"])}</span></div>' for i in m["injuries"]) or '<p class="sub" style="font-size:13px;margin:0">入力されている欠場者はいません</p>'
     body = f"""<main>
 <section class="hero">
@@ -375,6 +385,7 @@ def build_match(m):
 {chips(m)}
 </section>
 <section class="panel"><h2>予想のまとめ</h2><p style="font-size:14px;line-height:1.9;margin:0">{e(lead)}</p></section>
+{hl_html}
 <section class="panel"><h2>予想のポイント</h2>{pts}</section>
 <section class="panel"><h2>スコア別の確率</h2><p class="lead">期待得点 {e(h['short'])} <span class="n">{m['xg'][0]}</span> ・ {e(a['short'])} <span class="n">{m['xg'][1]}</span></p>{odds}</section>
 <section class="panel"><h2>予想の根拠</h2><p class="lead">タップで開閉 ・ 左＝{e(h['short'])} 右＝{e(a['short'])} ・ <a href="../about.html" style="color:var(--acc)">予想の仕組み ›</a></p>
