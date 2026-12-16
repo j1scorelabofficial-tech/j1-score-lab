@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-16T21:29",
- "data_updated_at": "2026-12-17T06:27+09:00",
+ "generated_at": "2026-12-16T22:07",
+ "data_updated_at": "2026-12-17T07:06+09:00",
  "season": "2026/27",
  "league_name": "J1リーグ",
  "source": "manual",
@@ -13,6 +13,7 @@
    "home": "kashima",
    "away": "verdy",
    "venue": "MUFGスタジアム（国立競技場）",
+   "note": "",
    "p_home": 0.617,
    "p_draw": 0.219,
    "p_away": 0.164,
@@ -173,6 +174,7 @@
    "home": "mito",
    "away": "fctokyo",
    "venue": "",
+   "note": "",
    "p_home": 0.183,
    "p_draw": 0.218,
    "p_away": 0.599,
@@ -328,6 +330,7 @@
    "home": "nagoya",
    "away": "hiroshima",
    "venue": "パロマ瑞穂スタジアム",
+   "note": "",
    "p_home": 0.255,
    "p_draw": 0.235,
    "p_away": 0.51,
@@ -481,6 +484,7 @@
    "home": "vissel",
    "away": "marinos",
    "venue": "",
+   "note": "",
    "p_home": 0.483,
    "p_draw": 0.241,
    "p_away": 0.276,
@@ -634,6 +638,7 @@
    "home": "gamba",
    "away": "machida",
    "venue": "",
+   "note": "",
    "p_home": 0.294,
    "p_draw": 0.258,
    "p_away": 0.448,
@@ -794,6 +799,7 @@
    "home": "kyoto",
    "away": "okayama",
    "venue": "",
+   "note": "",
    "p_home": 0.427,
    "p_draw": 0.253,
    "p_away": 0.32,
@@ -947,6 +953,7 @@
    "home": "fukuoka",
    "away": "shimizu",
    "venue": "",
+   "note": "",
    "p_home": 0.387,
    "p_draw": 0.283,
    "p_away": 0.329,
@@ -1102,6 +1109,7 @@
    "home": "kawasaki",
    "away": "kashiwa",
    "venue": "",
+   "note": "",
    "p_home": 0.385,
    "p_draw": 0.228,
    "p_away": 0.387,
@@ -1255,6 +1263,7 @@
    "home": "chiba",
    "away": "cerezo",
    "venue": "",
+   "note": "",
    "p_home": 0.385,
    "p_draw": 0.229,
    "p_away": 0.385,
@@ -1409,6 +1418,7 @@
    "home": "nagasaki",
    "away": "urawa",
    "venue": "",
+   "note": "",
    "p_home": 0.369,
    "p_draw": 0.257,
    "p_away": 0.373,
@@ -5428,6 +5438,7 @@
     "home": "gamba",
     "away": "urawa",
     "venue": "",
+    "note": "",
     "hg": 4,
     "ag": 3,
     "status": "FT"
@@ -5438,6 +5449,7 @@
     "home": "marinos",
     "away": "kashima",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 4,
     "status": "FT"
@@ -5448,6 +5460,7 @@
     "home": "cerezo",
     "away": "okayama",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 1,
     "status": "FT"
@@ -5458,6 +5471,7 @@
     "home": "fctokyo",
     "away": "machida",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 5,
     "status": "FT"
@@ -5468,6 +5482,7 @@
     "home": "nagoya",
     "away": "shimizu",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 1,
     "status": "FT"
@@ -5478,6 +5493,7 @@
     "home": "kashiwa",
     "away": "mito",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 1,
     "status": "FT"
@@ -5488,6 +5504,7 @@
     "home": "fukuoka",
     "away": "vissel",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 1,
     "status": "FT"
@@ -5498,6 +5515,7 @@
     "home": "hiroshima",
     "away": "chiba",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 0,
     "status": "FT"
@@ -5508,6 +5526,7 @@
     "home": "verdy",
     "away": "kawasaki",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -5518,6 +5537,7 @@
     "home": "nagasaki",
     "away": "kyoto",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 1,
     "status": "FT"
@@ -5530,6 +5550,7 @@
     "home": "verdy",
     "away": "kashiwa",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 3,
     "status": "FT"
@@ -5540,6 +5561,7 @@
     "home": "mito",
     "away": "gamba",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -5550,6 +5572,7 @@
     "home": "kashima",
     "away": "nagoya",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 1,
     "status": "FT"
@@ -5560,6 +5583,7 @@
     "home": "shimizu",
     "away": "marinos",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 1,
     "status": "FT"
@@ -5570,6 +5594,7 @@
     "home": "okayama",
     "away": "nagasaki",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -5580,6 +5605,7 @@
     "home": "chiba",
     "away": "machida",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 4,
     "status": "FT"
@@ -5590,6 +5616,7 @@
     "home": "kawasaki",
     "away": "kyoto",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 2,
     "status": "FT"
@@ -5600,6 +5627,7 @@
     "home": "urawa",
     "away": "hiroshima",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 4,
     "status": "FT"
@@ -5610,6 +5638,7 @@
     "home": "vissel",
     "away": "fctokyo",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 2,
     "status": "FT"
@@ -5620,6 +5649,7 @@
     "home": "fukuoka",
     "away": "cerezo",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 0,
     "status": "FT"
@@ -5632,6 +5662,7 @@
     "home": "kashiwa",
     "away": "nagasaki",
     "venue": "",
+    "note": "",
     "hg": 4,
     "ag": 2,
     "status": "FT"
@@ -5642,6 +5673,7 @@
     "home": "fctokyo",
     "away": "chiba",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 0,
     "status": "FT"
@@ -5652,6 +5684,7 @@
     "home": "kashima",
     "away": "fukuoka",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 2,
     "status": "FT"
@@ -5662,6 +5695,7 @@
     "home": "okayama",
     "away": "verdy",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 0,
     "status": "FT"
@@ -5672,6 +5706,7 @@
     "home": "cerezo",
     "away": "shimizu",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -5682,6 +5717,7 @@
     "home": "kyoto",
     "away": "mito",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 3,
     "status": "FT"
@@ -5692,6 +5728,7 @@
     "home": "nagoya",
     "away": "gamba",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 1,
     "status": "FT"
@@ -5702,6 +5739,7 @@
     "home": "hiroshima",
     "away": "kawasaki",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -5712,6 +5750,7 @@
     "home": "marinos",
     "away": "vissel",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -5722,6 +5761,7 @@
     "home": "machida",
     "away": "urawa",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 1,
     "status": "FT"
@@ -5734,6 +5774,7 @@
     "home": "gamba",
     "away": "hiroshima",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 0,
     "status": "FT"
@@ -5744,6 +5785,7 @@
     "home": "mito",
     "away": "machida",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -5754,6 +5796,7 @@
     "home": "shimizu",
     "away": "kashiwa",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 1,
     "status": "FT"
@@ -5764,6 +5807,7 @@
     "home": "nagasaki",
     "away": "fctokyo",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 3,
     "status": "FT"
@@ -5774,6 +5818,7 @@
     "home": "kyoto",
     "away": "fukuoka",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 1,
     "status": "FT"
@@ -5784,6 +5829,7 @@
     "home": "nagoya",
     "away": "okayama",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 1,
     "status": "FT"
@@ -5794,6 +5840,7 @@
     "home": "kawasaki",
     "away": "chiba",
     "venue": "",
+    "note": "",
     "hg": 4,
     "ag": 2,
     "status": "FT"
@@ -5804,6 +5851,7 @@
     "home": "verdy",
     "away": "kashima",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 2,
     "status": "FT"
@@ -5814,6 +5862,7 @@
     "home": "urawa",
     "away": "marinos",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 2,
     "status": "FT"
@@ -5824,6 +5873,7 @@
     "home": "vissel",
     "away": "cerezo",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -5836,6 +5886,7 @@
     "home": "cerezo",
     "away": "kashiwa",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 0,
     "status": "FT"
@@ -5846,6 +5897,7 @@
     "home": "chiba",
     "away": "okayama",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 2,
     "status": "FT"
@@ -5856,6 +5908,7 @@
     "home": "hiroshima",
     "away": "nagoya",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 0,
     "status": "FT"
@@ -5866,6 +5919,7 @@
     "home": "verdy",
     "away": "vissel",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 2,
     "status": "FT"
@@ -5876,6 +5930,7 @@
     "home": "marinos",
     "away": "kyoto",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -5886,6 +5941,7 @@
     "home": "mito",
     "away": "kashima",
     "venue": "",
+    "note": "",
     "hg": 4,
     "ag": 2,
     "status": "FT"
@@ -5896,6 +5952,7 @@
     "home": "shimizu",
     "away": "fctokyo",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -5906,6 +5963,7 @@
     "home": "machida",
     "away": "kawasaki",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 1,
     "status": "FT"
@@ -5916,6 +5974,7 @@
     "home": "fukuoka",
     "away": "urawa",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 3,
     "status": "FT"
@@ -5926,6 +5985,7 @@
     "home": "nagasaki",
     "away": "gamba",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 2,
     "status": "FT"
@@ -5938,6 +5998,7 @@
     "home": "fukuoka",
     "away": "mito",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -5948,6 +6009,7 @@
     "home": "chiba",
     "away": "gamba",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 0,
     "status": "FT"
@@ -5958,6 +6020,7 @@
     "home": "nagoya",
     "away": "machida",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 3,
     "status": "FT"
@@ -5968,6 +6031,7 @@
     "home": "okayama",
     "away": "hiroshima",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 2,
     "status": "FT"
@@ -5978,6 +6042,7 @@
     "home": "kashima",
     "away": "urawa",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 1,
     "status": "FT"
@@ -5988,6 +6053,7 @@
     "home": "cerezo",
     "away": "verdy",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 0,
     "status": "FT"
@@ -5998,6 +6064,7 @@
     "home": "kawasaki",
     "away": "shimizu",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 1,
     "status": "FT"
@@ -6008,6 +6075,7 @@
     "home": "kashiwa",
     "away": "marinos",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 2,
     "status": "FT"
@@ -6018,6 +6086,7 @@
     "home": "vissel",
     "away": "nagasaki",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 1,
     "status": "FT"
@@ -6028,6 +6097,7 @@
     "home": "fctokyo",
     "away": "kyoto",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 0,
     "status": "FT"
@@ -6040,6 +6110,7 @@
     "home": "kyoto",
     "away": "kashiwa",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 3,
     "status": "FT"
@@ -6050,6 +6121,7 @@
     "home": "vissel",
     "away": "kashima",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 1,
     "status": "FT"
@@ -6060,6 +6132,7 @@
     "home": "mito",
     "away": "kawasaki",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 1,
     "status": "FT"
@@ -6070,6 +6143,7 @@
     "home": "shimizu",
     "away": "fukuoka",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -6080,6 +6154,7 @@
     "home": "gamba",
     "away": "fctokyo",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 2,
     "status": "FT"
@@ -6090,6 +6165,7 @@
     "home": "hiroshima",
     "away": "cerezo",
     "venue": "",
+    "note": "",
     "hg": 6,
     "ag": 1,
     "status": "FT"
@@ -6100,6 +6176,7 @@
     "home": "machida",
     "away": "marinos",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -6110,6 +6187,7 @@
     "home": "nagasaki",
     "away": "nagoya",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 0,
     "status": "FT"
@@ -6120,6 +6198,7 @@
     "home": "verdy",
     "away": "chiba",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -6130,6 +6209,7 @@
     "home": "urawa",
     "away": "okayama",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 2,
     "status": "FT"
@@ -6142,6 +6222,7 @@
     "home": "kawasaki",
     "away": "kashima",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 3,
     "status": "FT"
@@ -6152,6 +6233,7 @@
     "home": "fukuoka",
     "away": "hiroshima",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 1,
     "status": "FT"
@@ -6162,6 +6244,7 @@
     "home": "urawa",
     "away": "verdy",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 1,
     "status": "FT"
@@ -6172,6 +6255,7 @@
     "home": "shimizu",
     "away": "chiba",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 1,
     "status": "FT"
@@ -6182,6 +6266,7 @@
     "home": "nagasaki",
     "away": "cerezo",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -6192,6 +6277,7 @@
     "home": "fctokyo",
     "away": "nagoya",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -6202,6 +6288,7 @@
     "home": "okayama",
     "away": "kyoto",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 2,
     "status": "FT"
@@ -6212,6 +6299,7 @@
     "home": "marinos",
     "away": "mito",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 0,
     "status": "FT"
@@ -6222,6 +6310,7 @@
     "home": "gamba",
     "away": "vissel",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 1,
     "status": "FT"
@@ -6232,6 +6321,7 @@
     "home": "machida",
     "away": "kashiwa",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 4,
     "status": "FT"
@@ -6244,6 +6334,7 @@
     "home": "kashiwa",
     "away": "vissel",
     "venue": "",
+    "note": "",
     "hg": 4,
     "ag": 2,
     "status": "FT"
@@ -6254,6 +6345,7 @@
     "home": "kashima",
     "away": "gamba",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 0,
     "status": "FT"
@@ -6264,6 +6356,7 @@
     "home": "cerezo",
     "away": "marinos",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 0,
     "status": "FT"
@@ -6274,6 +6367,7 @@
     "home": "fctokyo",
     "away": "urawa",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 0,
     "status": "FT"
@@ -6284,6 +6378,7 @@
     "home": "fukuoka",
     "away": "okayama",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 1,
     "status": "FT"
@@ -6294,6 +6389,7 @@
     "home": "kyoto",
     "away": "machida",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 1,
     "status": "FT"
@@ -6304,6 +6400,7 @@
     "home": "chiba",
     "away": "nagasaki",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -6314,6 +6411,7 @@
     "home": "verdy",
     "away": "hiroshima",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 2,
     "status": "FT"
@@ -6324,6 +6422,7 @@
     "home": "mito",
     "away": "shimizu",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 2,
     "status": "FT"
@@ -6334,6 +6433,7 @@
     "home": "kawasaki",
     "away": "nagoya",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 2,
     "status": "FT"
@@ -6346,6 +6446,7 @@
     "home": "shimizu",
     "away": "gamba",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 2,
     "status": "FT"
@@ -6356,6 +6457,7 @@
     "home": "chiba",
     "away": "marinos",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 0,
     "status": "FT"
@@ -6366,6 +6468,7 @@
     "home": "hiroshima",
     "away": "kyoto",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 0,
     "status": "FT"
@@ -6376,6 +6479,7 @@
     "home": "verdy",
     "away": "fctokyo",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 4,
     "status": "FT"
@@ -6386,6 +6490,7 @@
     "home": "cerezo",
     "away": "kawasaki",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 4,
     "status": "FT"
@@ -6396,6 +6501,7 @@
     "home": "kashima",
     "away": "nagasaki",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 0,
     "status": "FT"
@@ -6406,6 +6512,7 @@
     "home": "mito",
     "away": "urawa",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 1,
     "status": "FT"
@@ -6416,6 +6523,7 @@
     "home": "kashiwa",
     "away": "nagoya",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 3,
     "status": "FT"
@@ -6426,6 +6534,7 @@
     "home": "okayama",
     "away": "vissel",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 3,
     "status": "FT"
@@ -6436,6 +6545,7 @@
     "home": "machida",
     "away": "fukuoka",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 0,
     "status": "FT"
@@ -6448,6 +6558,7 @@
     "home": "fctokyo",
     "away": "kashiwa",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 0,
     "status": "FT"
@@ -6458,6 +6569,7 @@
     "home": "kyoto",
     "away": "kashima",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 2,
     "status": "FT"
@@ -6468,6 +6580,7 @@
     "home": "nagoya",
     "away": "cerezo",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -6478,6 +6591,7 @@
     "home": "okayama",
     "away": "mito",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 0,
     "status": "FT"
@@ -6488,6 +6602,7 @@
     "home": "kawasaki",
     "away": "vissel",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 1,
     "status": "FT"
@@ -6498,6 +6613,7 @@
     "home": "marinos",
     "away": "verdy",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 2,
     "status": "FT"
@@ -6508,6 +6624,7 @@
     "home": "shimizu",
     "away": "machida",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 5,
     "status": "FT"
@@ -6518,6 +6635,7 @@
     "home": "fukuoka",
     "away": "gamba",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 2,
     "status": "FT"
@@ -6528,6 +6646,7 @@
     "home": "nagasaki",
     "away": "hiroshima",
     "venue": "",
+    "note": "",
     "hg": 4,
     "ag": 0,
     "status": "FT"
@@ -6538,6 +6657,7 @@
     "home": "urawa",
     "away": "chiba",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 2,
     "status": "FT"
@@ -6550,6 +6670,7 @@
     "home": "hiroshima",
     "away": "shimizu",
     "venue": "",
+    "note": "",
     "hg": 4,
     "ag": 0,
     "status": "FT"
@@ -6560,6 +6681,7 @@
     "home": "verdy",
     "away": "fukuoka",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 1,
     "status": "FT"
@@ -6570,6 +6692,7 @@
     "home": "vissel",
     "away": "machida",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 0,
     "status": "FT"
@@ -6580,6 +6703,7 @@
     "home": "kashima",
     "away": "kashiwa",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 3,
     "status": "FT"
@@ -6590,6 +6714,7 @@
     "home": "gamba",
     "away": "kyoto",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 2,
     "status": "FT"
@@ -6600,6 +6725,7 @@
     "home": "nagoya",
     "away": "marinos",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -6610,6 +6736,7 @@
     "home": "cerezo",
     "away": "chiba",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 2,
     "status": "FT"
@@ -6620,6 +6747,7 @@
     "home": "urawa",
     "away": "nagasaki",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -6630,6 +6758,7 @@
     "home": "fctokyo",
     "away": "mito",
     "venue": "",
+    "note": "",
     "hg": 6,
     "ag": 0,
     "status": "FT"
@@ -6640,6 +6769,7 @@
     "home": "kawasaki",
     "away": "okayama",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 1,
     "status": "FT"
@@ -6652,6 +6782,7 @@
     "home": "kyoto",
     "away": "shimizu",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 0,
     "status": "FT"
@@ -6662,6 +6793,7 @@
     "home": "okayama",
     "away": "fctokyo",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 4,
     "status": "FT"
@@ -6672,6 +6804,7 @@
     "home": "mito",
     "away": "hiroshima",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 3,
     "status": "FT"
@@ -6682,6 +6815,7 @@
     "home": "vissel",
     "away": "nagoya",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 1,
     "status": "FT"
@@ -6692,6 +6826,7 @@
     "home": "kashima",
     "away": "cerezo",
     "venue": "",
+    "note": "",
     "hg": 4,
     "ag": 1,
     "status": "FT"
@@ -6702,6 +6837,7 @@
     "home": "kashiwa",
     "away": "urawa",
     "venue": "",
+    "note": "",
     "hg": 4,
     "ag": 0,
     "status": "FT"
@@ -6712,6 +6848,7 @@
     "home": "marinos",
     "away": "kawasaki",
     "venue": "",
+    "note": "",
     "hg": 4,
     "ag": 2,
     "status": "FT"
@@ -6722,6 +6859,7 @@
     "home": "chiba",
     "away": "fukuoka",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 0,
     "status": "FT"
@@ -6732,6 +6870,7 @@
     "home": "nagasaki",
     "away": "verdy",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 2,
     "status": "FT"
@@ -6742,6 +6881,7 @@
     "home": "machida",
     "away": "gamba",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 0,
     "status": "FT"
@@ -6754,6 +6894,7 @@
     "home": "shimizu",
     "away": "verdy",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 1,
     "status": "FT"
@@ -6764,6 +6905,7 @@
     "home": "nagoya",
     "away": "kyoto",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 2,
     "status": "FT"
@@ -6774,6 +6916,7 @@
     "home": "marinos",
     "away": "okayama",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -6784,6 +6927,7 @@
     "home": "fctokyo",
     "away": "kashima",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 0,
     "status": "FT"
@@ -6794,6 +6938,7 @@
     "home": "fukuoka",
     "away": "nagasaki",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -6804,6 +6949,7 @@
     "home": "kashiwa",
     "away": "kawasaki",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 1,
     "status": "FT"
@@ -6814,6 +6960,7 @@
     "home": "machida",
     "away": "hiroshima",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 0,
     "status": "FT"
@@ -6824,6 +6971,7 @@
     "home": "vissel",
     "away": "urawa",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 2,
     "status": "FT"
@@ -6834,6 +6982,7 @@
     "home": "gamba",
     "away": "cerezo",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 3,
     "status": "FT"
@@ -6844,6 +6993,7 @@
     "home": "chiba",
     "away": "mito",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -6856,6 +7006,7 @@
     "home": "kashiwa",
     "away": "chiba",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 1,
     "status": "FT"
@@ -6866,6 +7017,7 @@
     "home": "vissel",
     "away": "mito",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 2,
     "status": "FT"
@@ -6876,6 +7028,7 @@
     "home": "kashima",
     "away": "shimizu",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -6886,6 +7039,7 @@
     "home": "kyoto",
     "away": "urawa",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 1,
     "status": "FT"
@@ -6896,6 +7050,7 @@
     "home": "hiroshima",
     "away": "marinos",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 2,
     "status": "FT"
@@ -6906,6 +7061,7 @@
     "home": "verdy",
     "away": "nagoya",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 0,
     "status": "FT"
@@ -6916,6 +7072,7 @@
     "home": "machida",
     "away": "nagasaki",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 0,
     "status": "FT"
@@ -6926,6 +7083,7 @@
     "home": "cerezo",
     "away": "fctokyo",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 3,
     "status": "FT"
@@ -6936,6 +7094,7 @@
     "home": "gamba",
     "away": "okayama",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 1,
     "status": "FT"
@@ -6946,6 +7105,7 @@
     "home": "kawasaki",
     "away": "fukuoka",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -6958,6 +7118,7 @@
     "home": "fctokyo",
     "away": "hiroshima",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 2,
     "status": "FT"
@@ -6968,6 +7129,7 @@
     "home": "chiba",
     "away": "nagoya",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 2,
     "status": "FT"
@@ -6978,6 +7140,7 @@
     "home": "okayama",
     "away": "shimizu",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 0,
     "status": "FT"
@@ -6988,6 +7151,7 @@
     "home": "mito",
     "away": "verdy",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -6998,6 +7162,7 @@
     "home": "fukuoka",
     "away": "marinos",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 2,
     "status": "FT"
@@ -7008,6 +7173,7 @@
     "home": "nagasaki",
     "away": "kawasaki",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 2,
     "status": "FT"
@@ -7018,6 +7184,7 @@
     "home": "urawa",
     "away": "cerezo",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 2,
     "status": "FT"
@@ -7028,6 +7195,7 @@
     "home": "gamba",
     "away": "kashiwa",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -7038,6 +7206,7 @@
     "home": "kashima",
     "away": "machida",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -7048,6 +7217,7 @@
     "home": "kyoto",
     "away": "vissel",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7060,6 +7230,7 @@
     "home": "kyoto",
     "away": "cerezo",
     "venue": "",
+    "note": "",
     "hg": 4,
     "ag": 1,
     "status": "FT"
@@ -7070,6 +7241,7 @@
     "home": "shimizu",
     "away": "urawa",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -7080,6 +7252,7 @@
     "home": "vissel",
     "away": "chiba",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 1,
     "status": "FT"
@@ -7090,6 +7263,7 @@
     "home": "kashima",
     "away": "okayama",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -7100,6 +7274,7 @@
     "home": "kashiwa",
     "away": "hiroshima",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 1,
     "status": "FT"
@@ -7110,6 +7285,7 @@
     "home": "marinos",
     "away": "fctokyo",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -7120,6 +7296,7 @@
     "home": "mito",
     "away": "nagasaki",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -7130,6 +7307,7 @@
     "home": "nagoya",
     "away": "fukuoka",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -7140,6 +7318,7 @@
     "home": "kawasaki",
     "away": "gamba",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 2,
     "status": "FT"
@@ -7150,6 +7329,7 @@
     "home": "machida",
     "away": "verdy",
     "venue": "",
+    "note": "",
     "hg": 4,
     "ag": 1,
     "status": "FT"
@@ -7162,6 +7342,7 @@
     "home": "fctokyo",
     "away": "kawasaki",
     "venue": "MUFGスタジアム（国立競技場）",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -7172,6 +7353,7 @@
     "home": "chiba",
     "away": "kashima",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 2,
     "status": "FT"
@@ -7182,6 +7364,7 @@
     "home": "verdy",
     "away": "kyoto",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -7192,6 +7375,7 @@
     "home": "urawa",
     "away": "nagoya",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 0,
     "status": "FT"
@@ -7202,6 +7386,7 @@
     "home": "cerezo",
     "away": "mito",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -7212,6 +7397,7 @@
     "home": "nagasaki",
     "away": "shimizu",
     "venue": "",
+    "note": "",
     "hg": 2,
     "ag": 2,
     "status": "FT"
@@ -7222,6 +7408,7 @@
     "home": "hiroshima",
     "away": "vissel",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 1,
     "status": "FT"
@@ -7232,6 +7419,7 @@
     "home": "gamba",
     "away": "marinos",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 0,
     "status": "FT"
@@ -7242,6 +7430,7 @@
     "home": "kashiwa",
     "away": "fukuoka",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -7252,6 +7441,7 @@
     "home": "machida",
     "away": "okayama",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -7264,6 +7454,7 @@
     "home": "cerezo",
     "away": "machida",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 2,
     "status": "FT"
@@ -7274,6 +7465,7 @@
     "home": "shimizu",
     "away": "vissel",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 2,
     "status": "FT"
@@ -7284,6 +7476,7 @@
     "home": "gamba",
     "away": "verdy",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -7294,6 +7487,7 @@
     "home": "marinos",
     "away": "nagasaki",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 0,
     "status": "FT"
@@ -7304,6 +7498,7 @@
     "home": "kyoto",
     "away": "chiba",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 3,
     "status": "FT"
@@ -7314,6 +7509,7 @@
     "home": "okayama",
     "away": "kashiwa",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 0,
     "status": "FT"
@@ -7324,6 +7520,7 @@
     "home": "hiroshima",
     "away": "kashima",
     "venue": "",
+    "note": "",
     "hg": 3,
     "ag": 1,
     "status": "FT"
@@ -7334,6 +7531,7 @@
     "home": "nagoya",
     "away": "mito",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 1,
     "status": "FT"
@@ -7344,6 +7542,7 @@
     "home": "urawa",
     "away": "kawasaki",
     "venue": "",
+    "note": "",
     "hg": 0,
     "ag": 3,
     "status": "FT"
@@ -7354,6 +7553,7 @@
     "home": "fukuoka",
     "away": "fctokyo",
     "venue": "",
+    "note": "",
     "hg": 1,
     "ag": 3,
     "status": "FT"
@@ -7366,6 +7566,7 @@
     "home": "kyoto",
     "away": "okayama",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7376,6 +7577,7 @@
     "home": "chiba",
     "away": "cerezo",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7386,6 +7588,7 @@
     "home": "nagoya",
     "away": "hiroshima",
     "venue": "パロマ瑞穂スタジアム",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7396,6 +7599,7 @@
     "home": "mito",
     "away": "fctokyo",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7406,6 +7610,7 @@
     "home": "fukuoka",
     "away": "shimizu",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7416,6 +7621,7 @@
     "home": "nagasaki",
     "away": "urawa",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7426,6 +7632,7 @@
     "home": "vissel",
     "away": "marinos",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7436,6 +7643,7 @@
     "home": "kashima",
     "away": "verdy",
     "venue": "MUFGスタジアム（国立競技場）",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7446,6 +7654,7 @@
     "home": "gamba",
     "away": "machida",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7456,6 +7665,7 @@
     "home": "kawasaki",
     "away": "kashiwa",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7463,91 +7673,100 @@
   ],
   "21": [
    {
-    "id": "cerezo-gamba",
-    "date": "2027-02-13T00:00:00+09:00",
-    "home": "cerezo",
-    "away": "gamba",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
     "id": "kyoto-marinos",
-    "date": "2027-02-13T00:00:00+09:00",
+    "date": "2027-02-13T13:00:00+09:00",
     "home": "kyoto",
     "away": "marinos",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "nagoya-fctokyo",
-    "date": "2027-02-13T00:00:00+09:00",
-    "home": "nagoya",
-    "away": "fctokyo",
-    "venue": "会場未定",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "hiroshima-okayama",
-    "date": "2027-02-13T00:00:00+09:00",
-    "home": "hiroshima",
-    "away": "okayama",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "kashiwa-shimizu",
-    "date": "2027-02-13T00:00:00+09:00",
-    "home": "kashiwa",
-    "away": "shimizu",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "machida-chiba",
-    "date": "2027-02-13T00:00:00+09:00",
-    "home": "machida",
-    "away": "chiba",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "vissel-kawasaki",
-    "date": "2027-02-13T00:00:00+09:00",
-    "home": "vissel",
-    "away": "kawasaki",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "nagasaki-fukuoka",
-    "date": "2027-02-13T00:00:00+09:00",
-    "home": "nagasaki",
-    "away": "fukuoka",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "kashima-mito",
-    "date": "2027-02-13T00:00:00+09:00",
+    "date": "2027-02-13T13:00:00+09:00",
     "home": "kashima",
     "away": "mito",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "cerezo-gamba",
+    "date": "2027-02-13T13:45:00+09:00",
+    "home": "cerezo",
+    "away": "gamba",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "nagoya-fctokyo",
+    "date": "2027-02-13T14:00:00+09:00",
+    "home": "nagoya",
+    "away": "fctokyo",
+    "venue": "会場未定",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "hiroshima-okayama",
+    "date": "2027-02-13T14:00:00+09:00",
+    "home": "hiroshima",
+    "away": "okayama",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "nagasaki-fukuoka",
+    "date": "2027-02-13T14:00:00+09:00",
+    "home": "nagasaki",
+    "away": "fukuoka",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "vissel-kawasaki",
+    "date": "2027-02-13T15:00:00+09:00",
+    "home": "vissel",
+    "away": "kawasaki",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "kashiwa-shimizu",
+    "date": "2027-02-13T16:00:00+09:00",
+    "home": "kashiwa",
+    "away": "shimizu",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "machida-chiba",
+    "date": "2027-02-13T16:00:00+09:00",
+    "home": "machida",
+    "away": "chiba",
+    "venue": "",
+    "note": "2/13または2/14",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7558,6 +7777,7 @@
     "home": "verdy",
     "away": "urawa",
     "venue": "MUFGスタジアム（国立競技場）",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7565,91 +7785,67 @@
   ],
   "22": [
    {
-    "id": "cerezo-vissel",
-    "date": "2027-02-20T00:00:00+09:00",
-    "home": "cerezo",
-    "away": "vissel",
+    "id": "okayama-gamba",
+    "date": "2027-02-20T12:55:00+09:00",
+    "home": "okayama",
+    "away": "gamba",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "chiba-kawasaki",
-    "date": "2027-02-20T00:00:00+09:00",
+    "date": "2027-02-20T13:00:00+09:00",
     "home": "chiba",
     "away": "kawasaki",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
-    "id": "okayama-gamba",
-    "date": "2027-02-20T00:00:00+09:00",
-    "home": "okayama",
-    "away": "gamba",
+    "id": "cerezo-vissel",
+    "date": "2027-02-20T14:00:00+09:00",
+    "home": "cerezo",
+    "away": "vissel",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "hiroshima-verdy",
-    "date": "2027-02-20T00:00:00+09:00",
-    "home": "hiroshima",
-    "away": "verdy",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "marinos-machida",
-    "date": "2027-02-20T00:00:00+09:00",
-    "home": "marinos",
-    "away": "machida",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "mito-kashiwa",
-    "date": "2027-02-20T00:00:00+09:00",
-    "home": "mito",
-    "away": "kashiwa",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "urawa-kashima",
-    "date": "2027-02-20T00:00:00+09:00",
-    "home": "urawa",
-    "away": "kashima",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "shimizu-kyoto",
-    "date": "2027-02-20T00:00:00+09:00",
+    "date": "2027-02-20T14:00:00+09:00",
     "home": "shimizu",
     "away": "kyoto",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "fukuoka-nagoya",
-    "date": "2027-02-20T00:00:00+09:00",
+    "date": "2027-02-20T14:00:00+09:00",
     "home": "fukuoka",
     "away": "nagoya",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "urawa-kashima",
+    "date": "2027-02-20T14:25:00+09:00",
+    "home": "urawa",
+    "away": "kashima",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7660,6 +7856,40 @@
     "home": "fctokyo",
     "away": "nagasaki",
     "venue": "MUFGスタジアム（国立競技場）",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "hiroshima-verdy",
+    "date": "2027-02-20T15:00:00+09:00",
+    "home": "hiroshima",
+    "away": "verdy",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "marinos-machida",
+    "date": "2027-02-21T14:00:00+09:00",
+    "home": "marinos",
+    "away": "machida",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "mito-kashiwa",
+    "date": "2027-02-21T15:00:00+09:00",
+    "home": "mito",
+    "away": "kashiwa",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7667,101 +7897,111 @@
   ],
   "23": [
    {
-    "id": "gamba-fukuoka",
-    "date": "2027-02-27T00:00:00+09:00",
-    "home": "gamba",
-    "away": "fukuoka",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "kyoto-verdy",
-    "date": "2027-02-27T00:00:00+09:00",
-    "home": "kyoto",
-    "away": "verdy",
-    "venue": "",
+    "id": "kawasaki-machida",
+    "date": "2027-02-27T13:55:00+09:00",
+    "home": "kawasaki",
+    "away": "machida",
+    "venue": "MUFGスタジアム（国立競技場）",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "chiba-fctokyo",
-    "date": "2027-02-27T00:00:00+09:00",
+    "date": "2027-02-27T14:00:00+09:00",
     "home": "chiba",
     "away": "fctokyo",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "nagoya-urawa",
-    "date": "2027-02-27T00:00:00+09:00",
-    "home": "nagoya",
-    "away": "urawa",
-    "venue": "会場未定",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "okayama-kashima",
-    "date": "2027-02-27T00:00:00+09:00",
-    "home": "okayama",
-    "away": "kashima",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "marinos-cerezo",
-    "date": "2027-02-27T00:00:00+09:00",
-    "home": "marinos",
-    "away": "cerezo",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "mito-vissel",
-    "date": "2027-02-27T00:00:00+09:00",
-    "home": "mito",
-    "away": "vissel",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "shimizu-hiroshima",
-    "date": "2027-02-27T00:00:00+09:00",
+    "date": "2027-02-27T14:30:00+09:00",
     "home": "shimizu",
     "away": "hiroshima",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "marinos-cerezo",
+    "date": "2027-02-27T15:00:00+09:00",
+    "home": "marinos",
+    "away": "cerezo",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "nagoya-urawa",
+    "date": "2027-02-27T15:05:00+09:00",
+    "home": "nagoya",
+    "away": "urawa",
+    "venue": "会場未定",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "nagasaki-kashiwa",
-    "date": "2027-02-27T00:00:00+09:00",
+    "date": "2027-02-27T16:00:00+09:00",
     "home": "nagasaki",
     "away": "kashiwa",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
-    "id": "kawasaki-machida",
-    "date": "2027-02-27T13:55:00+09:00",
-    "home": "kawasaki",
-    "away": "machida",
-    "venue": "MUFGスタジアム（国立競技場）",
+    "id": "okayama-kashima",
+    "date": "2027-02-28T14:00:00+09:00",
+    "home": "okayama",
+    "away": "kashima",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "gamba-fukuoka",
+    "date": "2027-02-28T15:00:00+09:00",
+    "home": "gamba",
+    "away": "fukuoka",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "kyoto-verdy",
+    "date": "2027-02-28T15:00:00+09:00",
+    "home": "kyoto",
+    "away": "verdy",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "mito-vissel",
+    "date": "2027-02-28T15:00:00+09:00",
+    "home": "mito",
+    "away": "vissel",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7769,81 +8009,34 @@
   ],
   "24": [
    {
-    "id": "cerezo-hiroshima",
-    "date": "2027-03-06T00:00:00+09:00",
-    "home": "cerezo",
-    "away": "hiroshima",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
     "id": "gamba-nagoya",
-    "date": "2027-03-06T00:00:00+09:00",
+    "date": "2027-03-05T19:00:00+09:00",
     "home": "gamba",
     "away": "nagoya",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "kyoto-fctokyo",
-    "date": "2027-03-06T00:00:00+09:00",
+    "date": "2027-03-05T19:00:00+09:00",
     "home": "kyoto",
     "away": "fctokyo",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "kawasaki-urawa",
-    "date": "2027-03-06T00:00:00+09:00",
-    "home": "kawasaki",
-    "away": "urawa",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "machida-shimizu",
-    "date": "2027-03-06T00:00:00+09:00",
-    "home": "machida",
-    "away": "shimizu",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "vissel-okayama",
-    "date": "2027-03-06T00:00:00+09:00",
+    "date": "2027-03-05T19:00:00+09:00",
     "home": "vissel",
     "away": "okayama",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "fukuoka-kashiwa",
-    "date": "2027-03-06T00:00:00+09:00",
-    "home": "fukuoka",
-    "away": "kashiwa",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "nagasaki-mito",
-    "date": "2027-03-06T00:00:00+09:00",
-    "home": "nagasaki",
-    "away": "mito",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7854,6 +8047,51 @@
     "home": "kashima",
     "away": "chiba",
     "venue": "",
+    "note": "3/5または3/6",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "machida-shimizu",
+    "date": "2027-03-06T14:00:00+09:00",
+    "home": "machida",
+    "away": "shimizu",
+    "venue": "",
+    "note": "3/6または3/7",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "fukuoka-kashiwa",
+    "date": "2027-03-06T14:00:00+09:00",
+    "home": "fukuoka",
+    "away": "kashiwa",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "nagasaki-mito",
+    "date": "2027-03-06T14:00:00+09:00",
+    "home": "nagasaki",
+    "away": "mito",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "kawasaki-urawa",
+    "date": "2027-03-06T15:00:00+09:00",
+    "home": "kawasaki",
+    "away": "urawa",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7864,6 +8102,18 @@
     "home": "verdy",
     "away": "marinos",
     "venue": "MUFGスタジアム（国立競技場）",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "cerezo-hiroshima",
+    "date": "2027-03-06T16:00:00+09:00",
+    "home": "cerezo",
+    "away": "hiroshima",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7871,101 +8121,111 @@
   ],
   "25": [
    {
-    "id": "chiba-verdy",
-    "date": "2027-03-10T00:00:00+09:00",
-    "home": "chiba",
-    "away": "verdy",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "nagoya-nagasaki",
-    "date": "2027-03-10T00:00:00+09:00",
-    "home": "nagoya",
-    "away": "nagasaki",
-    "venue": "会場未定",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "okayama-marinos",
-    "date": "2027-03-10T00:00:00+09:00",
-    "home": "okayama",
-    "away": "marinos",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "hiroshima-fukuoka",
-    "date": "2027-03-10T00:00:00+09:00",
-    "home": "hiroshima",
-    "away": "fukuoka",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
     "id": "kashiwa-kyoto",
-    "date": "2027-03-10T00:00:00+09:00",
+    "date": "2027-02-24T19:00:00+09:00",
     "home": "kashiwa",
     "away": "kyoto",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "mito-cerezo",
-    "date": "2027-03-10T00:00:00+09:00",
-    "home": "mito",
-    "away": "cerezo",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "urawa-fctokyo",
-    "date": "2027-03-10T00:00:00+09:00",
-    "home": "urawa",
-    "away": "fctokyo",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "shimizu-kawasaki",
-    "date": "2027-03-10T00:00:00+09:00",
-    "home": "shimizu",
-    "away": "kawasaki",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "machida-kashima",
-    "date": "2027-03-10T00:00:00+09:00",
+    "date": "2027-02-24T19:00:00+09:00",
     "home": "machida",
     "away": "kashima",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "vissel-gamba",
-    "date": "2027-03-10T00:00:00+09:00",
+    "date": "2027-02-24T19:00:00+09:00",
     "home": "vissel",
     "away": "gamba",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "chiba-verdy",
+    "date": "2027-03-10T19:00:00+09:00",
+    "home": "chiba",
+    "away": "verdy",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "nagoya-nagasaki",
+    "date": "2027-03-10T19:00:00+09:00",
+    "home": "nagoya",
+    "away": "nagasaki",
+    "venue": "会場未定",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "okayama-marinos",
+    "date": "2027-03-10T19:00:00+09:00",
+    "home": "okayama",
+    "away": "marinos",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "hiroshima-fukuoka",
+    "date": "2027-03-10T19:00:00+09:00",
+    "home": "hiroshima",
+    "away": "fukuoka",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "mito-cerezo",
+    "date": "2027-03-10T19:00:00+09:00",
+    "home": "mito",
+    "away": "cerezo",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "urawa-fctokyo",
+    "date": "2027-03-10T19:00:00+09:00",
+    "home": "urawa",
+    "away": "fctokyo",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "shimizu-kawasaki",
+    "date": "2027-03-10T19:00:00+09:00",
+    "home": "shimizu",
+    "away": "kawasaki",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -7973,61 +8233,12 @@
   ],
   "26": [
    {
-    "id": "fctokyo-cerezo",
-    "date": "2027-03-13T00:00:00+09:00",
-    "home": "fctokyo",
-    "away": "cerezo",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "gamba-nagasaki",
-    "date": "2027-03-13T00:00:00+09:00",
-    "home": "gamba",
-    "away": "nagasaki",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
     "id": "kyoto-kawasaki",
     "date": "2027-03-13T00:00:00+09:00",
     "home": "kyoto",
     "away": "kawasaki",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "verdy-mito",
-    "date": "2027-03-13T00:00:00+09:00",
-    "home": "verdy",
-    "away": "mito",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "kashiwa-okayama",
-    "date": "2027-03-13T00:00:00+09:00",
-    "home": "kashiwa",
-    "away": "okayama",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "marinos-fukuoka",
-    "date": "2027-03-13T00:00:00+09:00",
-    "home": "marinos",
-    "away": "fukuoka",
-    "venue": "",
+    "note": "3/13または3/14",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -8038,26 +8249,51 @@
     "home": "machida",
     "away": "nagoya",
     "venue": "",
+    "note": "3/13または3/14",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
-    "id": "vissel-shimizu",
-    "date": "2027-03-13T00:00:00+09:00",
-    "home": "vissel",
-    "away": "shimizu",
+    "id": "verdy-mito",
+    "date": "2027-03-13T15:00:00+09:00",
+    "home": "verdy",
+    "away": "mito",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
-    "id": "kashima-hiroshima",
-    "date": "2027-03-13T00:00:00+09:00",
-    "home": "kashima",
-    "away": "hiroshima",
+    "id": "kashiwa-okayama",
+    "date": "2027-03-13T16:00:00+09:00",
+    "home": "kashiwa",
+    "away": "okayama",
     "venue": "",
+    "note": "ACLの結果で4/7（水）19:00に変わる場合あり",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "fctokyo-cerezo",
+    "date": "2027-03-14T14:00:00+09:00",
+    "home": "fctokyo",
+    "away": "cerezo",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "marinos-fukuoka",
+    "date": "2027-03-14T14:00:00+09:00",
+    "home": "marinos",
+    "away": "fukuoka",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -8068,6 +8304,40 @@
     "home": "chiba",
     "away": "urawa",
     "venue": "MUFGスタジアム（国立競技場）",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "gamba-nagasaki",
+    "date": "2027-04-07T19:00:00+09:00",
+    "home": "gamba",
+    "away": "nagasaki",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "vissel-shimizu",
+    "date": "2027-04-07T19:00:00+09:00",
+    "home": "vissel",
+    "away": "shimizu",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "kashima-hiroshima",
+    "date": "2027-04-07T19:00:00+09:00",
+    "home": "kashima",
+    "away": "hiroshima",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -8075,91 +8345,100 @@
   ],
   "27": [
    {
-    "id": "cerezo-kyoto",
+    "id": "machida-mito",
     "date": "2027-03-20T00:00:00+09:00",
-    "home": "cerezo",
-    "away": "kyoto",
+    "home": "machida",
+    "away": "mito",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "nagoya-vissel",
-    "date": "2027-03-20T00:00:00+09:00",
-    "home": "nagoya",
-    "away": "vissel",
-    "venue": "会場未定",
+    "note": "3/20または3/21",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "kawasaki-fctokyo",
-    "date": "2027-03-20T00:00:00+09:00",
+    "date": "2027-03-20T14:00:00+09:00",
     "home": "kawasaki",
     "away": "fctokyo",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "hiroshima-gamba",
-    "date": "2027-03-20T00:00:00+09:00",
+    "date": "2027-03-20T14:00:00+09:00",
     "home": "hiroshima",
     "away": "gamba",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "kashiwa-verdy",
-    "date": "2027-03-20T00:00:00+09:00",
-    "home": "kashiwa",
-    "away": "verdy",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "marinos-urawa",
-    "date": "2027-03-20T00:00:00+09:00",
+    "date": "2027-03-20T14:00:00+09:00",
     "home": "marinos",
     "away": "urawa",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "machida-mito",
-    "date": "2027-03-20T00:00:00+09:00",
-    "home": "machida",
-    "away": "mito",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "fukuoka-chiba",
-    "date": "2027-03-20T00:00:00+09:00",
+    "date": "2027-03-20T14:30:00+09:00",
     "home": "fukuoka",
     "away": "chiba",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "cerezo-kyoto",
+    "date": "2027-03-20T15:00:00+09:00",
+    "home": "cerezo",
+    "away": "kyoto",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "nagasaki-okayama",
-    "date": "2027-03-20T00:00:00+09:00",
+    "date": "2027-03-20T15:00:00+09:00",
     "home": "nagasaki",
     "away": "okayama",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "nagoya-vissel",
+    "date": "2027-03-20T16:00:00+09:00",
+    "home": "nagoya",
+    "away": "vissel",
+    "venue": "会場未定",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "kashiwa-verdy",
+    "date": "2027-03-20T16:00:00+09:00",
+    "home": "kashiwa",
+    "away": "verdy",
+    "venue": "",
+    "note": "3/20または3/21",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -8170,6 +8449,7 @@
     "home": "shimizu",
     "away": "kashima",
     "venue": "MUFGスタジアム（国立競技場）",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -8177,101 +8457,111 @@
   ],
   "28": [
    {
-    "id": "fctokyo-fukuoka",
-    "date": "2027-04-03T00:00:00+09:00",
-    "home": "fctokyo",
-    "away": "fukuoka",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
     "id": "gamba-kawasaki",
-    "date": "2027-04-03T00:00:00+09:00",
+    "date": "2027-04-02T19:00:00+09:00",
     "home": "gamba",
     "away": "kawasaki",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "kyoto-nagasaki",
-    "date": "2027-04-03T00:00:00+09:00",
-    "home": "kyoto",
-    "away": "nagasaki",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "okayama-nagoya",
-    "date": "2027-04-03T00:00:00+09:00",
-    "home": "okayama",
-    "away": "nagoya",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "verdy-machida",
-    "date": "2027-04-03T00:00:00+09:00",
-    "home": "verdy",
-    "away": "machida",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "kashiwa-cerezo",
-    "date": "2027-04-03T00:00:00+09:00",
-    "home": "kashiwa",
-    "away": "cerezo",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "mito-chiba",
-    "date": "2027-04-03T00:00:00+09:00",
-    "home": "mito",
-    "away": "chiba",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "urawa-shimizu",
-    "date": "2027-04-03T00:00:00+09:00",
+    "date": "2027-04-03T14:00:00+09:00",
     "home": "urawa",
     "away": "shimizu",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "verdy-machida",
+    "date": "2027-04-03T15:00:00+09:00",
+    "home": "verdy",
+    "away": "machida",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "mito-chiba",
+    "date": "2027-04-03T15:00:00+09:00",
+    "home": "mito",
+    "away": "chiba",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "kashiwa-cerezo",
+    "date": "2027-04-03T16:00:00+09:00",
+    "home": "kashiwa",
+    "away": "cerezo",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "fctokyo-fukuoka",
+    "date": "2027-04-04T14:00:00+09:00",
+    "home": "fctokyo",
+    "away": "fukuoka",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "okayama-nagoya",
+    "date": "2027-04-04T14:00:00+09:00",
+    "home": "okayama",
+    "away": "nagoya",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "vissel-hiroshima",
-    "date": "2027-04-03T00:00:00+09:00",
+    "date": "2027-04-04T14:00:00+09:00",
     "home": "vissel",
     "away": "hiroshima",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "kashima-marinos",
-    "date": "2027-04-03T00:00:00+09:00",
+    "date": "2027-04-04T15:00:00+09:00",
     "home": "kashima",
     "away": "marinos",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "kyoto-nagasaki",
+    "date": "2027-04-04T16:00:00+09:00",
+    "home": "kyoto",
+    "away": "nagasaki",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -8280,100 +8570,110 @@
   "29": [
    {
     "id": "cerezo-fukuoka",
-    "date": "2027-04-09T00:00:00+09:00",
+    "date": "2027-04-09T19:00:00+09:00",
     "home": "cerezo",
     "away": "fukuoka",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "fctokyo-okayama",
-    "date": "2027-04-10T00:00:00+09:00",
-    "home": "fctokyo",
-    "away": "okayama",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "chiba-kyoto",
-    "date": "2027-04-10T00:00:00+09:00",
-    "home": "chiba",
-    "away": "kyoto",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "nagoya-kashima",
-    "date": "2027-04-10T00:00:00+09:00",
+    "date": "2027-04-10T14:00:00+09:00",
     "home": "nagoya",
     "away": "kashima",
     "venue": "会場未定",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "kawasaki-nagasaki",
-    "date": "2027-04-10T00:00:00+09:00",
-    "home": "kawasaki",
-    "away": "nagasaki",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "verdy-gamba",
-    "date": "2027-04-10T00:00:00+09:00",
-    "home": "verdy",
-    "away": "gamba",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "marinos-hiroshima",
-    "date": "2027-04-10T00:00:00+09:00",
+    "date": "2027-04-10T14:00:00+09:00",
     "home": "marinos",
     "away": "hiroshima",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
-    "id": "urawa-kashiwa",
-    "date": "2027-04-10T00:00:00+09:00",
-    "home": "urawa",
-    "away": "kashiwa",
+    "id": "kawasaki-nagasaki",
+    "date": "2027-04-10T15:00:00+09:00",
+    "home": "kawasaki",
+    "away": "nagasaki",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
-    "id": "shimizu-mito",
-    "date": "2027-04-10T00:00:00+09:00",
-    "home": "shimizu",
-    "away": "mito",
+    "id": "verdy-gamba",
+    "date": "2027-04-10T15:00:00+09:00",
+    "home": "verdy",
+    "away": "gamba",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "chiba-kyoto",
+    "date": "2027-04-10T16:00:00+09:00",
+    "home": "chiba",
+    "away": "kyoto",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "machida-vissel",
-    "date": "2027-04-10T00:00:00+09:00",
+    "date": "2027-04-10T16:00:00+09:00",
     "home": "machida",
     "away": "vissel",
     "venue": "",
+    "note": "4/10または4/11",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "urawa-kashiwa",
+    "date": "2027-04-11T14:00:00+09:00",
+    "home": "urawa",
+    "away": "kashiwa",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "shimizu-mito",
+    "date": "2027-04-11T14:00:00+09:00",
+    "home": "shimizu",
+    "away": "mito",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "fctokyo-okayama",
+    "date": "2027-04-11T15:00:00+09:00",
+    "home": "fctokyo",
+    "away": "okayama",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -8382,100 +8682,110 @@
   "30": [
    {
     "id": "hiroshima-fctokyo",
-    "date": "2027-04-16T00:00:00+09:00",
+    "date": "2027-04-16T19:00:00+09:00",
     "home": "hiroshima",
     "away": "fctokyo",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "cerezo-kashima",
-    "date": "2027-04-17T00:00:00+09:00",
-    "home": "cerezo",
-    "away": "kashima",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "gamba-chiba",
-    "date": "2027-04-17T00:00:00+09:00",
-    "home": "gamba",
-    "away": "chiba",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "okayama-urawa",
-    "date": "2027-04-17T00:00:00+09:00",
-    "home": "okayama",
-    "away": "urawa",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "kawasaki-verdy",
-    "date": "2027-04-17T00:00:00+09:00",
-    "home": "kawasaki",
-    "away": "verdy",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "marinos-kashiwa",
-    "date": "2027-04-17T00:00:00+09:00",
+    "date": "2027-04-17T14:00:00+09:00",
     "home": "marinos",
     "away": "kashiwa",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "mito-kyoto",
-    "date": "2027-04-17T00:00:00+09:00",
-    "home": "mito",
-    "away": "kyoto",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "shimizu-nagoya",
-    "date": "2027-04-17T00:00:00+09:00",
-    "home": "shimizu",
-    "away": "nagoya",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "fukuoka-machida",
-    "date": "2027-04-17T00:00:00+09:00",
+    "date": "2027-04-17T14:00:00+09:00",
     "home": "fukuoka",
     "away": "machida",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "cerezo-kashima",
+    "date": "2027-04-17T15:00:00+09:00",
+    "home": "cerezo",
+    "away": "kashima",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "okayama-urawa",
+    "date": "2027-04-17T15:00:00+09:00",
+    "home": "okayama",
+    "away": "urawa",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "nagasaki-vissel",
-    "date": "2027-04-17T00:00:00+09:00",
+    "date": "2027-04-17T15:00:00+09:00",
     "home": "nagasaki",
     "away": "vissel",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "mito-kyoto",
+    "date": "2027-04-17T16:00:00+09:00",
+    "home": "mito",
+    "away": "kyoto",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "kawasaki-verdy",
+    "date": "2027-04-17T17:00:00+09:00",
+    "home": "kawasaki",
+    "away": "verdy",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "shimizu-nagoya",
+    "date": "2027-04-18T14:00:00+09:00",
+    "home": "shimizu",
+    "away": "nagoya",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "gamba-chiba",
+    "date": "2027-04-18T15:00:00+09:00",
+    "home": "gamba",
+    "away": "chiba",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -8483,101 +8793,111 @@
   ],
   "31": [
    {
-    "id": "fctokyo-marinos",
-    "date": "2027-04-24T00:00:00+09:00",
-    "home": "fctokyo",
-    "away": "marinos",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "nagoya-kawasaki",
-    "date": "2027-04-24T00:00:00+09:00",
-    "home": "nagoya",
-    "away": "kawasaki",
-    "venue": "会場未定",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
     "id": "okayama-cerezo",
-    "date": "2027-04-24T00:00:00+09:00",
+    "date": "2027-04-24T12:55:00+09:00",
     "home": "okayama",
     "away": "cerezo",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "hiroshima-machida",
-    "date": "2027-04-24T00:00:00+09:00",
-    "home": "hiroshima",
-    "away": "machida",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "verdy-shimizu",
-    "date": "2027-04-24T00:00:00+09:00",
+    "date": "2027-04-24T14:00:00+09:00",
     "home": "verdy",
     "away": "shimizu",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "kashiwa-gamba",
-    "date": "2027-04-24T00:00:00+09:00",
-    "home": "kashiwa",
-    "away": "gamba",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "urawa-mito",
-    "date": "2027-04-24T00:00:00+09:00",
+    "date": "2027-04-24T14:00:00+09:00",
     "home": "urawa",
     "away": "mito",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "vissel-fukuoka",
-    "date": "2027-04-24T00:00:00+09:00",
-    "home": "vissel",
-    "away": "fukuoka",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "nagasaki-chiba",
-    "date": "2027-04-24T00:00:00+09:00",
+    "date": "2027-04-24T14:00:00+09:00",
     "home": "nagasaki",
     "away": "chiba",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "nagoya-kawasaki",
+    "date": "2027-04-24T15:00:00+09:00",
+    "home": "nagoya",
+    "away": "kawasaki",
+    "venue": "会場未定",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "vissel-fukuoka",
+    "date": "2027-04-24T15:00:00+09:00",
+    "home": "vissel",
+    "away": "fukuoka",
+    "venue": "",
+    "note": "ACLの結果で4/1（木）19:00に変わる場合あり",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "kashima-kyoto",
-    "date": "2027-04-24T00:00:00+09:00",
+    "date": "2027-04-24T15:00:00+09:00",
     "home": "kashima",
     "away": "kyoto",
     "venue": "",
+    "note": "ACLの結果で4/1（木）19:00に変わる場合あり",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "hiroshima-machida",
+    "date": "2027-04-25T14:00:00+09:00",
+    "home": "hiroshima",
+    "away": "machida",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "fctokyo-marinos",
+    "date": "2027-04-25T15:00:00+09:00",
+    "home": "fctokyo",
+    "away": "marinos",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "kashiwa-gamba",
+    "date": "2027-04-25T17:00:00+09:00",
+    "home": "kashiwa",
+    "away": "gamba",
+    "venue": "",
+    "note": "ACLの結果で4/14（水）19:00に変わる場合あり",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -8585,101 +8905,111 @@
   ],
   "32": [
    {
-    "id": "cerezo-nagasaki",
-    "date": "2027-04-29T00:00:00+09:00",
-    "home": "cerezo",
-    "away": "nagasaki",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
     "id": "kyoto-gamba",
     "date": "2027-04-29T00:00:00+09:00",
     "home": "kyoto",
     "away": "gamba",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "chiba-hiroshima",
-    "date": "2027-04-29T00:00:00+09:00",
-    "home": "chiba",
-    "away": "hiroshima",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "kawasaki-mito",
-    "date": "2027-04-29T00:00:00+09:00",
-    "home": "kawasaki",
-    "away": "mito",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "kashiwa-fctokyo",
-    "date": "2027-04-29T00:00:00+09:00",
-    "home": "kashiwa",
-    "away": "fctokyo",
-    "venue": "",
+    "note": "日程未定",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "marinos-nagoya",
-    "date": "2027-04-29T00:00:00+09:00",
+    "date": "2027-04-29T13:00:00+09:00",
     "home": "marinos",
     "away": "nagoya",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "urawa-machida",
-    "date": "2027-04-29T00:00:00+09:00",
-    "home": "urawa",
-    "away": "machida",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "shimizu-okayama",
-    "date": "2027-04-29T00:00:00+09:00",
+    "date": "2027-04-29T13:00:00+09:00",
     "home": "shimizu",
     "away": "okayama",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "urawa-machida",
+    "date": "2027-04-29T14:00:00+09:00",
+    "home": "urawa",
+    "away": "machida",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "fukuoka-verdy",
-    "date": "2027-04-29T00:00:00+09:00",
+    "date": "2027-04-29T14:00:00+09:00",
     "home": "fukuoka",
     "away": "verdy",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "cerezo-nagasaki",
+    "date": "2027-04-29T15:00:00+09:00",
+    "home": "cerezo",
+    "away": "nagasaki",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "kashima-vissel",
-    "date": "2027-04-29T00:00:00+09:00",
+    "date": "2027-04-29T15:00:00+09:00",
     "home": "kashima",
     "away": "vissel",
     "venue": "",
+    "note": "ACLの結果で5/19（水）19:00に変わる場合あり",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "chiba-hiroshima",
+    "date": "2027-04-29T16:00:00+09:00",
+    "home": "chiba",
+    "away": "hiroshima",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "kawasaki-mito",
+    "date": "2027-04-29T16:00:00+09:00",
+    "home": "kawasaki",
+    "away": "mito",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "kashiwa-fctokyo",
+    "date": "2027-04-29T17:00:00+09:00",
+    "home": "kashiwa",
+    "away": "fctokyo",
+    "venue": "",
+    "note": "ACLの結果で5/19（水）19:00に変わる場合あり",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -8687,101 +9017,111 @@
   ],
   "33": [
    {
-    "id": "fctokyo-shimizu",
+    "id": "machida-kyoto",
     "date": "2027-05-03T00:00:00+09:00",
-    "home": "fctokyo",
-    "away": "shimizu",
+    "home": "machida",
+    "away": "kyoto",
     "venue": "",
+    "note": "日程未定",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
-    "id": "gamba-kashima",
-    "date": "2027-05-03T00:00:00+09:00",
-    "home": "gamba",
-    "away": "kashima",
+    "id": "fctokyo-shimizu",
+    "date": "2027-05-03T14:00:00+09:00",
+    "home": "fctokyo",
+    "away": "shimizu",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "nagoya-chiba",
-    "date": "2027-05-03T00:00:00+09:00",
+    "date": "2027-05-03T14:00:00+09:00",
     "home": "nagoya",
     "away": "chiba",
     "venue": "会場未定",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "okayama-kawasaki",
-    "date": "2027-05-03T00:00:00+09:00",
-    "home": "okayama",
-    "away": "kawasaki",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "hiroshima-urawa",
-    "date": "2027-05-03T00:00:00+09:00",
-    "home": "hiroshima",
-    "away": "urawa",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "verdy-cerezo",
-    "date": "2027-05-03T00:00:00+09:00",
-    "home": "verdy",
-    "away": "cerezo",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "mito-fukuoka",
-    "date": "2027-05-03T00:00:00+09:00",
+    "date": "2027-05-03T15:00:00+09:00",
     "home": "mito",
     "away": "fukuoka",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "machida-kyoto",
-    "date": "2027-05-03T00:00:00+09:00",
-    "home": "machida",
-    "away": "kyoto",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "vissel-kashiwa",
-    "date": "2027-05-03T00:00:00+09:00",
-    "home": "vissel",
-    "away": "kashiwa",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "nagasaki-marinos",
-    "date": "2027-05-03T00:00:00+09:00",
+    "date": "2027-05-04T13:00:00+09:00",
     "home": "nagasaki",
     "away": "marinos",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "okayama-kawasaki",
+    "date": "2027-05-04T13:55:00+09:00",
+    "home": "okayama",
+    "away": "kawasaki",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "hiroshima-urawa",
+    "date": "2027-05-04T14:00:00+09:00",
+    "home": "hiroshima",
+    "away": "urawa",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "verdy-cerezo",
+    "date": "2027-05-04T15:00:00+09:00",
+    "home": "verdy",
+    "away": "cerezo",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "vissel-kashiwa",
+    "date": "2027-05-04T15:00:00+09:00",
+    "home": "vissel",
+    "away": "kashiwa",
+    "venue": "",
+    "note": "ACLの結果で5/26（水）19:00に変わる場合あり",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "gamba-kashima",
+    "date": "2027-05-05T15:00:00+09:00",
+    "home": "gamba",
+    "away": "kashima",
+    "venue": "",
+    "note": "ルヴァン杯決勝に進んだ場合は5/26（水）19:00",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -8789,91 +9129,12 @@
   ],
   "34": [
    {
-    "id": "cerezo-nagoya",
-    "date": "2027-05-09T00:00:00+09:00",
-    "home": "cerezo",
-    "away": "nagoya",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "fctokyo-verdy",
-    "date": "2027-05-09T00:00:00+09:00",
-    "home": "fctokyo",
-    "away": "verdy",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "chiba-shimizu",
-    "date": "2027-05-09T00:00:00+09:00",
-    "home": "chiba",
-    "away": "shimizu",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "hiroshima-nagasaki",
-    "date": "2027-05-09T00:00:00+09:00",
-    "home": "hiroshima",
-    "away": "nagasaki",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
     "id": "kashiwa-machida",
     "date": "2027-05-09T00:00:00+09:00",
     "home": "kashiwa",
     "away": "machida",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "marinos-gamba",
-    "date": "2027-05-09T00:00:00+09:00",
-    "home": "marinos",
-    "away": "gamba",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "mito-okayama",
-    "date": "2027-05-09T00:00:00+09:00",
-    "home": "mito",
-    "away": "okayama",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "urawa-vissel",
-    "date": "2027-05-09T00:00:00+09:00",
-    "home": "urawa",
-    "away": "vissel",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "fukuoka-kyoto",
-    "date": "2027-05-09T00:00:00+09:00",
-    "home": "fukuoka",
-    "away": "kyoto",
-    "venue": "",
+    "note": "日程未定",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -8884,6 +9145,95 @@
     "home": "kashima",
     "away": "kawasaki",
     "venue": "",
+    "note": "ルヴァン杯決勝に進んだ場合は5/12（水）",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "hiroshima-nagasaki",
+    "date": "2027-05-09T13:00:00+09:00",
+    "home": "hiroshima",
+    "away": "nagasaki",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "fctokyo-verdy",
+    "date": "2027-05-09T14:00:00+09:00",
+    "home": "fctokyo",
+    "away": "verdy",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "marinos-gamba",
+    "date": "2027-05-09T14:00:00+09:00",
+    "home": "marinos",
+    "away": "gamba",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "fukuoka-kyoto",
+    "date": "2027-05-09T14:00:00+09:00",
+    "home": "fukuoka",
+    "away": "kyoto",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "cerezo-nagoya",
+    "date": "2027-05-09T15:00:00+09:00",
+    "home": "cerezo",
+    "away": "nagoya",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "mito-okayama",
+    "date": "2027-05-09T15:00:00+09:00",
+    "home": "mito",
+    "away": "okayama",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "urawa-vissel",
+    "date": "2027-05-09T15:00:00+09:00",
+    "home": "urawa",
+    "away": "vissel",
+    "venue": "",
+    "note": "ルヴァン杯決勝に進んだ場合は5/12（水）",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "chiba-shimizu",
+    "date": "2027-05-09T16:00:00+09:00",
+    "home": "chiba",
+    "away": "shimizu",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -8891,61 +9241,12 @@
   ],
   "35": [
    {
-    "id": "gamba-mito",
-    "date": "2027-05-15T00:00:00+09:00",
-    "home": "gamba",
-    "away": "mito",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
     "id": "kyoto-hiroshima",
     "date": "2027-05-15T00:00:00+09:00",
     "home": "kyoto",
     "away": "hiroshima",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "nagoya-kashiwa",
-    "date": "2027-05-15T00:00:00+09:00",
-    "home": "nagoya",
-    "away": "kashiwa",
-    "venue": "会場未定",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "okayama-chiba",
-    "date": "2027-05-15T00:00:00+09:00",
-    "home": "okayama",
-    "away": "chiba",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "kawasaki-marinos",
-    "date": "2027-05-15T00:00:00+09:00",
-    "home": "kawasaki",
-    "away": "marinos",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "urawa-fukuoka",
-    "date": "2027-05-15T00:00:00+09:00",
-    "home": "urawa",
-    "away": "fukuoka",
-    "venue": "",
+    "note": "5/15または5/16",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -8956,36 +9257,95 @@
     "home": "shimizu",
     "away": "cerezo",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "nagoya-kashiwa",
+    "date": "2027-05-15T14:00:00+09:00",
+    "home": "nagoya",
+    "away": "kashiwa",
+    "venue": "会場未定",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "machida-fctokyo",
-    "date": "2027-05-15T00:00:00+09:00",
+    "date": "2027-05-15T14:00:00+09:00",
     "home": "machida",
     "away": "fctokyo",
     "venue": "",
+    "note": "ACLの結果で5/26（水）19:00に変わる場合あり",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "vissel-verdy",
-    "date": "2027-05-15T00:00:00+09:00",
+    "date": "2027-05-15T15:00:00+09:00",
     "home": "vissel",
     "away": "verdy",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "nagasaki-kashima",
-    "date": "2027-05-15T00:00:00+09:00",
+    "date": "2027-05-15T15:00:00+09:00",
     "home": "nagasaki",
     "away": "kashima",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "gamba-mito",
+    "date": "2027-05-15T16:00:00+09:00",
+    "home": "gamba",
+    "away": "mito",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "okayama-chiba",
+    "date": "2027-05-16T14:00:00+09:00",
+    "home": "okayama",
+    "away": "chiba",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "urawa-fukuoka",
+    "date": "2027-05-16T16:00:00+09:00",
+    "home": "urawa",
+    "away": "fukuoka",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "kawasaki-marinos",
+    "date": "2027-05-16T17:00:00+09:00",
+    "home": "kawasaki",
+    "away": "marinos",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -8993,91 +9353,12 @@
   ],
   "36": [
    {
-    "id": "fctokyo-gamba",
-    "date": "2027-05-22T00:00:00+09:00",
-    "home": "fctokyo",
-    "away": "gamba",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "chiba-vissel",
-    "date": "2027-05-22T00:00:00+09:00",
-    "home": "chiba",
-    "away": "vissel",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "okayama-machida",
-    "date": "2027-05-22T00:00:00+09:00",
-    "home": "okayama",
-    "away": "machida",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "kawasaki-cerezo",
-    "date": "2027-05-22T00:00:00+09:00",
-    "home": "kawasaki",
-    "away": "cerezo",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "hiroshima-kashiwa",
-    "date": "2027-05-22T00:00:00+09:00",
-    "home": "hiroshima",
-    "away": "kashiwa",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
     "id": "verdy-nagasaki",
-    "date": "2027-05-22T00:00:00+09:00",
+    "date": "2027-05-22T14:00:00+09:00",
     "home": "verdy",
     "away": "nagasaki",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "marinos-shimizu",
-    "date": "2027-05-22T00:00:00+09:00",
-    "home": "marinos",
-    "away": "shimizu",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "mito-nagoya",
-    "date": "2027-05-22T00:00:00+09:00",
-    "home": "mito",
-    "away": "nagoya",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "urawa-kyoto",
-    "date": "2027-05-22T00:00:00+09:00",
-    "home": "urawa",
-    "away": "kyoto",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -9088,6 +9369,95 @@
     "home": "fukuoka",
     "away": "kashima",
     "venue": "MUFGスタジアム（国立競技場）",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "mito-nagoya",
+    "date": "2027-05-22T15:00:00+09:00",
+    "home": "mito",
+    "away": "nagoya",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "marinos-shimizu",
+    "date": "2027-05-22T16:00:00+09:00",
+    "home": "marinos",
+    "away": "shimizu",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "urawa-kyoto",
+    "date": "2027-05-22T16:00:00+09:00",
+    "home": "urawa",
+    "away": "kyoto",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "okayama-machida",
+    "date": "2027-05-23T14:00:00+09:00",
+    "home": "okayama",
+    "away": "machida",
+    "venue": "",
+    "note": "14:00または16:00",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "hiroshima-kashiwa",
+    "date": "2027-05-23T14:00:00+09:00",
+    "home": "hiroshima",
+    "away": "kashiwa",
+    "venue": "",
+    "note": "14:00または16:00",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "fctokyo-gamba",
+    "date": "2027-05-23T16:00:00+09:00",
+    "home": "fctokyo",
+    "away": "gamba",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "chiba-vissel",
+    "date": "2027-05-23T16:00:00+09:00",
+    "home": "chiba",
+    "away": "vissel",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "kawasaki-cerezo",
+    "date": "2027-05-23T17:00:00+09:00",
+    "home": "kawasaki",
+    "away": "cerezo",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -9095,101 +9465,111 @@
   ],
   "37": [
    {
-    "id": "cerezo-urawa",
-    "date": "2027-05-29T00:00:00+09:00",
-    "home": "cerezo",
-    "away": "urawa",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "fctokyo-vissel",
-    "date": "2027-05-29T00:00:00+09:00",
-    "home": "fctokyo",
-    "away": "vissel",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "gamba-shimizu",
-    "date": "2027-05-29T00:00:00+09:00",
-    "home": "gamba",
-    "away": "shimizu",
-    "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
     "id": "kyoto-nagoya",
     "date": "2027-05-29T00:00:00+09:00",
     "home": "kyoto",
     "away": "nagoya",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "hiroshima-mito",
-    "date": "2027-05-29T00:00:00+09:00",
-    "home": "hiroshima",
-    "away": "mito",
-    "venue": "",
+    "note": "5/29または5/30",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "verdy-okayama",
-    "date": "2027-05-29T00:00:00+09:00",
+    "date": "2027-05-29T14:00:00+09:00",
     "home": "verdy",
     "away": "okayama",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
-    "id": "kashiwa-kashima",
-    "date": "2027-05-29T00:00:00+09:00",
-    "home": "kashiwa",
-    "away": "kashima",
+    "id": "cerezo-urawa",
+    "date": "2027-05-29T15:00:00+09:00",
+    "home": "cerezo",
+    "away": "urawa",
     "venue": "",
-    "hg": null,
-    "ag": null,
-    "status": "NS"
-   },
-   {
-    "id": "marinos-chiba",
-    "date": "2027-05-29T00:00:00+09:00",
-    "home": "marinos",
-    "away": "chiba",
-    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "fukuoka-kawasaki",
-    "date": "2027-05-29T00:00:00+09:00",
+    "date": "2027-05-29T16:00:00+09:00",
     "home": "fukuoka",
     "away": "kawasaki",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "marinos-chiba",
+    "date": "2027-05-29T18:00:00+09:00",
+    "home": "marinos",
+    "away": "chiba",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "kashiwa-kashima",
+    "date": "2027-05-30T00:00:00+09:00",
+    "home": "kashiwa",
+    "away": "kashima",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "fctokyo-vissel",
+    "date": "2027-05-30T14:00:00+09:00",
+    "home": "fctokyo",
+    "away": "vissel",
+    "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "hiroshima-mito",
+    "date": "2027-05-30T14:00:00+09:00",
+    "home": "hiroshima",
+    "away": "mito",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "nagasaki-machida",
-    "date": "2027-05-29T00:00:00+09:00",
+    "date": "2027-05-30T14:00:00+09:00",
     "home": "nagasaki",
     "away": "machida",
     "venue": "",
+    "note": "",
+    "hg": null,
+    "ag": null,
+    "status": "NS"
+   },
+   {
+    "id": "gamba-shimizu",
+    "date": "2027-05-30T15:00:00+09:00",
+    "home": "gamba",
+    "away": "shimizu",
+    "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
@@ -9198,100 +9578,110 @@
   "38": [
    {
     "id": "chiba-kashiwa",
-    "date": "2027-06-06T00:00:00+09:00",
+    "date": "2027-06-06T14:00:00+09:00",
     "home": "chiba",
     "away": "kashiwa",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "nagoya-verdy",
-    "date": "2027-06-06T00:00:00+09:00",
+    "date": "2027-06-06T14:00:00+09:00",
     "home": "nagoya",
     "away": "verdy",
     "venue": "会場未定",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "okayama-fukuoka",
-    "date": "2027-06-06T00:00:00+09:00",
+    "date": "2027-06-06T14:00:00+09:00",
     "home": "okayama",
     "away": "fukuoka",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "kawasaki-hiroshima",
-    "date": "2027-06-06T00:00:00+09:00",
+    "date": "2027-06-06T14:00:00+09:00",
     "home": "kawasaki",
     "away": "hiroshima",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "mito-marinos",
-    "date": "2027-06-06T00:00:00+09:00",
+    "date": "2027-06-06T14:00:00+09:00",
     "home": "mito",
     "away": "marinos",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "urawa-gamba",
-    "date": "2027-06-06T00:00:00+09:00",
+    "date": "2027-06-06T14:00:00+09:00",
     "home": "urawa",
     "away": "gamba",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "shimizu-nagasaki",
-    "date": "2027-06-06T00:00:00+09:00",
+    "date": "2027-06-06T14:00:00+09:00",
     "home": "shimizu",
     "away": "nagasaki",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "machida-cerezo",
-    "date": "2027-06-06T00:00:00+09:00",
+    "date": "2027-06-06T14:00:00+09:00",
     "home": "machida",
     "away": "cerezo",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "vissel-kyoto",
-    "date": "2027-06-06T00:00:00+09:00",
+    "date": "2027-06-06T14:00:00+09:00",
     "home": "vissel",
     "away": "kyoto",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"
    },
    {
     "id": "kashima-fctokyo",
-    "date": "2027-06-06T00:00:00+09:00",
+    "date": "2027-06-06T14:00:00+09:00",
     "home": "kashima",
     "away": "fctokyo",
     "venue": "",
+    "note": "",
     "hg": null,
     "ag": null,
     "status": "NS"

@@ -5,6 +5,7 @@
  "home": "vissel",
  "away": "marinos",
  "venue": "",
+ "note": "",
  "p_home": 0.483,
  "p_draw": 0.241,
  "p_away": 0.276,
@@ -47,5 +48,5 @@
   "期待得点は神戸 1.6、横浜FM 1.1"
  ],
  "rank": "B",
- "made_at": "2026-12-16T21:29"
+ "made_at": "2026-12-16T22:07"
 }

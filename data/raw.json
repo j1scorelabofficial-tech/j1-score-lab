@@ -2,7 +2,7 @@
  "source": "manual",
  "season": "2026/27",
  "league_name": "J1リーグ",
- "updated_at": "2026-12-17T06:27+09:00",
+ "updated_at": "2026-12-17T07:06+09:00",
  "teams": [
   {
    "id": "kashima",
@@ -213,6 +213,7 @@
    "home_id": "gamba",
    "away_id": "urawa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 4,
    "away_goals": 3
@@ -224,6 +225,7 @@
    "home_id": "marinos",
    "away_id": "kashima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 4
@@ -235,6 +237,7 @@
    "home_id": "cerezo",
    "away_id": "okayama",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 1
@@ -246,6 +249,7 @@
    "home_id": "fctokyo",
    "away_id": "machida",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 5
@@ -257,6 +261,7 @@
    "home_id": "nagoya",
    "away_id": "shimizu",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 1
@@ -268,6 +273,7 @@
    "home_id": "kashiwa",
    "away_id": "mito",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 1
@@ -279,6 +285,7 @@
    "home_id": "fukuoka",
    "away_id": "vissel",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 1
@@ -290,6 +297,7 @@
    "home_id": "hiroshima",
    "away_id": "chiba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 0
@@ -301,6 +309,7 @@
    "home_id": "verdy",
    "away_id": "kawasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -312,6 +321,7 @@
    "home_id": "nagasaki",
    "away_id": "kyoto",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 1
@@ -323,6 +333,7 @@
    "home_id": "verdy",
    "away_id": "kashiwa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 3
@@ -334,6 +345,7 @@
    "home_id": "mito",
    "away_id": "gamba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -345,6 +357,7 @@
    "home_id": "kashima",
    "away_id": "nagoya",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 1
@@ -356,6 +369,7 @@
    "home_id": "shimizu",
    "away_id": "marinos",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 1
@@ -367,6 +381,7 @@
    "home_id": "okayama",
    "away_id": "nagasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -378,6 +393,7 @@
    "home_id": "chiba",
    "away_id": "machida",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 4
@@ -389,6 +405,7 @@
    "home_id": "kawasaki",
    "away_id": "kyoto",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 2
@@ -400,6 +417,7 @@
    "home_id": "urawa",
    "away_id": "hiroshima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 4
@@ -411,6 +429,7 @@
    "home_id": "vissel",
    "away_id": "fctokyo",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 2
@@ -422,6 +441,7 @@
    "home_id": "fukuoka",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 0
@@ -433,6 +453,7 @@
    "home_id": "kashiwa",
    "away_id": "nagasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 4,
    "away_goals": 2
@@ -444,6 +465,7 @@
    "home_id": "fctokyo",
    "away_id": "chiba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 0
@@ -455,6 +477,7 @@
    "home_id": "kashima",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 2
@@ -466,6 +489,7 @@
    "home_id": "okayama",
    "away_id": "verdy",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 0
@@ -477,6 +501,7 @@
    "home_id": "cerezo",
    "away_id": "shimizu",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -488,6 +513,7 @@
    "home_id": "kyoto",
    "away_id": "mito",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 3
@@ -499,6 +525,7 @@
    "home_id": "nagoya",
    "away_id": "gamba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 1
@@ -510,6 +537,7 @@
    "home_id": "hiroshima",
    "away_id": "kawasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -521,6 +549,7 @@
    "home_id": "marinos",
    "away_id": "vissel",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -532,6 +561,7 @@
    "home_id": "machida",
    "away_id": "urawa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 1
@@ -543,6 +573,7 @@
    "home_id": "gamba",
    "away_id": "hiroshima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 0
@@ -554,6 +585,7 @@
    "home_id": "mito",
    "away_id": "machida",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -565,6 +597,7 @@
    "home_id": "shimizu",
    "away_id": "kashiwa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 1
@@ -576,6 +609,7 @@
    "home_id": "nagasaki",
    "away_id": "fctokyo",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 3
@@ -587,6 +621,7 @@
    "home_id": "kyoto",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 1
@@ -598,6 +633,7 @@
    "home_id": "nagoya",
    "away_id": "okayama",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 1
@@ -609,6 +645,7 @@
    "home_id": "kawasaki",
    "away_id": "chiba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 4,
    "away_goals": 2
@@ -620,6 +657,7 @@
    "home_id": "verdy",
    "away_id": "kashima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 2
@@ -631,6 +669,7 @@
    "home_id": "urawa",
    "away_id": "marinos",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 2
@@ -642,6 +681,7 @@
    "home_id": "vissel",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -653,6 +693,7 @@
    "home_id": "cerezo",
    "away_id": "kashiwa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 0
@@ -664,6 +705,7 @@
    "home_id": "chiba",
    "away_id": "okayama",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 2
@@ -675,6 +717,7 @@
    "home_id": "hiroshima",
    "away_id": "nagoya",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 0
@@ -686,6 +729,7 @@
    "home_id": "verdy",
    "away_id": "vissel",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 2
@@ -697,6 +741,7 @@
    "home_id": "marinos",
    "away_id": "kyoto",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -708,6 +753,7 @@
    "home_id": "mito",
    "away_id": "kashima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 4,
    "away_goals": 2
@@ -719,6 +765,7 @@
    "home_id": "shimizu",
    "away_id": "fctokyo",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -730,6 +777,7 @@
    "home_id": "machida",
    "away_id": "kawasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 1
@@ -741,6 +789,7 @@
    "home_id": "fukuoka",
    "away_id": "urawa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 3
@@ -752,6 +801,7 @@
    "home_id": "nagasaki",
    "away_id": "gamba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 2
@@ -763,6 +813,7 @@
    "home_id": "fukuoka",
    "away_id": "mito",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -774,6 +825,7 @@
    "home_id": "chiba",
    "away_id": "gamba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 0
@@ -785,6 +837,7 @@
    "home_id": "nagoya",
    "away_id": "machida",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 3
@@ -796,6 +849,7 @@
    "home_id": "okayama",
    "away_id": "hiroshima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 2
@@ -807,6 +861,7 @@
    "home_id": "kashima",
    "away_id": "urawa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 1
@@ -818,6 +873,7 @@
    "home_id": "cerezo",
    "away_id": "verdy",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 0
@@ -829,6 +885,7 @@
    "home_id": "kawasaki",
    "away_id": "shimizu",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 1
@@ -840,6 +897,7 @@
    "home_id": "kashiwa",
    "away_id": "marinos",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 2
@@ -851,6 +909,7 @@
    "home_id": "vissel",
    "away_id": "nagasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 1
@@ -862,6 +921,7 @@
    "home_id": "fctokyo",
    "away_id": "kyoto",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 0
@@ -873,6 +933,7 @@
    "home_id": "kyoto",
    "away_id": "kashiwa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 3
@@ -884,6 +945,7 @@
    "home_id": "vissel",
    "away_id": "kashima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 1
@@ -895,6 +957,7 @@
    "home_id": "mito",
    "away_id": "kawasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 1
@@ -906,6 +969,7 @@
    "home_id": "shimizu",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -917,6 +981,7 @@
    "home_id": "gamba",
    "away_id": "fctokyo",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 2
@@ -928,6 +993,7 @@
    "home_id": "hiroshima",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 6,
    "away_goals": 1
@@ -939,6 +1005,7 @@
    "home_id": "machida",
    "away_id": "marinos",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -950,6 +1017,7 @@
    "home_id": "nagasaki",
    "away_id": "nagoya",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 0
@@ -961,6 +1029,7 @@
    "home_id": "verdy",
    "away_id": "chiba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -972,6 +1041,7 @@
    "home_id": "urawa",
    "away_id": "okayama",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 2
@@ -983,6 +1053,7 @@
    "home_id": "kawasaki",
    "away_id": "kashima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 3
@@ -994,6 +1065,7 @@
    "home_id": "fukuoka",
    "away_id": "hiroshima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 1
@@ -1005,6 +1077,7 @@
    "home_id": "urawa",
    "away_id": "verdy",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 1
@@ -1016,6 +1089,7 @@
    "home_id": "shimizu",
    "away_id": "chiba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 1
@@ -1027,6 +1101,7 @@
    "home_id": "nagasaki",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -1038,6 +1113,7 @@
    "home_id": "fctokyo",
    "away_id": "nagoya",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -1049,6 +1125,7 @@
    "home_id": "okayama",
    "away_id": "kyoto",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 2
@@ -1060,6 +1137,7 @@
    "home_id": "marinos",
    "away_id": "mito",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 0
@@ -1071,6 +1149,7 @@
    "home_id": "gamba",
    "away_id": "vissel",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 1
@@ -1082,6 +1161,7 @@
    "home_id": "machida",
    "away_id": "kashiwa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 4
@@ -1093,6 +1173,7 @@
    "home_id": "kashiwa",
    "away_id": "vissel",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 4,
    "away_goals": 2
@@ -1104,6 +1185,7 @@
    "home_id": "kashima",
    "away_id": "gamba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 0
@@ -1115,6 +1197,7 @@
    "home_id": "cerezo",
    "away_id": "marinos",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 0
@@ -1126,6 +1209,7 @@
    "home_id": "fctokyo",
    "away_id": "urawa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 0
@@ -1137,6 +1221,7 @@
    "home_id": "fukuoka",
    "away_id": "okayama",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 1
@@ -1148,6 +1233,7 @@
    "home_id": "kyoto",
    "away_id": "machida",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 1
@@ -1159,6 +1245,7 @@
    "home_id": "chiba",
    "away_id": "nagasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -1170,6 +1257,7 @@
    "home_id": "verdy",
    "away_id": "hiroshima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 2
@@ -1181,6 +1269,7 @@
    "home_id": "mito",
    "away_id": "shimizu",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 2
@@ -1192,6 +1281,7 @@
    "home_id": "kawasaki",
    "away_id": "nagoya",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 2
@@ -1203,6 +1293,7 @@
    "home_id": "shimizu",
    "away_id": "gamba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 2
@@ -1214,6 +1305,7 @@
    "home_id": "chiba",
    "away_id": "marinos",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 0
@@ -1225,6 +1317,7 @@
    "home_id": "hiroshima",
    "away_id": "kyoto",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 0
@@ -1236,6 +1329,7 @@
    "home_id": "verdy",
    "away_id": "fctokyo",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 4
@@ -1247,6 +1341,7 @@
    "home_id": "cerezo",
    "away_id": "kawasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 4
@@ -1258,6 +1353,7 @@
    "home_id": "kashima",
    "away_id": "nagasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 0
@@ -1269,6 +1365,7 @@
    "home_id": "mito",
    "away_id": "urawa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 1
@@ -1280,6 +1377,7 @@
    "home_id": "kashiwa",
    "away_id": "nagoya",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 3
@@ -1291,6 +1389,7 @@
    "home_id": "okayama",
    "away_id": "vissel",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 3
@@ -1302,6 +1401,7 @@
    "home_id": "machida",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 0
@@ -1313,6 +1413,7 @@
    "home_id": "fctokyo",
    "away_id": "kashiwa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 0
@@ -1324,6 +1425,7 @@
    "home_id": "kyoto",
    "away_id": "kashima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 2
@@ -1335,6 +1437,7 @@
    "home_id": "nagoya",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -1346,6 +1449,7 @@
    "home_id": "okayama",
    "away_id": "mito",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 0
@@ -1357,6 +1461,7 @@
    "home_id": "kawasaki",
    "away_id": "vissel",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 1
@@ -1368,6 +1473,7 @@
    "home_id": "marinos",
    "away_id": "verdy",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 2
@@ -1379,6 +1485,7 @@
    "home_id": "shimizu",
    "away_id": "machida",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 5
@@ -1390,6 +1497,7 @@
    "home_id": "fukuoka",
    "away_id": "gamba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 2
@@ -1401,6 +1509,7 @@
    "home_id": "nagasaki",
    "away_id": "hiroshima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 4,
    "away_goals": 0
@@ -1412,6 +1521,7 @@
    "home_id": "urawa",
    "away_id": "chiba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 2
@@ -1423,6 +1533,7 @@
    "home_id": "hiroshima",
    "away_id": "shimizu",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 4,
    "away_goals": 0
@@ -1434,6 +1545,7 @@
    "home_id": "verdy",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 1
@@ -1445,6 +1557,7 @@
    "home_id": "vissel",
    "away_id": "machida",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 0
@@ -1456,6 +1569,7 @@
    "home_id": "kashima",
    "away_id": "kashiwa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 3
@@ -1467,6 +1581,7 @@
    "home_id": "gamba",
    "away_id": "kyoto",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 2
@@ -1478,6 +1593,7 @@
    "home_id": "nagoya",
    "away_id": "marinos",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -1489,6 +1605,7 @@
    "home_id": "cerezo",
    "away_id": "chiba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 2
@@ -1500,6 +1617,7 @@
    "home_id": "urawa",
    "away_id": "nagasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -1511,6 +1629,7 @@
    "home_id": "fctokyo",
    "away_id": "mito",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 6,
    "away_goals": 0
@@ -1522,6 +1641,7 @@
    "home_id": "kawasaki",
    "away_id": "okayama",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 1
@@ -1533,6 +1653,7 @@
    "home_id": "kyoto",
    "away_id": "shimizu",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 0
@@ -1544,6 +1665,7 @@
    "home_id": "okayama",
    "away_id": "fctokyo",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 4
@@ -1555,6 +1677,7 @@
    "home_id": "mito",
    "away_id": "hiroshima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 3
@@ -1566,6 +1689,7 @@
    "home_id": "vissel",
    "away_id": "nagoya",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 1
@@ -1577,6 +1701,7 @@
    "home_id": "kashima",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 4,
    "away_goals": 1
@@ -1588,6 +1713,7 @@
    "home_id": "kashiwa",
    "away_id": "urawa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 4,
    "away_goals": 0
@@ -1599,6 +1725,7 @@
    "home_id": "marinos",
    "away_id": "kawasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 4,
    "away_goals": 2
@@ -1610,6 +1737,7 @@
    "home_id": "chiba",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 0
@@ -1621,6 +1749,7 @@
    "home_id": "nagasaki",
    "away_id": "verdy",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 2
@@ -1632,6 +1761,7 @@
    "home_id": "machida",
    "away_id": "gamba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 0
@@ -1643,6 +1773,7 @@
    "home_id": "shimizu",
    "away_id": "verdy",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 1
@@ -1654,6 +1785,7 @@
    "home_id": "nagoya",
    "away_id": "kyoto",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 2
@@ -1665,6 +1797,7 @@
    "home_id": "marinos",
    "away_id": "okayama",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -1676,6 +1809,7 @@
    "home_id": "fctokyo",
    "away_id": "kashima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 0
@@ -1687,6 +1821,7 @@
    "home_id": "fukuoka",
    "away_id": "nagasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -1698,6 +1833,7 @@
    "home_id": "kashiwa",
    "away_id": "kawasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 1
@@ -1709,6 +1845,7 @@
    "home_id": "machida",
    "away_id": "hiroshima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 0
@@ -1720,6 +1857,7 @@
    "home_id": "vissel",
    "away_id": "urawa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 2
@@ -1731,6 +1869,7 @@
    "home_id": "gamba",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 3
@@ -1742,6 +1881,7 @@
    "home_id": "chiba",
    "away_id": "mito",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -1753,6 +1893,7 @@
    "home_id": "kashiwa",
    "away_id": "chiba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 1
@@ -1764,6 +1905,7 @@
    "home_id": "vissel",
    "away_id": "mito",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 2
@@ -1775,6 +1917,7 @@
    "home_id": "kashima",
    "away_id": "shimizu",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -1786,6 +1929,7 @@
    "home_id": "kyoto",
    "away_id": "urawa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 1
@@ -1797,6 +1941,7 @@
    "home_id": "hiroshima",
    "away_id": "marinos",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 2
@@ -1808,6 +1953,7 @@
    "home_id": "verdy",
    "away_id": "nagoya",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 0
@@ -1819,6 +1965,7 @@
    "home_id": "machida",
    "away_id": "nagasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 0
@@ -1830,6 +1977,7 @@
    "home_id": "cerezo",
    "away_id": "fctokyo",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 3
@@ -1841,6 +1989,7 @@
    "home_id": "gamba",
    "away_id": "okayama",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 1
@@ -1852,6 +2001,7 @@
    "home_id": "kawasaki",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -1863,6 +2013,7 @@
    "home_id": "fctokyo",
    "away_id": "hiroshima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 2
@@ -1874,6 +2025,7 @@
    "home_id": "chiba",
    "away_id": "nagoya",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 2
@@ -1885,6 +2037,7 @@
    "home_id": "okayama",
    "away_id": "shimizu",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 0
@@ -1896,6 +2049,7 @@
    "home_id": "mito",
    "away_id": "verdy",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -1907,6 +2061,7 @@
    "home_id": "fukuoka",
    "away_id": "marinos",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 2
@@ -1918,6 +2073,7 @@
    "home_id": "nagasaki",
    "away_id": "kawasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 2
@@ -1929,6 +2085,7 @@
    "home_id": "urawa",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 2
@@ -1940,6 +2097,7 @@
    "home_id": "gamba",
    "away_id": "kashiwa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -1951,6 +2109,7 @@
    "home_id": "kashima",
    "away_id": "machida",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -1962,6 +2121,7 @@
    "home_id": "kyoto",
    "away_id": "vissel",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -1973,6 +2133,7 @@
    "home_id": "kyoto",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 4,
    "away_goals": 1
@@ -1984,6 +2145,7 @@
    "home_id": "shimizu",
    "away_id": "urawa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -1995,6 +2157,7 @@
    "home_id": "vissel",
    "away_id": "chiba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 1
@@ -2006,6 +2169,7 @@
    "home_id": "kashima",
    "away_id": "okayama",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -2017,6 +2181,7 @@
    "home_id": "kashiwa",
    "away_id": "hiroshima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 1
@@ -2028,6 +2193,7 @@
    "home_id": "marinos",
    "away_id": "fctokyo",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -2039,6 +2205,7 @@
    "home_id": "mito",
    "away_id": "nagasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -2050,6 +2217,7 @@
    "home_id": "nagoya",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -2061,6 +2229,7 @@
    "home_id": "kawasaki",
    "away_id": "gamba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 2
@@ -2072,6 +2241,7 @@
    "home_id": "machida",
    "away_id": "verdy",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 4,
    "away_goals": 1
@@ -2083,6 +2253,7 @@
    "home_id": "fctokyo",
    "away_id": "kawasaki",
    "venue": "MUFGスタジアム（国立競技場）",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -2094,6 +2265,7 @@
    "home_id": "chiba",
    "away_id": "kashima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 2
@@ -2105,6 +2277,7 @@
    "home_id": "verdy",
    "away_id": "kyoto",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -2116,6 +2289,7 @@
    "home_id": "urawa",
    "away_id": "nagoya",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 0
@@ -2127,6 +2301,7 @@
    "home_id": "cerezo",
    "away_id": "mito",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -2138,6 +2313,7 @@
    "home_id": "nagasaki",
    "away_id": "shimizu",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 2,
    "away_goals": 2
@@ -2149,6 +2325,7 @@
    "home_id": "hiroshima",
    "away_id": "vissel",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 1
@@ -2160,6 +2337,7 @@
    "home_id": "gamba",
    "away_id": "marinos",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 0
@@ -2171,6 +2349,7 @@
    "home_id": "kashiwa",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -2182,6 +2361,7 @@
    "home_id": "machida",
    "away_id": "okayama",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -2193,6 +2373,7 @@
    "home_id": "cerezo",
    "away_id": "machida",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 2
@@ -2204,6 +2385,7 @@
    "home_id": "shimizu",
    "away_id": "vissel",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 2
@@ -2215,6 +2397,7 @@
    "home_id": "gamba",
    "away_id": "verdy",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -2226,6 +2409,7 @@
    "home_id": "marinos",
    "away_id": "nagasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 0
@@ -2237,6 +2421,7 @@
    "home_id": "kyoto",
    "away_id": "chiba",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 3
@@ -2248,6 +2433,7 @@
    "home_id": "okayama",
    "away_id": "kashiwa",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 0
@@ -2259,6 +2445,7 @@
    "home_id": "hiroshima",
    "away_id": "kashima",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 3,
    "away_goals": 1
@@ -2270,6 +2457,7 @@
    "home_id": "nagoya",
    "away_id": "mito",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 1
@@ -2281,6 +2469,7 @@
    "home_id": "urawa",
    "away_id": "kawasaki",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 0,
    "away_goals": 3
@@ -2292,6 +2481,7 @@
    "home_id": "fukuoka",
    "away_id": "fctokyo",
    "venue": "",
+   "note": "",
    "status": "FT",
    "home_goals": 1,
    "away_goals": 3
@@ -2303,6 +2493,7 @@
    "home_id": "kyoto",
    "away_id": "okayama",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2314,6 +2505,7 @@
    "home_id": "chiba",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2325,6 +2517,7 @@
    "home_id": "nagoya",
    "away_id": "hiroshima",
    "venue": "パロマ瑞穂スタジアム",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2336,6 +2529,7 @@
    "home_id": "mito",
    "away_id": "fctokyo",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2347,6 +2541,7 @@
    "home_id": "fukuoka",
    "away_id": "shimizu",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2358,6 +2553,7 @@
    "home_id": "nagasaki",
    "away_id": "urawa",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2369,6 +2565,7 @@
    "home_id": "vissel",
    "away_id": "marinos",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2380,6 +2577,7 @@
    "home_id": "kashima",
    "away_id": "verdy",
    "venue": "MUFGスタジアム（国立競技場）",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2391,6 +2589,7 @@
    "home_id": "gamba",
    "away_id": "machida",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2402,6 +2601,7 @@
    "home_id": "kawasaki",
    "away_id": "kashiwa",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2409,10 +2609,11 @@
   {
    "id": "cerezo-gamba",
    "round": 21,
-   "date": "2027-02-13T00:00:00+09:00",
+   "date": "2027-02-13T13:45:00+09:00",
    "home_id": "cerezo",
    "away_id": "gamba",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2420,10 +2621,11 @@
   {
    "id": "kyoto-marinos",
    "round": 21,
-   "date": "2027-02-13T00:00:00+09:00",
+   "date": "2027-02-13T13:00:00+09:00",
    "home_id": "kyoto",
    "away_id": "marinos",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2431,10 +2633,11 @@
   {
    "id": "nagoya-fctokyo",
    "round": 21,
-   "date": "2027-02-13T00:00:00+09:00",
+   "date": "2027-02-13T14:00:00+09:00",
    "home_id": "nagoya",
    "away_id": "fctokyo",
    "venue": "会場未定",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2442,10 +2645,11 @@
   {
    "id": "hiroshima-okayama",
    "round": 21,
-   "date": "2027-02-13T00:00:00+09:00",
+   "date": "2027-02-13T14:00:00+09:00",
    "home_id": "hiroshima",
    "away_id": "okayama",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2453,10 +2657,11 @@
   {
    "id": "kashiwa-shimizu",
    "round": 21,
-   "date": "2027-02-13T00:00:00+09:00",
+   "date": "2027-02-13T16:00:00+09:00",
    "home_id": "kashiwa",
    "away_id": "shimizu",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2464,10 +2669,11 @@
   {
    "id": "machida-chiba",
    "round": 21,
-   "date": "2027-02-13T00:00:00+09:00",
+   "date": "2027-02-13T16:00:00+09:00",
    "home_id": "machida",
    "away_id": "chiba",
    "venue": "",
+   "note": "2/13または2/14",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2475,10 +2681,11 @@
   {
    "id": "vissel-kawasaki",
    "round": 21,
-   "date": "2027-02-13T00:00:00+09:00",
+   "date": "2027-02-13T15:00:00+09:00",
    "home_id": "vissel",
    "away_id": "kawasaki",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2486,10 +2693,11 @@
   {
    "id": "nagasaki-fukuoka",
    "round": 21,
-   "date": "2027-02-13T00:00:00+09:00",
+   "date": "2027-02-13T14:00:00+09:00",
    "home_id": "nagasaki",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2497,10 +2705,11 @@
   {
    "id": "kashima-mito",
    "round": 21,
-   "date": "2027-02-13T00:00:00+09:00",
+   "date": "2027-02-13T13:00:00+09:00",
    "home_id": "kashima",
    "away_id": "mito",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2512,6 +2721,7 @@
    "home_id": "verdy",
    "away_id": "urawa",
    "venue": "MUFGスタジアム（国立競技場）",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2519,10 +2729,11 @@
   {
    "id": "cerezo-vissel",
    "round": 22,
-   "date": "2027-02-20T00:00:00+09:00",
+   "date": "2027-02-20T14:00:00+09:00",
    "home_id": "cerezo",
    "away_id": "vissel",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2534,6 +2745,7 @@
    "home_id": "fctokyo",
    "away_id": "nagasaki",
    "venue": "MUFGスタジアム（国立競技場）",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2541,10 +2753,11 @@
   {
    "id": "chiba-kawasaki",
    "round": 22,
-   "date": "2027-02-20T00:00:00+09:00",
+   "date": "2027-02-20T13:00:00+09:00",
    "home_id": "chiba",
    "away_id": "kawasaki",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2552,10 +2765,11 @@
   {
    "id": "okayama-gamba",
    "round": 22,
-   "date": "2027-02-20T00:00:00+09:00",
+   "date": "2027-02-20T12:55:00+09:00",
    "home_id": "okayama",
    "away_id": "gamba",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2563,10 +2777,11 @@
   {
    "id": "hiroshima-verdy",
    "round": 22,
-   "date": "2027-02-20T00:00:00+09:00",
+   "date": "2027-02-20T15:00:00+09:00",
    "home_id": "hiroshima",
    "away_id": "verdy",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2574,10 +2789,11 @@
   {
    "id": "marinos-machida",
    "round": 22,
-   "date": "2027-02-20T00:00:00+09:00",
+   "date": "2027-02-21T14:00:00+09:00",
    "home_id": "marinos",
    "away_id": "machida",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2585,10 +2801,11 @@
   {
    "id": "mito-kashiwa",
    "round": 22,
-   "date": "2027-02-20T00:00:00+09:00",
+   "date": "2027-02-21T15:00:00+09:00",
    "home_id": "mito",
    "away_id": "kashiwa",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2596,10 +2813,11 @@
   {
    "id": "urawa-kashima",
    "round": 22,
-   "date": "2027-02-20T00:00:00+09:00",
+   "date": "2027-02-20T14:25:00+09:00",
    "home_id": "urawa",
    "away_id": "kashima",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2607,10 +2825,11 @@
   {
    "id": "shimizu-kyoto",
    "round": 22,
-   "date": "2027-02-20T00:00:00+09:00",
+   "date": "2027-02-20T14:00:00+09:00",
    "home_id": "shimizu",
    "away_id": "kyoto",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2618,10 +2837,11 @@
   {
    "id": "fukuoka-nagoya",
    "round": 22,
-   "date": "2027-02-20T00:00:00+09:00",
+   "date": "2027-02-20T14:00:00+09:00",
    "home_id": "fukuoka",
    "away_id": "nagoya",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2629,10 +2849,11 @@
   {
    "id": "gamba-fukuoka",
    "round": 23,
-   "date": "2027-02-27T00:00:00+09:00",
+   "date": "2027-02-28T15:00:00+09:00",
    "home_id": "gamba",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2640,10 +2861,11 @@
   {
    "id": "kyoto-verdy",
    "round": 23,
-   "date": "2027-02-27T00:00:00+09:00",
+   "date": "2027-02-28T15:00:00+09:00",
    "home_id": "kyoto",
    "away_id": "verdy",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2651,10 +2873,11 @@
   {
    "id": "chiba-fctokyo",
    "round": 23,
-   "date": "2027-02-27T00:00:00+09:00",
+   "date": "2027-02-27T14:00:00+09:00",
    "home_id": "chiba",
    "away_id": "fctokyo",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2662,10 +2885,11 @@
   {
    "id": "nagoya-urawa",
    "round": 23,
-   "date": "2027-02-27T00:00:00+09:00",
+   "date": "2027-02-27T15:05:00+09:00",
    "home_id": "nagoya",
    "away_id": "urawa",
    "venue": "会場未定",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2673,10 +2897,11 @@
   {
    "id": "okayama-kashima",
    "round": 23,
-   "date": "2027-02-27T00:00:00+09:00",
+   "date": "2027-02-28T14:00:00+09:00",
    "home_id": "okayama",
    "away_id": "kashima",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2688,6 +2913,7 @@
    "home_id": "kawasaki",
    "away_id": "machida",
    "venue": "MUFGスタジアム（国立競技場）",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2695,10 +2921,11 @@
   {
    "id": "marinos-cerezo",
    "round": 23,
-   "date": "2027-02-27T00:00:00+09:00",
+   "date": "2027-02-27T15:00:00+09:00",
    "home_id": "marinos",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2706,10 +2933,11 @@
   {
    "id": "mito-vissel",
    "round": 23,
-   "date": "2027-02-27T00:00:00+09:00",
+   "date": "2027-02-28T15:00:00+09:00",
    "home_id": "mito",
    "away_id": "vissel",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2717,10 +2945,11 @@
   {
    "id": "shimizu-hiroshima",
    "round": 23,
-   "date": "2027-02-27T00:00:00+09:00",
+   "date": "2027-02-27T14:30:00+09:00",
    "home_id": "shimizu",
    "away_id": "hiroshima",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2728,10 +2957,11 @@
   {
    "id": "nagasaki-kashiwa",
    "round": 23,
-   "date": "2027-02-27T00:00:00+09:00",
+   "date": "2027-02-27T16:00:00+09:00",
    "home_id": "nagasaki",
    "away_id": "kashiwa",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2739,10 +2969,11 @@
   {
    "id": "cerezo-hiroshima",
    "round": 24,
-   "date": "2027-03-06T00:00:00+09:00",
+   "date": "2027-03-06T16:00:00+09:00",
    "home_id": "cerezo",
    "away_id": "hiroshima",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2750,10 +2981,11 @@
   {
    "id": "gamba-nagoya",
    "round": 24,
-   "date": "2027-03-06T00:00:00+09:00",
+   "date": "2027-03-05T19:00:00+09:00",
    "home_id": "gamba",
    "away_id": "nagoya",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2761,10 +2993,11 @@
   {
    "id": "kyoto-fctokyo",
    "round": 24,
-   "date": "2027-03-06T00:00:00+09:00",
+   "date": "2027-03-05T19:00:00+09:00",
    "home_id": "kyoto",
    "away_id": "fctokyo",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2772,10 +3005,11 @@
   {
    "id": "kawasaki-urawa",
    "round": 24,
-   "date": "2027-03-06T00:00:00+09:00",
+   "date": "2027-03-06T15:00:00+09:00",
    "home_id": "kawasaki",
    "away_id": "urawa",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2787,6 +3021,7 @@
    "home_id": "verdy",
    "away_id": "marinos",
    "venue": "MUFGスタジアム（国立競技場）",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2794,10 +3029,11 @@
   {
    "id": "machida-shimizu",
    "round": 24,
-   "date": "2027-03-06T00:00:00+09:00",
+   "date": "2027-03-06T14:00:00+09:00",
    "home_id": "machida",
    "away_id": "shimizu",
    "venue": "",
+   "note": "3/6または3/7",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2805,10 +3041,11 @@
   {
    "id": "vissel-okayama",
    "round": 24,
-   "date": "2027-03-06T00:00:00+09:00",
+   "date": "2027-03-05T19:00:00+09:00",
    "home_id": "vissel",
    "away_id": "okayama",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2816,10 +3053,11 @@
   {
    "id": "fukuoka-kashiwa",
    "round": 24,
-   "date": "2027-03-06T00:00:00+09:00",
+   "date": "2027-03-06T14:00:00+09:00",
    "home_id": "fukuoka",
    "away_id": "kashiwa",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2827,10 +3065,11 @@
   {
    "id": "nagasaki-mito",
    "round": 24,
-   "date": "2027-03-06T00:00:00+09:00",
+   "date": "2027-03-06T14:00:00+09:00",
    "home_id": "nagasaki",
    "away_id": "mito",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2842,6 +3081,7 @@
    "home_id": "kashima",
    "away_id": "chiba",
    "venue": "",
+   "note": "3/5または3/6",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2849,10 +3089,11 @@
   {
    "id": "chiba-verdy",
    "round": 25,
-   "date": "2027-03-10T00:00:00+09:00",
+   "date": "2027-03-10T19:00:00+09:00",
    "home_id": "chiba",
    "away_id": "verdy",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2860,10 +3101,11 @@
   {
    "id": "nagoya-nagasaki",
    "round": 25,
-   "date": "2027-03-10T00:00:00+09:00",
+   "date": "2027-03-10T19:00:00+09:00",
    "home_id": "nagoya",
    "away_id": "nagasaki",
    "venue": "会場未定",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2871,10 +3113,11 @@
   {
    "id": "okayama-marinos",
    "round": 25,
-   "date": "2027-03-10T00:00:00+09:00",
+   "date": "2027-03-10T19:00:00+09:00",
    "home_id": "okayama",
    "away_id": "marinos",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2882,10 +3125,11 @@
   {
    "id": "hiroshima-fukuoka",
    "round": 25,
-   "date": "2027-03-10T00:00:00+09:00",
+   "date": "2027-03-10T19:00:00+09:00",
    "home_id": "hiroshima",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2893,10 +3137,11 @@
   {
    "id": "kashiwa-kyoto",
    "round": 25,
-   "date": "2027-03-10T00:00:00+09:00",
+   "date": "2027-02-24T19:00:00+09:00",
    "home_id": "kashiwa",
    "away_id": "kyoto",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2904,10 +3149,11 @@
   {
    "id": "mito-cerezo",
    "round": 25,
-   "date": "2027-03-10T00:00:00+09:00",
+   "date": "2027-03-10T19:00:00+09:00",
    "home_id": "mito",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2915,10 +3161,11 @@
   {
    "id": "urawa-fctokyo",
    "round": 25,
-   "date": "2027-03-10T00:00:00+09:00",
+   "date": "2027-03-10T19:00:00+09:00",
    "home_id": "urawa",
    "away_id": "fctokyo",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2926,10 +3173,11 @@
   {
    "id": "shimizu-kawasaki",
    "round": 25,
-   "date": "2027-03-10T00:00:00+09:00",
+   "date": "2027-03-10T19:00:00+09:00",
    "home_id": "shimizu",
    "away_id": "kawasaki",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2937,10 +3185,11 @@
   {
    "id": "machida-kashima",
    "round": 25,
-   "date": "2027-03-10T00:00:00+09:00",
+   "date": "2027-02-24T19:00:00+09:00",
    "home_id": "machida",
    "away_id": "kashima",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2948,10 +3197,11 @@
   {
    "id": "vissel-gamba",
    "round": 25,
-   "date": "2027-03-10T00:00:00+09:00",
+   "date": "2027-02-24T19:00:00+09:00",
    "home_id": "vissel",
    "away_id": "gamba",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2959,10 +3209,11 @@
   {
    "id": "fctokyo-cerezo",
    "round": 26,
-   "date": "2027-03-13T00:00:00+09:00",
+   "date": "2027-03-14T14:00:00+09:00",
    "home_id": "fctokyo",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2970,10 +3221,11 @@
   {
    "id": "gamba-nagasaki",
    "round": 26,
-   "date": "2027-03-13T00:00:00+09:00",
+   "date": "2027-04-07T19:00:00+09:00",
    "home_id": "gamba",
    "away_id": "nagasaki",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2985,6 +3237,7 @@
    "home_id": "kyoto",
    "away_id": "kawasaki",
    "venue": "",
+   "note": "3/13または3/14",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -2992,10 +3245,11 @@
   {
    "id": "verdy-mito",
    "round": 26,
-   "date": "2027-03-13T00:00:00+09:00",
+   "date": "2027-03-13T15:00:00+09:00",
    "home_id": "verdy",
    "away_id": "mito",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3003,10 +3257,11 @@
   {
    "id": "kashiwa-okayama",
    "round": 26,
-   "date": "2027-03-13T00:00:00+09:00",
+   "date": "2027-03-13T16:00:00+09:00",
    "home_id": "kashiwa",
    "away_id": "okayama",
    "venue": "",
+   "note": "ACLの結果で4/7（水）19:00に変わる場合あり",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3014,10 +3269,11 @@
   {
    "id": "marinos-fukuoka",
    "round": 26,
-   "date": "2027-03-13T00:00:00+09:00",
+   "date": "2027-03-14T14:00:00+09:00",
    "home_id": "marinos",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3029,6 +3285,7 @@
    "home_id": "machida",
    "away_id": "nagoya",
    "venue": "",
+   "note": "3/13または3/14",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3036,10 +3293,11 @@
   {
    "id": "vissel-shimizu",
    "round": 26,
-   "date": "2027-03-13T00:00:00+09:00",
+   "date": "2027-04-07T19:00:00+09:00",
    "home_id": "vissel",
    "away_id": "shimizu",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3047,10 +3305,11 @@
   {
    "id": "kashima-hiroshima",
    "round": 26,
-   "date": "2027-03-13T00:00:00+09:00",
+   "date": "2027-04-07T19:00:00+09:00",
    "home_id": "kashima",
    "away_id": "hiroshima",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3062,6 +3321,7 @@
    "home_id": "chiba",
    "away_id": "urawa",
    "venue": "MUFGスタジアム（国立競技場）",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3069,10 +3329,11 @@
   {
    "id": "cerezo-kyoto",
    "round": 27,
-   "date": "2027-03-20T00:00:00+09:00",
+   "date": "2027-03-20T15:00:00+09:00",
    "home_id": "cerezo",
    "away_id": "kyoto",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3080,10 +3341,11 @@
   {
    "id": "nagoya-vissel",
    "round": 27,
-   "date": "2027-03-20T00:00:00+09:00",
+   "date": "2027-03-20T16:00:00+09:00",
    "home_id": "nagoya",
    "away_id": "vissel",
    "venue": "会場未定",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3091,10 +3353,11 @@
   {
    "id": "kawasaki-fctokyo",
    "round": 27,
-   "date": "2027-03-20T00:00:00+09:00",
+   "date": "2027-03-20T14:00:00+09:00",
    "home_id": "kawasaki",
    "away_id": "fctokyo",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3102,10 +3365,11 @@
   {
    "id": "hiroshima-gamba",
    "round": 27,
-   "date": "2027-03-20T00:00:00+09:00",
+   "date": "2027-03-20T14:00:00+09:00",
    "home_id": "hiroshima",
    "away_id": "gamba",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3113,10 +3377,11 @@
   {
    "id": "kashiwa-verdy",
    "round": 27,
-   "date": "2027-03-20T00:00:00+09:00",
+   "date": "2027-03-20T16:00:00+09:00",
    "home_id": "kashiwa",
    "away_id": "verdy",
    "venue": "",
+   "note": "3/20または3/21",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3124,10 +3389,11 @@
   {
    "id": "marinos-urawa",
    "round": 27,
-   "date": "2027-03-20T00:00:00+09:00",
+   "date": "2027-03-20T14:00:00+09:00",
    "home_id": "marinos",
    "away_id": "urawa",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3139,6 +3405,7 @@
    "home_id": "machida",
    "away_id": "mito",
    "venue": "",
+   "note": "3/20または3/21",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3146,10 +3413,11 @@
   {
    "id": "fukuoka-chiba",
    "round": 27,
-   "date": "2027-03-20T00:00:00+09:00",
+   "date": "2027-03-20T14:30:00+09:00",
    "home_id": "fukuoka",
    "away_id": "chiba",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3157,10 +3425,11 @@
   {
    "id": "nagasaki-okayama",
    "round": 27,
-   "date": "2027-03-20T00:00:00+09:00",
+   "date": "2027-03-20T15:00:00+09:00",
    "home_id": "nagasaki",
    "away_id": "okayama",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3172,6 +3441,7 @@
    "home_id": "shimizu",
    "away_id": "kashima",
    "venue": "MUFGスタジアム（国立競技場）",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3179,10 +3449,11 @@
   {
    "id": "fctokyo-fukuoka",
    "round": 28,
-   "date": "2027-04-03T00:00:00+09:00",
+   "date": "2027-04-04T14:00:00+09:00",
    "home_id": "fctokyo",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3190,10 +3461,11 @@
   {
    "id": "gamba-kawasaki",
    "round": 28,
-   "date": "2027-04-03T00:00:00+09:00",
+   "date": "2027-04-02T19:00:00+09:00",
    "home_id": "gamba",
    "away_id": "kawasaki",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3201,10 +3473,11 @@
   {
    "id": "kyoto-nagasaki",
    "round": 28,
-   "date": "2027-04-03T00:00:00+09:00",
+   "date": "2027-04-04T16:00:00+09:00",
    "home_id": "kyoto",
    "away_id": "nagasaki",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3212,10 +3485,11 @@
   {
    "id": "okayama-nagoya",
    "round": 28,
-   "date": "2027-04-03T00:00:00+09:00",
+   "date": "2027-04-04T14:00:00+09:00",
    "home_id": "okayama",
    "away_id": "nagoya",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3223,10 +3497,11 @@
   {
    "id": "verdy-machida",
    "round": 28,
-   "date": "2027-04-03T00:00:00+09:00",
+   "date": "2027-04-03T15:00:00+09:00",
    "home_id": "verdy",
    "away_id": "machida",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3234,10 +3509,11 @@
   {
    "id": "kashiwa-cerezo",
    "round": 28,
-   "date": "2027-04-03T00:00:00+09:00",
+   "date": "2027-04-03T16:00:00+09:00",
    "home_id": "kashiwa",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3245,10 +3521,11 @@
   {
    "id": "mito-chiba",
    "round": 28,
-   "date": "2027-04-03T00:00:00+09:00",
+   "date": "2027-04-03T15:00:00+09:00",
    "home_id": "mito",
    "away_id": "chiba",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3256,10 +3533,11 @@
   {
    "id": "urawa-shimizu",
    "round": 28,
-   "date": "2027-04-03T00:00:00+09:00",
+   "date": "2027-04-03T14:00:00+09:00",
    "home_id": "urawa",
    "away_id": "shimizu",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3267,10 +3545,11 @@
   {
    "id": "vissel-hiroshima",
    "round": 28,
-   "date": "2027-04-03T00:00:00+09:00",
+   "date": "2027-04-04T14:00:00+09:00",
    "home_id": "vissel",
    "away_id": "hiroshima",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3278,10 +3557,11 @@
   {
    "id": "kashima-marinos",
    "round": 28,
-   "date": "2027-04-03T00:00:00+09:00",
+   "date": "2027-04-04T15:00:00+09:00",
    "home_id": "kashima",
    "away_id": "marinos",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3289,10 +3569,11 @@
   {
    "id": "cerezo-fukuoka",
    "round": 29,
-   "date": "2027-04-09T00:00:00+09:00",
+   "date": "2027-04-09T19:00:00+09:00",
    "home_id": "cerezo",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3300,10 +3581,11 @@
   {
    "id": "fctokyo-okayama",
    "round": 29,
-   "date": "2027-04-10T00:00:00+09:00",
+   "date": "2027-04-11T15:00:00+09:00",
    "home_id": "fctokyo",
    "away_id": "okayama",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3311,10 +3593,11 @@
   {
    "id": "chiba-kyoto",
    "round": 29,
-   "date": "2027-04-10T00:00:00+09:00",
+   "date": "2027-04-10T16:00:00+09:00",
    "home_id": "chiba",
    "away_id": "kyoto",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3322,10 +3605,11 @@
   {
    "id": "nagoya-kashima",
    "round": 29,
-   "date": "2027-04-10T00:00:00+09:00",
+   "date": "2027-04-10T14:00:00+09:00",
    "home_id": "nagoya",
    "away_id": "kashima",
    "venue": "会場未定",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3333,10 +3617,11 @@
   {
    "id": "kawasaki-nagasaki",
    "round": 29,
-   "date": "2027-04-10T00:00:00+09:00",
+   "date": "2027-04-10T15:00:00+09:00",
    "home_id": "kawasaki",
    "away_id": "nagasaki",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3344,10 +3629,11 @@
   {
    "id": "verdy-gamba",
    "round": 29,
-   "date": "2027-04-10T00:00:00+09:00",
+   "date": "2027-04-10T15:00:00+09:00",
    "home_id": "verdy",
    "away_id": "gamba",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3355,10 +3641,11 @@
   {
    "id": "marinos-hiroshima",
    "round": 29,
-   "date": "2027-04-10T00:00:00+09:00",
+   "date": "2027-04-10T14:00:00+09:00",
    "home_id": "marinos",
    "away_id": "hiroshima",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3366,10 +3653,11 @@
   {
    "id": "urawa-kashiwa",
    "round": 29,
-   "date": "2027-04-10T00:00:00+09:00",
+   "date": "2027-04-11T14:00:00+09:00",
    "home_id": "urawa",
    "away_id": "kashiwa",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3377,10 +3665,11 @@
   {
    "id": "shimizu-mito",
    "round": 29,
-   "date": "2027-04-10T00:00:00+09:00",
+   "date": "2027-04-11T14:00:00+09:00",
    "home_id": "shimizu",
    "away_id": "mito",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3388,10 +3677,11 @@
   {
    "id": "machida-vissel",
    "round": 29,
-   "date": "2027-04-10T00:00:00+09:00",
+   "date": "2027-04-10T16:00:00+09:00",
    "home_id": "machida",
    "away_id": "vissel",
    "venue": "",
+   "note": "4/10または4/11",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3399,10 +3689,11 @@
   {
    "id": "hiroshima-fctokyo",
    "round": 30,
-   "date": "2027-04-16T00:00:00+09:00",
+   "date": "2027-04-16T19:00:00+09:00",
    "home_id": "hiroshima",
    "away_id": "fctokyo",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3410,10 +3701,11 @@
   {
    "id": "cerezo-kashima",
    "round": 30,
-   "date": "2027-04-17T00:00:00+09:00",
+   "date": "2027-04-17T15:00:00+09:00",
    "home_id": "cerezo",
    "away_id": "kashima",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3421,10 +3713,11 @@
   {
    "id": "gamba-chiba",
    "round": 30,
-   "date": "2027-04-17T00:00:00+09:00",
+   "date": "2027-04-18T15:00:00+09:00",
    "home_id": "gamba",
    "away_id": "chiba",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3432,10 +3725,11 @@
   {
    "id": "okayama-urawa",
    "round": 30,
-   "date": "2027-04-17T00:00:00+09:00",
+   "date": "2027-04-17T15:00:00+09:00",
    "home_id": "okayama",
    "away_id": "urawa",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3443,10 +3737,11 @@
   {
    "id": "kawasaki-verdy",
    "round": 30,
-   "date": "2027-04-17T00:00:00+09:00",
+   "date": "2027-04-17T17:00:00+09:00",
    "home_id": "kawasaki",
    "away_id": "verdy",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3454,10 +3749,11 @@
   {
    "id": "marinos-kashiwa",
    "round": 30,
-   "date": "2027-04-17T00:00:00+09:00",
+   "date": "2027-04-17T14:00:00+09:00",
    "home_id": "marinos",
    "away_id": "kashiwa",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3465,10 +3761,11 @@
   {
    "id": "mito-kyoto",
    "round": 30,
-   "date": "2027-04-17T00:00:00+09:00",
+   "date": "2027-04-17T16:00:00+09:00",
    "home_id": "mito",
    "away_id": "kyoto",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3476,10 +3773,11 @@
   {
    "id": "shimizu-nagoya",
    "round": 30,
-   "date": "2027-04-17T00:00:00+09:00",
+   "date": "2027-04-18T14:00:00+09:00",
    "home_id": "shimizu",
    "away_id": "nagoya",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3487,10 +3785,11 @@
   {
    "id": "fukuoka-machida",
    "round": 30,
-   "date": "2027-04-17T00:00:00+09:00",
+   "date": "2027-04-17T14:00:00+09:00",
    "home_id": "fukuoka",
    "away_id": "machida",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3498,10 +3797,11 @@
   {
    "id": "nagasaki-vissel",
    "round": 30,
-   "date": "2027-04-17T00:00:00+09:00",
+   "date": "2027-04-17T15:00:00+09:00",
    "home_id": "nagasaki",
    "away_id": "vissel",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3509,10 +3809,11 @@
   {
    "id": "fctokyo-marinos",
    "round": 31,
-   "date": "2027-04-24T00:00:00+09:00",
+   "date": "2027-04-25T15:00:00+09:00",
    "home_id": "fctokyo",
    "away_id": "marinos",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3520,10 +3821,11 @@
   {
    "id": "nagoya-kawasaki",
    "round": 31,
-   "date": "2027-04-24T00:00:00+09:00",
+   "date": "2027-04-24T15:00:00+09:00",
    "home_id": "nagoya",
    "away_id": "kawasaki",
    "venue": "会場未定",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3531,10 +3833,11 @@
   {
    "id": "okayama-cerezo",
    "round": 31,
-   "date": "2027-04-24T00:00:00+09:00",
+   "date": "2027-04-24T12:55:00+09:00",
    "home_id": "okayama",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3542,10 +3845,11 @@
   {
    "id": "hiroshima-machida",
    "round": 31,
-   "date": "2027-04-24T00:00:00+09:00",
+   "date": "2027-04-25T14:00:00+09:00",
    "home_id": "hiroshima",
    "away_id": "machida",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3553,10 +3857,11 @@
   {
    "id": "verdy-shimizu",
    "round": 31,
-   "date": "2027-04-24T00:00:00+09:00",
+   "date": "2027-04-24T14:00:00+09:00",
    "home_id": "verdy",
    "away_id": "shimizu",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3564,10 +3869,11 @@
   {
    "id": "kashiwa-gamba",
    "round": 31,
-   "date": "2027-04-24T00:00:00+09:00",
+   "date": "2027-04-25T17:00:00+09:00",
    "home_id": "kashiwa",
    "away_id": "gamba",
    "venue": "",
+   "note": "ACLの結果で4/14（水）19:00に変わる場合あり",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3575,10 +3881,11 @@
   {
    "id": "urawa-mito",
    "round": 31,
-   "date": "2027-04-24T00:00:00+09:00",
+   "date": "2027-04-24T14:00:00+09:00",
    "home_id": "urawa",
    "away_id": "mito",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3586,10 +3893,11 @@
   {
    "id": "vissel-fukuoka",
    "round": 31,
-   "date": "2027-04-24T00:00:00+09:00",
+   "date": "2027-04-24T15:00:00+09:00",
    "home_id": "vissel",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "ACLの結果で4/1（木）19:00に変わる場合あり",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3597,10 +3905,11 @@
   {
    "id": "nagasaki-chiba",
    "round": 31,
-   "date": "2027-04-24T00:00:00+09:00",
+   "date": "2027-04-24T14:00:00+09:00",
    "home_id": "nagasaki",
    "away_id": "chiba",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3608,10 +3917,11 @@
   {
    "id": "kashima-kyoto",
    "round": 31,
-   "date": "2027-04-24T00:00:00+09:00",
+   "date": "2027-04-24T15:00:00+09:00",
    "home_id": "kashima",
    "away_id": "kyoto",
    "venue": "",
+   "note": "ACLの結果で4/1（木）19:00に変わる場合あり",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3619,10 +3929,11 @@
   {
    "id": "cerezo-nagasaki",
    "round": 32,
-   "date": "2027-04-29T00:00:00+09:00",
+   "date": "2027-04-29T15:00:00+09:00",
    "home_id": "cerezo",
    "away_id": "nagasaki",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3634,6 +3945,7 @@
    "home_id": "kyoto",
    "away_id": "gamba",
    "venue": "",
+   "note": "日程未定",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3641,10 +3953,11 @@
   {
    "id": "chiba-hiroshima",
    "round": 32,
-   "date": "2027-04-29T00:00:00+09:00",
+   "date": "2027-04-29T16:00:00+09:00",
    "home_id": "chiba",
    "away_id": "hiroshima",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3652,10 +3965,11 @@
   {
    "id": "kawasaki-mito",
    "round": 32,
-   "date": "2027-04-29T00:00:00+09:00",
+   "date": "2027-04-29T16:00:00+09:00",
    "home_id": "kawasaki",
    "away_id": "mito",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3663,10 +3977,11 @@
   {
    "id": "kashiwa-fctokyo",
    "round": 32,
-   "date": "2027-04-29T00:00:00+09:00",
+   "date": "2027-04-29T17:00:00+09:00",
    "home_id": "kashiwa",
    "away_id": "fctokyo",
    "venue": "",
+   "note": "ACLの結果で5/19（水）19:00に変わる場合あり",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3674,10 +3989,11 @@
   {
    "id": "marinos-nagoya",
    "round": 32,
-   "date": "2027-04-29T00:00:00+09:00",
+   "date": "2027-04-29T13:00:00+09:00",
    "home_id": "marinos",
    "away_id": "nagoya",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3685,10 +4001,11 @@
   {
    "id": "urawa-machida",
    "round": 32,
-   "date": "2027-04-29T00:00:00+09:00",
+   "date": "2027-04-29T14:00:00+09:00",
    "home_id": "urawa",
    "away_id": "machida",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3696,10 +4013,11 @@
   {
    "id": "shimizu-okayama",
    "round": 32,
-   "date": "2027-04-29T00:00:00+09:00",
+   "date": "2027-04-29T13:00:00+09:00",
    "home_id": "shimizu",
    "away_id": "okayama",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3707,10 +4025,11 @@
   {
    "id": "fukuoka-verdy",
    "round": 32,
-   "date": "2027-04-29T00:00:00+09:00",
+   "date": "2027-04-29T14:00:00+09:00",
    "home_id": "fukuoka",
    "away_id": "verdy",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3718,10 +4037,11 @@
   {
    "id": "kashima-vissel",
    "round": 32,
-   "date": "2027-04-29T00:00:00+09:00",
+   "date": "2027-04-29T15:00:00+09:00",
    "home_id": "kashima",
    "away_id": "vissel",
    "venue": "",
+   "note": "ACLの結果で5/19（水）19:00に変わる場合あり",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3729,10 +4049,11 @@
   {
    "id": "fctokyo-shimizu",
    "round": 33,
-   "date": "2027-05-03T00:00:00+09:00",
+   "date": "2027-05-03T14:00:00+09:00",
    "home_id": "fctokyo",
    "away_id": "shimizu",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3740,10 +4061,11 @@
   {
    "id": "gamba-kashima",
    "round": 33,
-   "date": "2027-05-03T00:00:00+09:00",
+   "date": "2027-05-05T15:00:00+09:00",
    "home_id": "gamba",
    "away_id": "kashima",
    "venue": "",
+   "note": "ルヴァン杯決勝に進んだ場合は5/26（水）19:00",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3751,10 +4073,11 @@
   {
    "id": "nagoya-chiba",
    "round": 33,
-   "date": "2027-05-03T00:00:00+09:00",
+   "date": "2027-05-03T14:00:00+09:00",
    "home_id": "nagoya",
    "away_id": "chiba",
    "venue": "会場未定",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3762,10 +4085,11 @@
   {
    "id": "okayama-kawasaki",
    "round": 33,
-   "date": "2027-05-03T00:00:00+09:00",
+   "date": "2027-05-04T13:55:00+09:00",
    "home_id": "okayama",
    "away_id": "kawasaki",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3773,10 +4097,11 @@
   {
    "id": "hiroshima-urawa",
    "round": 33,
-   "date": "2027-05-03T00:00:00+09:00",
+   "date": "2027-05-04T14:00:00+09:00",
    "home_id": "hiroshima",
    "away_id": "urawa",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3784,10 +4109,11 @@
   {
    "id": "verdy-cerezo",
    "round": 33,
-   "date": "2027-05-03T00:00:00+09:00",
+   "date": "2027-05-04T15:00:00+09:00",
    "home_id": "verdy",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3795,10 +4121,11 @@
   {
    "id": "mito-fukuoka",
    "round": 33,
-   "date": "2027-05-03T00:00:00+09:00",
+   "date": "2027-05-03T15:00:00+09:00",
    "home_id": "mito",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3810,6 +4137,7 @@
    "home_id": "machida",
    "away_id": "kyoto",
    "venue": "",
+   "note": "日程未定",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3817,10 +4145,11 @@
   {
    "id": "vissel-kashiwa",
    "round": 33,
-   "date": "2027-05-03T00:00:00+09:00",
+   "date": "2027-05-04T15:00:00+09:00",
    "home_id": "vissel",
    "away_id": "kashiwa",
    "venue": "",
+   "note": "ACLの結果で5/26（水）19:00に変わる場合あり",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3828,10 +4157,11 @@
   {
    "id": "nagasaki-marinos",
    "round": 33,
-   "date": "2027-05-03T00:00:00+09:00",
+   "date": "2027-05-04T13:00:00+09:00",
    "home_id": "nagasaki",
    "away_id": "marinos",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3839,10 +4169,11 @@
   {
    "id": "cerezo-nagoya",
    "round": 34,
-   "date": "2027-05-09T00:00:00+09:00",
+   "date": "2027-05-09T15:00:00+09:00",
    "home_id": "cerezo",
    "away_id": "nagoya",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3850,10 +4181,11 @@
   {
    "id": "fctokyo-verdy",
    "round": 34,
-   "date": "2027-05-09T00:00:00+09:00",
+   "date": "2027-05-09T14:00:00+09:00",
    "home_id": "fctokyo",
    "away_id": "verdy",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3861,10 +4193,11 @@
   {
    "id": "chiba-shimizu",
    "round": 34,
-   "date": "2027-05-09T00:00:00+09:00",
+   "date": "2027-05-09T16:00:00+09:00",
    "home_id": "chiba",
    "away_id": "shimizu",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3872,10 +4205,11 @@
   {
    "id": "hiroshima-nagasaki",
    "round": 34,
-   "date": "2027-05-09T00:00:00+09:00",
+   "date": "2027-05-09T13:00:00+09:00",
    "home_id": "hiroshima",
    "away_id": "nagasaki",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3887,6 +4221,7 @@
    "home_id": "kashiwa",
    "away_id": "machida",
    "venue": "",
+   "note": "日程未定",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3894,10 +4229,11 @@
   {
    "id": "marinos-gamba",
    "round": 34,
-   "date": "2027-05-09T00:00:00+09:00",
+   "date": "2027-05-09T14:00:00+09:00",
    "home_id": "marinos",
    "away_id": "gamba",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3905,10 +4241,11 @@
   {
    "id": "mito-okayama",
    "round": 34,
-   "date": "2027-05-09T00:00:00+09:00",
+   "date": "2027-05-09T15:00:00+09:00",
    "home_id": "mito",
    "away_id": "okayama",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3916,10 +4253,11 @@
   {
    "id": "urawa-vissel",
    "round": 34,
-   "date": "2027-05-09T00:00:00+09:00",
+   "date": "2027-05-09T15:00:00+09:00",
    "home_id": "urawa",
    "away_id": "vissel",
    "venue": "",
+   "note": "ルヴァン杯決勝に進んだ場合は5/12（水）",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3927,10 +4265,11 @@
   {
    "id": "fukuoka-kyoto",
    "round": 34,
-   "date": "2027-05-09T00:00:00+09:00",
+   "date": "2027-05-09T14:00:00+09:00",
    "home_id": "fukuoka",
    "away_id": "kyoto",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3942,6 +4281,7 @@
    "home_id": "kashima",
    "away_id": "kawasaki",
    "venue": "",
+   "note": "ルヴァン杯決勝に進んだ場合は5/12（水）",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3949,10 +4289,11 @@
   {
    "id": "gamba-mito",
    "round": 35,
-   "date": "2027-05-15T00:00:00+09:00",
+   "date": "2027-05-15T16:00:00+09:00",
    "home_id": "gamba",
    "away_id": "mito",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3964,6 +4305,7 @@
    "home_id": "kyoto",
    "away_id": "hiroshima",
    "venue": "",
+   "note": "5/15または5/16",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3971,10 +4313,11 @@
   {
    "id": "nagoya-kashiwa",
    "round": 35,
-   "date": "2027-05-15T00:00:00+09:00",
+   "date": "2027-05-15T14:00:00+09:00",
    "home_id": "nagoya",
    "away_id": "kashiwa",
    "venue": "会場未定",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3982,10 +4325,11 @@
   {
    "id": "okayama-chiba",
    "round": 35,
-   "date": "2027-05-15T00:00:00+09:00",
+   "date": "2027-05-16T14:00:00+09:00",
    "home_id": "okayama",
    "away_id": "chiba",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -3993,10 +4337,11 @@
   {
    "id": "kawasaki-marinos",
    "round": 35,
-   "date": "2027-05-15T00:00:00+09:00",
+   "date": "2027-05-16T17:00:00+09:00",
    "home_id": "kawasaki",
    "away_id": "marinos",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4004,10 +4349,11 @@
   {
    "id": "urawa-fukuoka",
    "round": 35,
-   "date": "2027-05-15T00:00:00+09:00",
+   "date": "2027-05-16T16:00:00+09:00",
    "home_id": "urawa",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4019,6 +4365,7 @@
    "home_id": "shimizu",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4026,10 +4373,11 @@
   {
    "id": "machida-fctokyo",
    "round": 35,
-   "date": "2027-05-15T00:00:00+09:00",
+   "date": "2027-05-15T14:00:00+09:00",
    "home_id": "machida",
    "away_id": "fctokyo",
    "venue": "",
+   "note": "ACLの結果で5/26（水）19:00に変わる場合あり",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4037,10 +4385,11 @@
   {
    "id": "vissel-verdy",
    "round": 35,
-   "date": "2027-05-15T00:00:00+09:00",
+   "date": "2027-05-15T15:00:00+09:00",
    "home_id": "vissel",
    "away_id": "verdy",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4048,10 +4397,11 @@
   {
    "id": "nagasaki-kashima",
    "round": 35,
-   "date": "2027-05-15T00:00:00+09:00",
+   "date": "2027-05-15T15:00:00+09:00",
    "home_id": "nagasaki",
    "away_id": "kashima",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4059,10 +4409,11 @@
   {
    "id": "fctokyo-gamba",
    "round": 36,
-   "date": "2027-05-22T00:00:00+09:00",
+   "date": "2027-05-23T16:00:00+09:00",
    "home_id": "fctokyo",
    "away_id": "gamba",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4070,10 +4421,11 @@
   {
    "id": "chiba-vissel",
    "round": 36,
-   "date": "2027-05-22T00:00:00+09:00",
+   "date": "2027-05-23T16:00:00+09:00",
    "home_id": "chiba",
    "away_id": "vissel",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4081,10 +4433,11 @@
   {
    "id": "okayama-machida",
    "round": 36,
-   "date": "2027-05-22T00:00:00+09:00",
+   "date": "2027-05-23T14:00:00+09:00",
    "home_id": "okayama",
    "away_id": "machida",
    "venue": "",
+   "note": "14:00または16:00",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4092,10 +4445,11 @@
   {
    "id": "kawasaki-cerezo",
    "round": 36,
-   "date": "2027-05-22T00:00:00+09:00",
+   "date": "2027-05-23T17:00:00+09:00",
    "home_id": "kawasaki",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4103,10 +4457,11 @@
   {
    "id": "hiroshima-kashiwa",
    "round": 36,
-   "date": "2027-05-22T00:00:00+09:00",
+   "date": "2027-05-23T14:00:00+09:00",
    "home_id": "hiroshima",
    "away_id": "kashiwa",
    "venue": "",
+   "note": "14:00または16:00",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4114,10 +4469,11 @@
   {
    "id": "verdy-nagasaki",
    "round": 36,
-   "date": "2027-05-22T00:00:00+09:00",
+   "date": "2027-05-22T14:00:00+09:00",
    "home_id": "verdy",
    "away_id": "nagasaki",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4125,10 +4481,11 @@
   {
    "id": "marinos-shimizu",
    "round": 36,
-   "date": "2027-05-22T00:00:00+09:00",
+   "date": "2027-05-22T16:00:00+09:00",
    "home_id": "marinos",
    "away_id": "shimizu",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4136,10 +4493,11 @@
   {
    "id": "mito-nagoya",
    "round": 36,
-   "date": "2027-05-22T00:00:00+09:00",
+   "date": "2027-05-22T15:00:00+09:00",
    "home_id": "mito",
    "away_id": "nagoya",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4147,10 +4505,11 @@
   {
    "id": "urawa-kyoto",
    "round": 36,
-   "date": "2027-05-22T00:00:00+09:00",
+   "date": "2027-05-22T16:00:00+09:00",
    "home_id": "urawa",
    "away_id": "kyoto",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4162,6 +4521,7 @@
    "home_id": "fukuoka",
    "away_id": "kashima",
    "venue": "MUFGスタジアム（国立競技場）",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4169,10 +4529,11 @@
   {
    "id": "cerezo-urawa",
    "round": 37,
-   "date": "2027-05-29T00:00:00+09:00",
+   "date": "2027-05-29T15:00:00+09:00",
    "home_id": "cerezo",
    "away_id": "urawa",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4180,10 +4541,11 @@
   {
    "id": "fctokyo-vissel",
    "round": 37,
-   "date": "2027-05-29T00:00:00+09:00",
+   "date": "2027-05-30T14:00:00+09:00",
    "home_id": "fctokyo",
    "away_id": "vissel",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4191,10 +4553,11 @@
   {
    "id": "gamba-shimizu",
    "round": 37,
-   "date": "2027-05-29T00:00:00+09:00",
+   "date": "2027-05-30T15:00:00+09:00",
    "home_id": "gamba",
    "away_id": "shimizu",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4206,6 +4569,7 @@
    "home_id": "kyoto",
    "away_id": "nagoya",
    "venue": "",
+   "note": "5/29または5/30",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4213,10 +4577,11 @@
   {
    "id": "hiroshima-mito",
    "round": 37,
-   "date": "2027-05-29T00:00:00+09:00",
+   "date": "2027-05-30T14:00:00+09:00",
    "home_id": "hiroshima",
    "away_id": "mito",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4224,10 +4589,11 @@
   {
    "id": "verdy-okayama",
    "round": 37,
-   "date": "2027-05-29T00:00:00+09:00",
+   "date": "2027-05-29T14:00:00+09:00",
    "home_id": "verdy",
    "away_id": "okayama",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4235,10 +4601,11 @@
   {
    "id": "kashiwa-kashima",
    "round": 37,
-   "date": "2027-05-29T00:00:00+09:00",
+   "date": "2027-05-30T00:00:00+09:00",
    "home_id": "kashiwa",
    "away_id": "kashima",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4246,10 +4613,11 @@
   {
    "id": "marinos-chiba",
    "round": 37,
-   "date": "2027-05-29T00:00:00+09:00",
+   "date": "2027-05-29T18:00:00+09:00",
    "home_id": "marinos",
    "away_id": "chiba",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4257,10 +4625,11 @@
   {
    "id": "fukuoka-kawasaki",
    "round": 37,
-   "date": "2027-05-29T00:00:00+09:00",
+   "date": "2027-05-29T16:00:00+09:00",
    "home_id": "fukuoka",
    "away_id": "kawasaki",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4268,10 +4637,11 @@
   {
    "id": "nagasaki-machida",
    "round": 37,
-   "date": "2027-05-29T00:00:00+09:00",
+   "date": "2027-05-30T14:00:00+09:00",
    "home_id": "nagasaki",
    "away_id": "machida",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4279,10 +4649,11 @@
   {
    "id": "chiba-kashiwa",
    "round": 38,
-   "date": "2027-06-06T00:00:00+09:00",
+   "date": "2027-06-06T14:00:00+09:00",
    "home_id": "chiba",
    "away_id": "kashiwa",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4290,10 +4661,11 @@
   {
    "id": "nagoya-verdy",
    "round": 38,
-   "date": "2027-06-06T00:00:00+09:00",
+   "date": "2027-06-06T14:00:00+09:00",
    "home_id": "nagoya",
    "away_id": "verdy",
    "venue": "会場未定",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4301,10 +4673,11 @@
   {
    "id": "okayama-fukuoka",
    "round": 38,
-   "date": "2027-06-06T00:00:00+09:00",
+   "date": "2027-06-06T14:00:00+09:00",
    "home_id": "okayama",
    "away_id": "fukuoka",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4312,10 +4685,11 @@
   {
    "id": "kawasaki-hiroshima",
    "round": 38,
-   "date": "2027-06-06T00:00:00+09:00",
+   "date": "2027-06-06T14:00:00+09:00",
    "home_id": "kawasaki",
    "away_id": "hiroshima",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4323,10 +4697,11 @@
   {
    "id": "mito-marinos",
    "round": 38,
-   "date": "2027-06-06T00:00:00+09:00",
+   "date": "2027-06-06T14:00:00+09:00",
    "home_id": "mito",
    "away_id": "marinos",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4334,10 +4709,11 @@
   {
    "id": "urawa-gamba",
    "round": 38,
-   "date": "2027-06-06T00:00:00+09:00",
+   "date": "2027-06-06T14:00:00+09:00",
    "home_id": "urawa",
    "away_id": "gamba",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4345,10 +4721,11 @@
   {
    "id": "shimizu-nagasaki",
    "round": 38,
-   "date": "2027-06-06T00:00:00+09:00",
+   "date": "2027-06-06T14:00:00+09:00",
    "home_id": "shimizu",
    "away_id": "nagasaki",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4356,10 +4733,11 @@
   {
    "id": "machida-cerezo",
    "round": 38,
-   "date": "2027-06-06T00:00:00+09:00",
+   "date": "2027-06-06T14:00:00+09:00",
    "home_id": "machida",
    "away_id": "cerezo",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4367,10 +4745,11 @@
   {
    "id": "vissel-kyoto",
    "round": 38,
-   "date": "2027-06-06T00:00:00+09:00",
+   "date": "2027-06-06T14:00:00+09:00",
    "home_id": "vissel",
    "away_id": "kyoto",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
@@ -4378,10 +4757,11 @@
   {
    "id": "kashima-fctokyo",
    "round": 38,
-   "date": "2027-06-06T00:00:00+09:00",
+   "date": "2027-06-06T14:00:00+09:00",
    "home_id": "kashima",
    "away_id": "fctokyo",
    "venue": "",
+   "note": "",
    "status": "NS",
    "home_goals": null,
    "away_goals": null
