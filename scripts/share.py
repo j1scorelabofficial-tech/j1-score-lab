@@ -530,6 +530,11 @@ def main():
             shoot(column_card_html(a), imgdir / f"{a['slug']}.png")
         except Exception as ex:
             print(f"コラム画像を作れませんでした {a['slug']}: {ex}")
+    for a in _cols.load(ROOT):  # 運営者のひとことが無いコラムは、はっきり知らせる（入れ忘れ防止）
+        if not a.get("comment"):
+            print(f"⚠ 運営者のひとことが未記入: {a['slug']}")
+            items.insert(0, (f"⚠ コラム「{a['title'][:20]}…」に運営者のひとことがありません", "", "",
+                             "Claude に「ひとこと未記入」と伝えてください。質問に答えてもらって追記します。", ""))
     for h, text in latest_columns():
         img = f"../column/img/{h['slug']}.png" if (imgdir / f"{h['slug']}.png").exists() else ""
         items.append((f"コラム「{h['title'][:24]}…」", img, text, f"公開日 {h['date']}。1日1本ずつ投稿するのがおすすめ", f"column-{h['slug']}"))
