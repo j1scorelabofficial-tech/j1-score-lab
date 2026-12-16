@@ -134,7 +134,7 @@ def page(path, title, desc, body, nav="", jsonld=None, og=None):
 {hdrback}<a class="logo" href="{up}index.html"><svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5" fill="#3B2A8C"/><path d="M6 15l4-8 3 5 3-3" stroke="#C6FF3D" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>{SITE}</a>
 <span class="round">J1 第{D['round']}節<small>{upd_short()} 更新</small></span>
 </header>
-<nav class="nav" aria-label="メインメニュー">{navhtml}</nav>
+<div class="nav-wrap"><nav class="nav" aria-label="メインメニュー">{navhtml}</nav><span class="nav-more" aria-hidden="true">›</span></div>
 {NAV_JS}
 {note}
 {body}
@@ -186,12 +186,14 @@ def probbar(m):
             f'<i style="width:{m["p_away"]*100:.1f}%;background:{tcol(m["away"])}"></i></div>')
 
 
-def versus(m, up=""):
+def versus(m, up="", mark_win=False):
     h, a = T[m["home"]], T[m["away"]]
+    sd = side_of(m) if mark_win else ""
+    wh, wa = (" win" if sd == "H" else ""), (" win" if sd == "A" else "")
     return f"""<div class="versus">
-<a class="team" href="{up}team/{h['id']}.html" style="--tc:{tcol(h['id'])}"><div class="name" style="font-size:{nfs(h['name'])}px">{e(h['name'])}</div><div class="meta">ホーム ・ {h['rank']}位</div></a>
+<a class="team{wh}" href="{up}team/{h['id']}.html" style="--tc:{tcol(h['id'])}"><div class="name" style="font-size:{nfs(h['name'])}px">{e(h['name'])}</div><div class="meta">ホーム ・ {h['rank']}位</div></a>
 <p class="n big-score">{m['score'][0]}<span>–</span>{m['score'][1]}</p>
-<a class="team" href="{up}team/{a['id']}.html" style="--tc:{tcol(a['id'])}"><div class="name" style="font-size:{nfs(a['name'])}px">{e(a['name'])}</div><div class="meta">アウェイ ・ {a['rank']}位</div></a>
+<a class="team{wa}" href="{up}team/{a['id']}.html" style="--tc:{tcol(a['id'])}"><div class="name" style="font-size:{nfs(a['name'])}px">{e(a['name'])}</div><div class="meta">アウェイ ・ {a['rank']}位</div></a>
 </div>
 {probbar(m)}
 <div class="problabels"><span>{e(h['short'])}の勝ち <b class="n">{pct(m['p_home'])}</b></span><span>引き分け <b class="n">{pct(m['p_draw'])}</b></span><span>{e(a['short'])}の勝ち <b class="n">{pct(m['p_away'])}</b></span></div>"""
@@ -241,12 +243,15 @@ def match_card_labeled(m, up=""):
 def match_card(m, up=""):
     h, a = T[m["home"]], T[m["away"]]
     ch, ca = tcol(h["id"]), tcol(a["id"])
+    sd = side_of(m)
+    on = lambda k: ' class="on"' if k == sd else ""
+    late = f"・第{m['round']}節の延期分" if m.get('round', D['round']) != D['round'] else ""
     return f"""<div class="match-card" style="--ch:{ch};--ca:{ca}">
-<div class="top"><span class="rank rank-{m['rank']}">{m['rank']}</span><span>{e(venue(m))}</span><span class="when">{dt(m['date'])}{f"・第{m['round']}節の延期分" if m.get('round', D['round']) != D['round'] else ""}</span></div>
+<div class="top"><span class="rank rank-{m['rank']}">{m['rank']}</span><span class="venue">{e(venue(m))}</span><span class="when">{dt(m['date'])}{late}</span></div>
 <div class="teams"><a class="tn" href="{up}team/{h['id']}.html" style="font-size:{nfs(h['name'])}px">{e(h['name'])}</a><span class="n sc">{m['score'][0]}<span>–</span>{m['score'][1]}</span><a class="tn" href="{up}team/{a['id']}.html" style="font-size:{nfs(a['name'])}px">{e(a['name'])}</a></div>
 {probbar(m)}
-<div class="problabels"><span>{e(h['short'])} <b class="n">{pct(m['p_home'])}</b></span><span>分け <b class="n">{pct(m['p_draw'])}</b></span><span>{e(a['short'])} <b class="n">{pct(m['p_away'])}</b></span></div>
-<a class="btn btn-sm" href="{up}match/{m['id']}.html">予想の根拠を見る<span aria-hidden="true">→</span></a>
+<div class="problabels"><span{on("H")}>{e(h['short'])} <b class="n">{pct(m['p_home'])}</b></span><span{on("D")}>分け <b class="n">{pct(m['p_draw'])}</b></span><span{on("A")}>{e(a['short'])} <b class="n">{pct(m['p_away'])}</b></span></div>
+<a class="go" href="{up}match/{m['id']}.html" aria-label="{e(h['short'])} 対 {e(a['short'])} の予想の根拠を見る">根拠<span aria-hidden="true"> ›</span></a>
 </div>"""
 
 
@@ -287,15 +292,16 @@ def build_index():
         inj_rows += f'<div class="row">{kit(i["team_id"])}<span style="flex:1;font-size:13px"><b>{e(T[i["team_id"]]["short"])}</b> {e(i["player"])}（{e(i["reason"])}）</span><span class="sub" style="font-size:12px">{e(i["status"])}</span></div>'
     inj_block = f'<section class="panel"><h2>今節の欠場・出場微妙</h2><p class="lead">予想にも反映しています</p>{inj_rows}</section>' if inj_rows else ""
     body = f"""<main>
-<section class="hero" aria-labelledby="hero-t" style="--ch:{tcol(top['home'])};--ca:{tcol(top['away'])}">
+<section class="hero top-hero" aria-labelledby="hero-t" style="--ch:{tcol(top['home'])};--ca:{tcol(top['away'])}">
 <div class="hero-head"><span class="rank rank-{top['rank']}">{top['rank']}</span><div><b id="hero-t">{top['rank']}ランク予想</b><small>今節もっとも根拠がそろった試合 ・ {dt(top['date'])}</small></div></div>
-{versus(top)}
+{versus(top, mark_win=True)}
 {chips(top)}
 <a class="btn" href="match/{top['id']}.html">予想の根拠を見る<span aria-hidden="true">→</span></a>
 </section>
 <div class="list-head"><div><h1>J1 第{D['round']}節 全試合のスコア予想</h1><p>自信度の高い順 ・ チーム名をタップでチームのデータへ</p></div><a class="more-link" href="about.html">予想の仕組み ›</a></div>
 <div class="cards">{cards}</div>
 <a class="panel" href="toto.html" style="display:flex;align-items:center;gap:10px;margin-top:22px"><span style="flex:1"><b style="font-size:15px">toto予想（1・0・2）</b><br><span class="sub" style="font-size:12px">今節のJ1全試合のおすすめとダブル候補</span></span><span aria-hidden="true" style="color:var(--acc);font-size:20px">›</span></a>
+<a class="panel" href="accuracy.html" style="display:flex;align-items:center;gap:10px;margin-top:12px"><span style="flex:1"><b style="font-size:15px">的中率の推移</b><br><span class="sub" style="font-size:12px">外れた節も含めて、節ごとの成績を全部公開</span></span><span aria-hidden="true" style="color:var(--acc);font-size:20px">›</span></a>
 <section class="panel" style="margin-top:12px"><h2>今節の見どころ</h2><p class="lead">今節の予想データから</p>{highlights}</section>
 {inj_block}
 </main>"""
