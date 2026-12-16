@@ -139,7 +139,8 @@ def build(page, site, cfg, root):
                   {"@type": "ListItem", "position": 1, "name": "トップ", "item": base + "/"},
                   {"@type": "ListItem", "position": 2, "name": "コラム", "item": base + "/column/"},
                   {"@type": "ListItem", "position": 3, "name": a["title"]}]}]
-        page(f"column/{a['slug']}.html", f"{a['title']}｜{site}", a.get("description", a["title"]), body, "column", ld)
+        og = cfg["base_url"].rstrip("/") + f"/column/img/{a['slug']}.png?v={a.get('updated') or a.get('date', '')}"
+        page(f"column/{a['slug']}.html", f"{a['title']}｜{site}", a.get("description", a["title"]), body, "column", ld, og=og)
     today = datetime.date.today()
     cards = []
     for i, a in enumerate(arts):

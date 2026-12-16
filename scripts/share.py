@@ -104,6 +104,16 @@ h1{font-size:44px;font-weight:700;line-height:1.15;margin-top:6px}
 .rows{margin-top:10px}
 .row.sm{height:38px;font-size:22px}.row.sm .sc{font-size:27px}.row.sm .pr{font-size:16px}.row.sm.xs{height:31px;font-size:19px}.row.sm.xs .sc{font-size:23px}.row.sm.xs .pr{font-size:14px}.pr small{font-size:12px;color:#CCFF4D;margin-right:2px}.hv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;display:block}
 .dim{color:#9C90CF;font-weight:400}
+
+.cc-top{display:flex;justify-content:space-between;align-items:center;height:60px}
+.cc-tag{font-size:20px;font-weight:700;color:#141F00;background:#CCFF4D;border-radius:8px;padding:4px 14px}
+.cc-num{margin-top:22px;display:flex;align-items:baseline;gap:22px}
+.cc-num b{font-family:'Chakra Petch','Noto Sans JP',sans-serif;font-size:150px;line-height:1;color:#CCFF4D;letter-spacing:-.01em}
+.cc-num span{font-size:26px;color:#D3C9F7;line-height:1.4;max-width:640px}
+.cc-title{margin-top:22px;font-size:40px;font-weight:700;line-height:1.3;max-height:104px;overflow:hidden}
+.cc-pts{margin-top:18px;font-size:22px;color:#E6E0FF;line-height:1.6}
+.cc-pts div:before{content:'● ';color:#CCFF4D;font-size:16px}
+.cc-notitle .cc-title{font-size:52px;max-height:none;margin-top:60px}
 .foot{position:absolute;left:48px;right:48px;bottom:18px;display:flex;justify-content:space-between;font-size:18px;color:#D3C9F7}
 .foot b{color:#fff}
 """
@@ -352,6 +362,19 @@ def latest_columns():
     return out
 
 
+def column_card_html(h):
+    """コラム1本の画像（1200×675）。記事の頭に card_num / card_label / card_points（｜区切り）を書くと大きく出す。"""
+    num, label = h.get("card_num", ""), h.get("card_label", "")
+    pts = [x.strip() for x in h.get("card_points", "").split("｜") if x.strip()][:3]
+    big = f"<div class='cc-num'><b>{e(num)}</b><span>{e(label)}</span></div>" if num else ""
+    body = (f"<div class='{'' if num else 'cc-notitle'}'><div class='cc-top'><span class='brand'>J1スコア予想ラボ ・ コラム</span>"
+            f"<span class='cc-tag'>{e(h.get('tag', 'コラム'))}</span></div>{big}"
+            f"<div class='cc-title'>{e(h['title'])}</div>"
+            f"<div class='cc-pts'>{''.join(f'<div>{e(x)}</div>' for x in pts)}</div></div>"
+            f"<div class='foot'><span>続きはサイトで</span><b>j1-score-lab.pages.dev/column/{e(h['slug'])}</b></div>")
+    return page(body)
+
+
 def share_page(items):
     blocks = ""
     for i, (title, img, text, when) in enumerate(items):
@@ -403,8 +426,17 @@ def main():
             print(ex)
             items.append((f"⚠ 第{k[0]}節の答え合わせ（まだ投稿しないで）", "", "",
                           "自動チェックで投稿文におかしな点が見つかりました。Claude に「答え合わせのチェックNG」と伝えてください。"))
+    import columns as _cols
+    imgdir = DIST / "column" / "img"
+    imgdir.mkdir(parents=True, exist_ok=True)
+    for a in _cols.load(ROOT):
+        try:
+            shoot(column_card_html(a), imgdir / f"{a['slug']}.png")
+        except Exception as ex:
+            print(f"コラム画像を作れませんでした {a['slug']}: {ex}")
     for h, text in latest_columns():
-        items.append((f"コラム「{h['title'][:24]}…」", "", text, f"公開日 {h['date']}。1日1本ずつ投稿するのがおすすめ"))
+        img = f"../column/img/{h['slug']}.png" if (imgdir / f"{h['slug']}.png").exists() else ""
+        items.append((f"コラム「{h['title'][:24]}…」", img, text, f"公開日 {h['date']}。1日1本ずつ投稿するのがおすすめ"))
     share_page(items)
     print(f"share: {', '.join(i[0] for i in items)}")
 

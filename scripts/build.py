@@ -82,7 +82,7 @@ def breadcrumb(path, title):
             "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(items, 1)]}
 
 
-def page(path, title, desc, body, nav="", jsonld=None):
+def page(path, title, desc, body, nav="", jsonld=None, og=None):
     depth = path.count("/")
     up = "../" * depth
     canonical = CFG["base_url"].rstrip("/") + "/" + clean_url(path)
@@ -114,7 +114,7 @@ def page(path, title, desc, body, nav="", jsonld=None):
 <meta property="og:url" content="{canonical}">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="{SITE}">
-<meta property="og:image" content="{CFG["base_url"].rstrip("/")}/og.png?v={D['round']}">
+<meta property="og:image" content="{og or (CFG["base_url"].rstrip("/") + "/og.png?v=" + str(D['round']))}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1D1240">
 <link rel="icon" href="{up}favicon.ico" sizes="48x48">
