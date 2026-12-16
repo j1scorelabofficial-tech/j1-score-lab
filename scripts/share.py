@@ -10,6 +10,7 @@
 """
 import html
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -105,15 +106,17 @@ h1{font-size:44px;font-weight:700;line-height:1.15;margin-top:6px}
 .row.sm{height:38px;font-size:22px}.row.sm .sc{font-size:27px}.row.sm .pr{font-size:16px}.row.sm.xs{height:31px;font-size:19px}.row.sm.xs .sc{font-size:23px}.row.sm.xs .pr{font-size:14px}.pr small{font-size:12px;color:#CCFF4D;margin-right:2px}.hv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;display:block}
 .dim{color:#9C90CF;font-weight:400}
 
-.cc-top{display:flex;justify-content:space-between;align-items:center;height:60px}
-.cc-tag{font-size:20px;font-weight:700;color:#141F00;background:#CCFF4D;border-radius:8px;padding:4px 14px}
-.cc-num{margin-top:22px;display:flex;align-items:baseline;gap:22px}
-.cc-num b{font-family:'Chakra Petch','Noto Sans JP',sans-serif;font-size:150px;line-height:1;color:#CCFF4D;letter-spacing:-.01em}
-.cc-num span{font-size:26px;color:#D3C9F7;line-height:1.4;max-width:640px}
-.cc-title{margin-top:22px;font-size:40px;font-weight:700;line-height:1.3;max-height:104px;overflow:hidden}
-.cc-pts{margin-top:18px;font-size:22px;color:#E6E0FF;line-height:1.6}
-.cc-pts div:before{content:'● ';color:#CCFF4D;font-size:16px}
-.cc-notitle .cc-title{font-size:52px;max-height:none;margin-top:60px}
+.cc-top{display:flex;justify-content:space-between;align-items:center;height:56px}
+.cc-tag{font-size:22px;font-weight:700;color:#141F00;background:#CCFF4D;border-radius:8px;padding:4px 14px}
+.cc-title{margin-top:18px;font-size:60px;font-weight:700;line-height:1.25;max-height:150px;overflow:hidden}
+.cc-key{margin-top:26px;background:rgba(255,255,255,.07);border-left:8px solid #CCFF4D;border-radius:10px;padding:16px 26px 18px}
+.cc-key .lb{font-size:30px;font-weight:700;color:#fff;line-height:1.35}
+.cc-key .nm{display:flex;align-items:baseline;gap:20px;margin-top:2px}
+.cc-key .nm b{font-family:'Chakra Petch','Noto Sans JP',sans-serif;font-size:108px;line-height:1;color:#CCFF4D}
+.cc-key .nm span{font-size:24px;color:#D3C9F7;line-height:1.4}
+.cc-pts{margin-top:20px;font-size:27px;color:#fff;line-height:1.55}
+.cc-pts div:before{content:'● ';color:#CCFF4D;font-size:20px}
+.cc-notitle .cc-title{font-size:64px;max-height:none;margin-top:70px}
 .foot{position:absolute;left:48px;right:48px;bottom:18px;display:flex;justify-content:space-between;font-size:18px;color:#D3C9F7}
 .foot b{color:#fff}
 """
@@ -399,11 +402,17 @@ def latest_columns():
 def column_card_html(h):
     """コラム1本の画像（1200×675）。記事の頭に card_num / card_label / card_points（｜区切り）を書くと大きく出す。"""
     num, label = h.get("card_num", ""), h.get("card_label", "")
+    note = ""
+    m = re.match(r"^(.*?)（(.*)）$", label)
+    if m:  # 「ラベル（補足）」は、ラベルを上に、補足を数字の横に小さく出す
+        label, note = m.group(1), m.group(2)
     pts = [x.strip() for x in h.get("card_points", "").split("｜") if x.strip()][:3]
-    big = f"<div class='cc-num'><b>{e(num)}</b><span>{e(label)}</span></div>" if num else ""
+    head = h.get("card_title") or h["title"].split("　")[0]  # 画像では短い見出しだけを大きく出す
+    key = (f"<div class='cc-key'><div class='lb'>{e(label)}</div>"
+           f"<div class='nm'><b>{e(num)}</b>{f'<span>{e(note)}</span>' if note else ''}</div></div>") if num else ""
     body = (f"<div class='{'' if num else 'cc-notitle'}'><div class='cc-top'><span class='brand'>J1スコア予想ラボ ・ コラム</span>"
-            f"<span class='cc-tag'>{e(h.get('tag', 'コラム'))}</span></div>{big}"
-            f"<div class='cc-title'>{e(h['title'])}</div>"
+            f"<span class='cc-tag'>{e(h.get('tag', 'コラム'))}</span></div>"
+            f"<div class='cc-title'>{e(head)}</div>{key}"
             f"<div class='cc-pts'>{''.join(f'<div>{e(x)}</div>' for x in pts)}</div></div>"
             f"<div class='foot'><span>続きはサイトで</span><b>j1-score-lab.pages.dev/column/{e(h['slug'])}</b></div>")
     return page(body)

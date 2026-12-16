@@ -2,11 +2,12 @@ title: J1第20節の見どころとスコア予想　年内最後の節、首位
 description: 12月19日（土）のJ1第20節、全10試合のスコア予想と勝つ確率をデータで紹介。首位FC東京と5試合負けなしの水戸、優勝争いの柏・町田・広島・神戸、Sランクの鹿島対東京V、残留争いの試合まで、年内最後の節の見どころをまとめました。
 date: 2026-12-17
 tag: 試合プレビュー
+card_title: J1第20節の見どころとスコア予想
 slug: r20-preview
 x_tags: J1第20節 FC東京 鹿島アントラーズ toto予想
-card_num: 10試合
-card_label: 12月19日（土）、年内最後のJ1第20節をデータで予想
-card_points: 首位FC東京 vs 5試合負けなしの水戸｜Sランクは鹿島 1-0 東京V（鹿島の勝ち62%）
+card_num: 62%
+card_label: 今節のSランク、鹿島が東京Vに勝つ確率（予想 鹿島 1-0 東京V）
+card_points: 12月19日（土）年内最後の節、全10試合の予想はサイトで｜首位FC東京 vs 5試合負けなしの水戸（FC東京の勝ち60%）
 teams: fctokyo mito kashima verdy kashiwa kawasaki machida gamba hiroshima nagoya vissel marinos fukuoka shimizu nagasaki urawa chiba cerezo kyoto okayama
 matches: kyoto-okayama chiba-cerezo mito-fctokyo nagoya-hiroshima fukuoka-shimizu nagasaki-urawa kashima-verdy vissel-marinos gamba-machida kawasaki-kashiwa
 ---

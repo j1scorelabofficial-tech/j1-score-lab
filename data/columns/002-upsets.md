@@ -2,10 +2,11 @@ title: J1の番狂わせベスト3　予想モデルが一番驚いた試合は�
 description: 2026-27シーズンのJ1で、予想モデルが「起こりにくい」と見ていた結果になった試合ベスト3を確率つきで紹介。10試合中5試合が引き分けだった第18節も振り返ります。
 date: 2026-12-07
 tag: データ分析
+card_title: 予想モデルが一番驚いた試合は？
 slug: upsets
 x_tags: データ分析 水戸ホーリーホック
 card_num: 13%
-card_label: 水戸が勝つ確率だった（神戸 1-2 水戸）
+card_label: 予想で水戸が勝つ確率（第15節 神戸 1-2 水戸）
 card_points: ベスト3のうち2試合が水戸｜第18節は10試合中5試合が引き分け
 teams: mito vissel kashima chiba kashiwa
 ---

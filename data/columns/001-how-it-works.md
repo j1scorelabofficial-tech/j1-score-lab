@@ -3,6 +3,7 @@ description: J1スコア予想ラボの勝敗確率とスコア予想の出し�
 date: 2026-12-03
 updated: 2026-12-07
 tag: 予想の仕組み
+card_title: J1の勝敗予想はどう計算している？
 slug: how-it-works
 card_num: 約5割
 card_label: 今季の勝敗の的中率（第18節まで49.7%）

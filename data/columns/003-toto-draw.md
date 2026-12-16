@@ -2,6 +2,7 @@ title: totoで引き分けを狙うべき？　J1の今季15回分で確かめ�
 description: totoで「0（引き分け）」を狙うと当たりは増えるのか。2026-27シーズンJ1の土日開催15回分・137試合で検証。引き分けを狙うより、接戦の試合をダブルにするほうが当たりました。
 date: 2026-12-07
 tag: toto
+card_title: totoで引き分けは狙うべき？
 slug: toto-draw
 x_tags: toto toto予想
 card_num: 0/4

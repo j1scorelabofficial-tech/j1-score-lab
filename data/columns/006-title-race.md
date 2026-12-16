@@ -2,6 +2,7 @@ title: J1優勝争いはどうなる？　FC東京の優勝確率は55%、2位�
 description: 2026-27シーズンJ1の優勝争いを、残り試合を1万回シミュレーションしたデータで解説。首位FC東京の優勝確率は55%。勝ち点では2位の柏より、町田・広島の確率が高い理由と、4月以降に集中する上位同士の直接対決を紹介します。
 date: 2026-12-17
 tag: データ分析
+card_title: J1優勝争いはどうなる？
 slug: title-race
 x_tags: FC東京 優勝争い データ分析
 teams: fctokyo kashiwa machida hiroshima vissel
