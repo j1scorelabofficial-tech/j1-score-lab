@@ -374,66 +374,136 @@ def related_columns(team_ids=(), match_id=None, up="../"):
 
 
 # ---------- 的中率の推移 ----------
-def build_accuracy():
-    """節ごとの的中率。第17節までは「その節の前までのデータだけ」で予想し直した数字、
-    公開後（prediction_log.json）は試合前に記録した予想そのもの。どちらも外れを含めて全部載せる。"""
+def accuracy_stats():
+    """的中率ページの集計（予想ロジックは model.py のまま。ここは数えるだけ）。
+    過去の検証：各節の試合を「その節の前までのデータだけ」で予想し直す（model.fit(fx, 節)）。
+    ランク：その節の終わった試合の中で、自信度1位かつ50%以上ならS、ほかは rank_of。
+    試合前の記録：data/prediction_log.json（公開後、試合前に保存した予想）。
+    終わっていない試合（延期など）はどの集計にも入れない。"""
     import sys
     sys.path.insert(0, str(ROOT / "scripts"))
     import model as M
     raw = json.loads((ROOT / "data" / "raw.json").read_text(encoding="utf-8"))
     fx = raw["fixtures"]
-    log = json.loads((ROOT / "data" / "prediction_log.json").read_text(encoding="utf-8")) if (ROOT / "data" / "prediction_log.json").exists() else {}
+    lp = ROOT / "data" / "prediction_log.json"
+    log = json.loads(lp.read_text(encoding="utf-8")) if lp.exists() else {}
     res = lambda f: "H" if f["home_goals"] > f["away_goals"] else "D" if f["home_goals"] == f["away_goals"] else "A"
-    rows, cum_h, cum_n = [], 0, 0
-    for r in sorted({f["round"] for f in fx if f["status"] == "FT"}):
+    played = sorted({f["round"] for f in fx if f["status"] == "FT"})
+    rounds, allm = [], []
+    for r in played:
         m = M.fit(fx, r)
         if not m:
             continue
         done = [f for f in fx if f["round"] == r and f["status"] == "FT"]
-        h = ex = 0
+        ms = []
         for f in done:
             p = M.predict(m, f["home_id"], f["away_id"])
-            h += p["side"] == res(f)
-            ex += tuple(p["score"]) == (f["home_goals"], f["away_goals"])
-        cum_h += h
-        cum_n += len(done)
+            ms.append({"id": f["id"], "conf": max(p["p_home"], p["p_draw"], p["p_away"]), "side": p["side"], "act": res(f),
+                       "hit": p["side"] == res(f), "ex": tuple(p["score"]) == (f["home_goals"], f["away_goals"])})
+        ms.sort(key=lambda x: -x["conf"])
+        for i, x in enumerate(ms):
+            x["rank"] = "S" if i == 0 and x["conf"] >= .5 else M.rank_of(x["conf"])
         lv = [(f, log[f["id"]]) for f in done if f["id"] in log]
-        lh = sum(1 for f, x in lv if x["side"] == res(f))
-        rows.append({"r": r, "n": len(done), "h": h, "ex": ex, "cum": cum_h / cum_n, "ln": len(lv), "lh": lh})
-    if not rows:
+        s_ = [x for x in ms if x["rank"] == "S"]
+        rounds.append({"r": r, "n": len(ms), "h": sum(x["hit"] for x in ms), "ex": sum(x["ex"] for x in ms),
+                       "home": sum(x["act"] == "H" for x in ms),
+                       "s": ("○" if s_[0]["hit"] else "×") if s_ else "なし",
+                       "left": sum(1 for f in fx if f["round"] == r and f["status"] != "FT"),
+                       "ln": len(lv), "lh": sum(1 for f, x in lv if x["side"] == res(f))})
+        allm += ms
+    lv = [(f, log[f["id"]]) for f in fx if f["status"] == "FT" and f["id"] in log]
+    bt = {x["id"]: x for x in allm}
+    same = all(bt.get(f["id"], {}).get("side") == x["side"] for f, x in lv)
+    rank = {k: (sum(x["hit"] for x in allm if x["rank"] == k), sum(1 for x in allm if x["rank"] == k)) for k in "SABC"}
+    return {"rounds": rounds, "n": len(allm), "h": sum(x["hit"] for x in allm), "ex": sum(x["ex"] for x in allm),
+            "home": sum(x["act"] == "H" for x in allm), "draw": sum(x["act"] == "D" for x in allm),
+            "pick_h": sum(x["side"] == "H" for x in allm), "pick_a": sum(x["side"] == "A" for x in allm), "pick_d": sum(x["side"] == "D" for x in allm),
+            "rank": rank, "ln": len(lv), "lh": sum(1 for f, x in lv if x["side"] == res(f)),
+            "ls": [(x["side"] == res(f)) for f, x in lv if x.get("rank") == "S"], "same": same}
+
+
+def p1(k, n):
+    return f"{k / n * 100:.1f}%" if n else "–"
+
+
+def build_accuracy():
+    """的中率の推移。良く見せるためではなく、実績と集計方法をそのまま公開するページ。"""
+    A = accuracy_stats()
+    R = A["rounds"]
+    if not R:
         return
-    # 棒グラフ（節ごとの的中率）＋ 50% の線 ＋ 通算の線
-    W, H, pad = 680, 220, 28
-    bw = (W - pad) / len(rows)
-    bars = "".join(f'<rect x="{pad + i * bw + 2:.1f}" y="{H - 20 - (x["h"] / x["n"]) * (H - 40):.1f}" width="{bw - 4:.1f}" height="{(x["h"] / x["n"]) * (H - 40):.1f}" rx="2" fill="{"var(--acc)" if x["h"] / x["n"] >= .5 else "#6B58C9"}"/>'
-                   f'<text x="{pad + i * bw + bw / 2:.1f}" y="{H - 6}" font-size="10" fill="#B9AEE6" text-anchor="middle">{x["r"]}</text>' for i, x in enumerate(rows))
-    line = " ".join(f'{pad + i * bw + bw / 2:.1f},{H - 20 - x["cum"] * (H - 40):.1f}' for i, x in enumerate(rows))
-    y50 = H - 20 - .5 * (H - 40)
-    svg = (f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="節ごとの勝敗の的中率">'
-           f'<line x1="{pad}" x2="{W}" y1="{y50:.1f}" y2="{y50:.1f}" stroke="#B9AEE6" stroke-dasharray="4 4" stroke-width="1"/>'
-           f'<text x="0" y="{y50 + 4:.1f}" font-size="10" fill="#B9AEE6">50%</text>{bars}'
-           f'<polyline points="{line}" fill="none" stroke="#fff" stroke-width="2"/></svg>')
-    tot_n = sum(x["n"] for x in rows)
-    tot_h = sum(x["h"] for x in rows)
-    tot_ex = sum(x["ex"] for x in rows)
-    ln = sum(x["ln"] for x in rows)
-    lh = sum(x["lh"] for x in rows)
+    last = R[-1]["r"]
+    sh, sn = A["rank"]["S"]
+    lsh, lsn = sum(A["ls"]), len(A["ls"])
+    tile = lambda k, v, sub, extra="": (f'<div class="kt"><small>{k}</small><b class="n">{v}</b><span>{sub}</span>{extra}</div>')
+    tiles = ('<div class="ktiles">'
+             + tile("勝敗の的中率", p1(A["h"], A["n"]), f'{A["h"]} / {A["n"]}試合')
+             + tile("スコアぴったり", p1(A["ex"], A["n"]), f'{A["ex"]} / {A["n"]}試合')
+             + tile("Sランクの的中率", p1(sh, sn), f'{sh} / {sn}試合', f'<em>試合前の記録 {lsh} / {lsn}試合</em>' if lsn else "")
+             + tile("試合前に記録した予想", p1(A["lh"], A["ln"]), f'{A["lh"]} / {A["ln"]}試合', '<em>試合数が少なく、ぶれが大きい</em>')
+             + '</div>')
+    explain = (f'<div class="kexp"><p><b>過去の検証</b>（上の3つ）：第1節〜第{last}節の終わった試合を、各節の試合前までのデータだけで予想し直した結果です。</p>'
+               f'<p><b>試合前の記録</b>（右下）：サイト公開後、試合が始まる前に保存した予想そのものの結果です。</p>'
+               f'<p>2つは別の集計です。数字を足し合わせたり、比べ合ったりはしていません。</p></div>')
+    # ランク別
+    def rbar(k):
+        h, n = A["rank"][k]
+        w = h / n * 100 if n else 0
+        note = "（試合数が少ない）" if 0 < n < 20 else ""
+        return (f'<div class="rb"><span class="rank rank-{k}">{k}</span><div class="rb-bar"><i style="width:{w:.1f}%"></i></div>'
+                f'<b class="n">{p1(h, n)}</b><small>{h} / {n}試合{note}</small></div>')
+    ranks = "".join(rbar(k) for k in "SABC")
+    # グラフ：節ごとの的中率（棒）、通算（白線）、ホーム勝ち固定の通算（点線）
+    W, H, L, T_, B_ = 360, 220, 34, 10, 20
+    ph = H - T_ - B_
+    bw = (W - L) / len(R)
+    y = lambda v: T_ + (1 - v) * ph
+    grid = "".join(f'<line x1="{L}" x2="{W}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="#5B45AD" stroke-width="1"/>'
+                   f'<text x="{L - 6}" y="{y(v) + 4:.1f}" font-size="11" fill="#D3C9F7" text-anchor="end">{int(v * 100)}%</text>' for v in (0, .5, 1))
+    bars = "".join(f'<rect x="{L + i * bw + 1.5:.1f}" y="{y(x["h"] / x["n"]):.1f}" width="{bw - 3:.1f}" height="{(x["h"] / x["n"]) * ph:.1f}" rx="1.5" fill="#6B58C9"/>'
+                   f'<text x="{L + i * bw + bw / 2:.1f}" y="{H - 6}" font-size="10" fill="#D3C9F7" text-anchor="middle">{x["r"]}</text>' for i, x in enumerate(R))
+    ch = cn = chome = 0
+    cum, cumh = [], []
+    for x in R:
+        ch += x["h"]; cn += x["n"]; chome += x["home"]
+        cum.append(ch / cn); cumh.append(chome / cn)
+    pts = lambda vs: " ".join(f'{L + i * bw + bw / 2:.1f},{y(v):.1f}' for i, v in enumerate(vs))
+    svg = (f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="節ごとの勝敗の的中率と、通算の的中率、ホーム勝ち固定の通算">'
+           f'{grid}{bars}<polyline points="{pts(cumh)}" fill="none" stroke="#FF8FAD" stroke-width="2" stroke-dasharray="5 4"/>'
+           f'<polyline points="{pts(cum)}" fill="none" stroke="#CCFF4D" stroke-width="2.5"/></svg>')
+    legend = ('<div class="lgd"><span><i class="b"></i>節ごとの的中率</span><span><i class="l"></i>通算の的中率</span>'
+              '<span><i class="d"></i>ホーム勝ち固定（通算）</span></div>')
+    # 表
     def tr(x):
-        lv = f"{x['lh']}/{x['ln']}" if x["ln"] else "–"
-        return (f'<tr><td class="n">{x["r"]}</td><td class="n">{x["h"]}/{x["n"]}</td><td class="n">{pct(x["h"] / x["n"])}</td>'
-                f'<td class="n">{x["ex"]}</td><td class="n">{lv}</td></tr>')
-    trs = "".join(tr(x) for x in reversed(rows))
-    live = (f"サイト公開後に試合前に記録した予想は、これまで{ln}試合で{lh}試合的中（{pct(lh / ln)}）です。まだ試合数が少ないので、節ごとの当たり外れの影響を大きく受けます。" if ln else "")
+        left = f'<small class="lf">{x["left"]}試合未消化</small>' if x["left"] else ""
+        lv = f'{x["lh"]}/{x["ln"]}' if x["ln"] else "–"
+        s_cls = {"○": "ok", "×": "ng"}.get(x["s"], "")
+        return (f'<tr><td class="n">{x["r"]}{left}</td><td class="n">{x["h"]}/{x["n"]}</td><td class="n">{p1(x["h"], x["n"])}</td>'
+                f'<td class="n">{x["ex"]}</td><td class="{s_cls}">{x["s"]}</td><td class="n">{lv}</td></tr>')
+    trs = "".join(tr(x) for x in reversed(R))
+    left_total = sum(x["left"] for x in R)
     body = f"""<main>
-<div class="about-hero"><h1>的中率の推移</h1><p>J1の全試合について、勝敗の予想が当たったかを節ごとに公開しています。外れた節も含めて、すべて載せています。</p></div>
-<section class="panel"><h2>今季の通算</h2><p style="font-size:14px;line-height:1.9;margin:0">第{rows[-1]["r"]}節までの{tot_n}試合で、勝敗の的中は{tot_h}試合（{pct(tot_h / tot_n)}）、スコアまでぴったりは{tot_ex}試合（{pct(tot_ex / tot_n)}）です。{live}</p></section>
-<section class="panel"><h2>節ごとの的中率</h2><p class="lead">棒＝その節の的中率（緑は50%以上） ・ 白い線＝通算 ・ 点線＝50%</p>{svg}</section>
-<section class="panel"><h2>節ごとの記録</h2><div class="article"><div class="tbl"><table><thead><tr><th>節</th><th>的中</th><th>率</th><th>ぴったり</th><th>試合前の記録</th></tr></thead><tbody>{trs}</tbody></table></div></div>
-<p class="sub" style="font-size:12px;margin-top:8px">「勝敗の的中」は、終わった試合を「その節の前までのデータだけ」で予想し直した数字です。結果を知ったうえで数字を動かしてはいません。「試合前に記録した予想」は、サイト公開後に試合前に保存した予想そのものの成績です。延期になった試合は、もとの節に入れています。</p></section>
-<section class="panel"><h2>関連ページ</h2><div class="li"><a href="column/how-it-works.html" style="color:var(--ink)">J1の勝敗予想はどう計算している？</a></div><div class="li"><a href="column/s-rank.html" style="color:var(--ink)">Sランク予想は本当に当たる？</a></div><div class="li"><a href="about.html" style="color:var(--ink)">予想の仕組み</a></div></section>
+<div class="about-hero"><h1>的中率の推移</h1><p>J1の全試合の勝敗予想が当たったかを、外れた節も含めてすべて公開しています。数字はすべて試合数つきで、小数点1桁まで載せています。</p></div>
+<section class="panel"><h2>今季の成績<span class="hint">第{last}節まで</span></h2>{tiles}{explain}</section>
+<section class="panel"><h2>ランク別の的中率</h2><p class="lead">予想の自信度（S・A・B・C）ごとの、過去の検証での的中率です</p>{ranks}
+<p class="sub" style="font-size:12px;margin:8px 0 0">Sランクは各節で一番自信のある1試合（確率50%以上のときだけ）です。試合数が少ないランクは、数試合の当たり外れで数字が大きく動きます。</p></section>
+<section class="panel"><h2>的中率の推移</h2>{legend}{svg}
+<p class="sub" style="font-size:12px;margin:8px 0 0">ホーム勝ち固定は、同じ{A["n"]}試合ですべて「ホームの勝ち」を選んだ場合の通算です（{p1(A["home"], A["n"])}、{A["home"]} / {A["n"]}試合）。同じ試合での過去の実績を並べたもので、今後もこの差が続くことを示すものではありません。</p></section>
+<section class="panel"><h2>節ごとの記録</h2><div class="article acc-tbl"><div class="tbl"><table><thead><tr><th>節</th><th>的中</th><th>率</th><th>ぴったり</th><th>S</th><th>試合前</th></tr></thead><tbody>{trs}</tbody></table></div></div>
+<p class="sub" style="font-size:12px;margin:8px 0 0">「S」はその節のSランク予想の結果（○的中・×不的中・なし＝Sランクを出さなかった節）。「試合前」は試合前に記録した予想の的中数です。{f"未消化の試合（延期など）は、試合が終わるまでどの集計にも入れていません。" if left_total else ""}</p></section>
+<section class="panel"><h2>集計方法と注意事項</h2><ul class="mth">
+<li>的中は「勝ち・引き分け・負け」の結果が予想と同じだった試合です。リーグ戦の試合結果で判定しています。</li>
+<li>{"今季のモデルは、どの試合もホーム勝ちかアウェイ勝ちを予想していて、<b>引き分けを予想した試合はありません</b>。" if not A["pick_d"] else f"今季、引き分けを予想した試合は{A['pick_d']}試合です。"}予想の内訳は、ホーム勝ち{A["pick_h"]}試合・アウェイ勝ち{A["pick_a"]}試合{f"・引き分け{A['pick_d']}試合" if A["pick_d"] else ""}です。</li>
+<li>実際に引き分けた{A["draw"]}試合は、すべて不的中として数えています。引き分けを狙っても当たりが増えなかったことは<a href="column/toto-draw.html">totoのコラム</a>で検証しています。</li>
+<li>過去の検証は、終わった試合をその節の前までのデータだけで予想し直したもので、結果を見て数字を動かしてはいません。{"公開後に記録した予想は、あとから計算し直しても勝敗の予想がすべて同じでした。" if A["same"] else "公開後に記録した予想と、あとからの計算で勝敗の予想が違う試合があります（試合前の欠場情報などが入るため）。"}</li>
+<li>延期になった試合は、もとの節に入れて集計します。未消化の試合は、終わった後の更新で自動的に集計に入ります。</li>
+<li>予想は統計モデルによる確率で、結果を保証するものではありません。</li></ul></section>
+<section class="panel"><h2>関連ページ</h2><div class="li"><a href="about.html" style="color:var(--ink)">予想の仕組み</a></div><div class="li"><a href="column/how-it-works.html" style="color:var(--ink)">J1の勝敗予想はどう計算している？</a></div><div class="li"><a href="column/s-rank.html" style="color:var(--ink)">Sランク予想は本当に当たる？</a></div></section>
 </main>"""
-    page("accuracy.html", f"J1予想の的中率の推移（第{rows[-1]['r']}節まで{pct(tot_h / tot_n)}）｜{SITE}",
-         f"J1スコア予想ラボの勝敗予想の的中率を節ごとに公開。第{rows[-1]['r']}節まで{tot_n}試合で{pct(tot_h / tot_n)}、外れた節も含めてすべて載せています。", body, "")
+    tot_n, tot_h = A["n"], A["h"]
+    page("accuracy.html", f"J1予想の的中率の推移（第{last}節まで{pct(tot_h / tot_n)}）｜{SITE}",
+         f"J1スコア予想ラボの勝敗予想の的中率を節ごとに公開。第{last}節まで{tot_n}試合で{pct(tot_h / tot_n)}、外れた節も含めてすべて載せています。", body, "")
+
 
 # ---------- 試合詳細 ----------
 def build_match(m):
