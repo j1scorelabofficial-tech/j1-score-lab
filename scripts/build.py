@@ -1038,6 +1038,13 @@ def main():
         share.main()
     except Exception as ex:
         print(f"X投稿用の画像は作れませんでした（サイトは更新済み）: {ex}")
+        try:  # 運営者ページとコラム画像が消えないよう、前回の版を戻す
+            import subprocess
+            for path in ("dist/share", "dist/column/img", "dist/og.png"):  # 1つずつ（無いものがあっても他は戻す）
+                subprocess.run(["git", "checkout", "HEAD", "--", path], cwd=ROOT, timeout=60)
+            print("前回の運営者ページ・画像を戻しました")
+        except Exception as ex2:
+            print(f"前回の版を戻せませんでした: {ex2}")
 
 
 if __name__ == "__main__":
