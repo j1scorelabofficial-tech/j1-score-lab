@@ -142,7 +142,7 @@ def page(path, title, desc, body, nav="", jsonld=None, og=None):
 <footer class="foot">
 <p>データは毎朝6時に自動更新 ・ 最終更新 {dt(D['data_updated_at'])}</p>
 <p>予想は統計モデルによる確率で、結果を保証するものではありません。<a href="{up}about.html">予想の仕組み</a></p>
-<p class="foot-links"><a href="{up}operator.html">運営者情報</a><a href="{up}privacy.html">プライバシーポリシー</a><a href="{up}contact.html">お問い合わせ</a></p>
+<p class="foot-links"><a href="{up}accuracy.html">的中率の推移</a><a href="{up}operator.html">運営者情報</a><a href="{up}privacy.html">プライバシーポリシー</a><a href="{up}contact.html">お問い合わせ</a></p>
 <p>© {SITE}</p>
 </footer>
 </div>
@@ -346,6 +346,89 @@ def md(iso):
     return f"{x.month}/{x.day}"
 
 
+
+def related_columns(team_ids=(), match_id=None, up="../"):
+    """コラムの頭の teams:（チームID）や matches:（試合ID）から、関連コラムのリンク欄を作る。"""
+    try:
+        import columns as _c
+        arts = _c.load(ROOT)
+    except Exception as ex:
+        print(f"関連コラムを読めませんでした: {ex}")
+        return ""
+    hit = []
+    for a in arts:
+        ms = a.get("matches", "").split()
+        ts = a.get("teams", "").split()
+        if (match_id and match_id in ms) or any(t in ts for t in team_ids):
+            hit.append(a)
+    if not hit:
+        return ""
+    lis = "".join(f'<div class="li"><a href="{up}column/{a["slug"]}.html" style="color:var(--ink)">{e(a["title"])}</a></div>' for a in hit[:4])
+    return f'<section class="panel"><h2>関連コラム</h2>{lis}</section>'
+
+
+# ---------- 的中率の推移 ----------
+def build_accuracy():
+    """節ごとの的中率。第17節までは「その節の前までのデータだけ」で予想し直した数字、
+    公開後（prediction_log.json）は試合前に記録した予想そのもの。どちらも外れを含めて全部載せる。"""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import model as M
+    raw = json.loads((ROOT / "data" / "raw.json").read_text(encoding="utf-8"))
+    fx = raw["fixtures"]
+    log = json.loads((ROOT / "data" / "prediction_log.json").read_text(encoding="utf-8")) if (ROOT / "data" / "prediction_log.json").exists() else {}
+    res = lambda f: "H" if f["home_goals"] > f["away_goals"] else "D" if f["home_goals"] == f["away_goals"] else "A"
+    rows, cum_h, cum_n = [], 0, 0
+    for r in sorted({f["round"] for f in fx if f["status"] == "FT"}):
+        m = M.fit(fx, r)
+        if not m:
+            continue
+        done = [f for f in fx if f["round"] == r and f["status"] == "FT"]
+        h = ex = 0
+        for f in done:
+            p = M.predict(m, f["home_id"], f["away_id"])
+            h += p["side"] == res(f)
+            ex += tuple(p["score"]) == (f["home_goals"], f["away_goals"])
+        cum_h += h
+        cum_n += len(done)
+        lv = [(f, log[f["id"]]) for f in done if f["id"] in log]
+        lh = sum(1 for f, x in lv if x["side"] == res(f))
+        rows.append({"r": r, "n": len(done), "h": h, "ex": ex, "cum": cum_h / cum_n, "ln": len(lv), "lh": lh})
+    if not rows:
+        return
+    # 棒グラフ（節ごとの的中率）＋ 50% の線 ＋ 通算の線
+    W, H, pad = 680, 220, 28
+    bw = (W - pad) / len(rows)
+    bars = "".join(f'<rect x="{pad + i * bw + 2:.1f}" y="{H - 20 - (x["h"] / x["n"]) * (H - 40):.1f}" width="{bw - 4:.1f}" height="{(x["h"] / x["n"]) * (H - 40):.1f}" rx="2" fill="{"var(--acc)" if x["h"] / x["n"] >= .5 else "#6B58C9"}"/>'
+                   f'<text x="{pad + i * bw + bw / 2:.1f}" y="{H - 6}" font-size="10" fill="#B9AEE6" text-anchor="middle">{x["r"]}</text>' for i, x in enumerate(rows))
+    line = " ".join(f'{pad + i * bw + bw / 2:.1f},{H - 20 - x["cum"] * (H - 40):.1f}' for i, x in enumerate(rows))
+    y50 = H - 20 - .5 * (H - 40)
+    svg = (f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="節ごとの勝敗の的中率">'
+           f'<line x1="{pad}" x2="{W}" y1="{y50:.1f}" y2="{y50:.1f}" stroke="#B9AEE6" stroke-dasharray="4 4" stroke-width="1"/>'
+           f'<text x="0" y="{y50 + 4:.1f}" font-size="10" fill="#B9AEE6">50%</text>{bars}'
+           f'<polyline points="{line}" fill="none" stroke="#fff" stroke-width="2"/></svg>')
+    tot_n = sum(x["n"] for x in rows)
+    tot_h = sum(x["h"] for x in rows)
+    tot_ex = sum(x["ex"] for x in rows)
+    ln = sum(x["ln"] for x in rows)
+    lh = sum(x["lh"] for x in rows)
+    def tr(x):
+        lv = f"{x['lh']}/{x['ln']}" if x["ln"] else "–"
+        return (f'<tr><td class="n">{x["r"]}</td><td class="n">{x["h"]}/{x["n"]}</td><td class="n">{pct(x["h"] / x["n"])}</td>'
+                f'<td class="n">{x["ex"]}</td><td class="n">{lv}</td></tr>')
+    trs = "".join(tr(x) for x in reversed(rows))
+    live = (f"サイト公開後に試合前に記録した予想は、これまで{ln}試合で{lh}試合的中（{pct(lh / ln)}）です。まだ試合数が少ないので、節ごとの当たり外れの影響を大きく受けます。" if ln else "")
+    body = f"""<main>
+<div class="about-hero"><h1>的中率の推移</h1><p>J1の全試合について、勝敗の予想が当たったかを節ごとに公開しています。外れた節も含めて、すべて載せています。</p></div>
+<section class="panel"><h2>今季の通算</h2><p style="font-size:14px;line-height:1.9;margin:0">第{rows[-1]["r"]}節までの{tot_n}試合で、勝敗の的中は{tot_h}試合（{pct(tot_h / tot_n)}）、スコアまでぴったりは{tot_ex}試合（{pct(tot_ex / tot_n)}）です。{live}</p></section>
+<section class="panel"><h2>節ごとの的中率</h2><p class="lead">棒＝その節の的中率（緑は50%以上） ・ 白い線＝通算 ・ 点線＝50%</p>{svg}</section>
+<section class="panel"><h2>節ごとの記録</h2><div class="article"><div class="tbl"><table><thead><tr><th>節</th><th>的中</th><th>率</th><th>ぴったり</th><th>試合前の記録</th></tr></thead><tbody>{trs}</tbody></table></div></div>
+<p class="sub" style="font-size:12px;margin-top:8px">「勝敗の的中」は、終わった試合を「その節の前までのデータだけ」で予想し直した数字です。結果を知ったうえで数字を動かしてはいません。「試合前に記録した予想」は、サイト公開後に試合前に保存した予想そのものの成績です。延期になった試合は、もとの節に入れています。</p></section>
+<section class="panel"><h2>関連ページ</h2><div class="li"><a href="column/how-it-works.html" style="color:var(--ink)">J1の勝敗予想はどう計算している？</a></div><div class="li"><a href="column/s-rank.html" style="color:var(--ink)">Sランク予想は本当に当たる？</a></div><div class="li"><a href="about.html" style="color:var(--ink)">予想の仕組み</a></div></section>
+</main>"""
+    page("accuracy.html", f"J1予想の的中率の推移（第{rows[-1]['r']}節まで{pct(tot_h / tot_n)}）｜{SITE}",
+         f"J1スコア予想ラボの勝敗予想の的中率を節ごとに公開。第{rows[-1]['r']}節まで{tot_n}試合で{pct(tot_h / tot_n)}、外れた節も含めてすべて載せています。", body, "")
+
 # ---------- 試合詳細 ----------
 def build_match(m):
     h, a = T[m["home"]], T[m["away"]]
@@ -386,6 +469,7 @@ def build_match(m):
 </section>
 <section class="panel"><h2>予想のまとめ</h2><p style="font-size:14px;line-height:1.9;margin:0">{e(lead)}</p></section>
 {hl_html}
+{related_columns((m["home"], m["away"]), m["id"])}
 <section class="panel"><h2>予想のポイント</h2>{pts}</section>
 <section class="panel"><h2>スコア別の確率</h2><p class="lead">期待得点 {e(h['short'])} <span class="n">{m['xg'][0]}</span> ・ {e(a['short'])} <span class="n">{m['xg'][1]}</span></p>{odds}</section>
 <section class="panel"><h2>予想の根拠</h2><p class="lead">タップで開閉 ・ 左＝{e(h['short'])} 右＝{e(a['short'])} ・ <a href="../about.html" style="color:var(--acc)">予想の仕組み ›</a></p>
@@ -507,6 +591,7 @@ def build_team(t):
 </section>
 {nx}
 <section class="panel"><h2>{e(t['short'])}の今季まとめ</h2><p style="font-size:14px;line-height:1.9;margin:0">{e(summ)}</p><p style="font-size:13px;margin:8px 0 0"><a href="../season.html" style="color:var(--acc)">全チームの優勝・降格の確率 ›</a></p></section>
+{related_columns((t["id"],))}
 <section class="panel"><h2>能力値</h2><p class="lead">リーグ平均＝50</p>{stats}</section>
 <section class="panel"><h2>節ごとの得点</h2><p class="lead">直近10試合</p><div class="bars">{bars}</div></section>
 <section class="panel"><h2>直近5試合</h2>{last5}</section>
@@ -672,17 +757,28 @@ TOTO_BACKTEST = {"rounds": 64, "plans": [(0, 1, 5.0), (1, 2, 5.4), (2, 4, 5.7), 
 TOTO_MARK = {"H": "1", "D": "0", "A": "2"}
 
 
-def toto_numbers():
-    """data/input/toto.txt（任意）：1行に「節 回号」。例「19 1690」。書いた節だけ回号を表示する。"""
+def toto_lots():
+    """data/input/toto.txt：1行に「節|くじの名前|回号|対象のJ1の試合ID…」。{節: [{name, no, ids}]}。"""
     f = ROOT / "data" / "input" / "toto.txt"
     out = {}
     if f.exists():
         for line in f.read_text(encoding="utf-8").splitlines():
-            p = line.split("#")[0].split()
-            if len(p) >= 2 and p[0].isdigit() and p[1].isdigit():
-                out[int(p[0])] = int(p[1])
+            if line.lstrip().startswith("#") or "|" not in line:
+                continue
+            p = [x.strip() for x in line.split("|")]
+            if len(p) >= 3 and p[0].isdigit() and p[2].isdigit():
+                out.setdefault(int(p[0]), []).append({"name": p[1], "no": int(p[2]), "ids": (p[3].split() if len(p) > 3 else [])})
     return out
 
+
+def toto_numbers():
+    """節ごとの見出し用の回号：J1の試合がいちばん多く入っているくじの「名前 第N回」。"""
+    out = {}
+    for r, lots in toto_lots().items():
+        best = max(lots, key=lambda x: len(x["ids"]))
+        if best["ids"]:
+            out[r] = f"{best['name']} 第{best['no']}回"
+    return out
 
 def weekend_only(ms):
     """totoの対象は土日の試合。いちばん試合が多い週の土・日の試合だけを残す。
@@ -715,7 +811,20 @@ def build_toto():
     rows = toto_plan(ms, 2)
     exp1 = sum(r["p"][r["pick"]] for r in rows)
     exp2 = exp1 + sum(r["p"][r["second"]] for r in rows if r["double"])
-    no = f"toto 第{nums[cur]}回 ・ " if cur in nums else ""
+    no = f"{nums[cur]} ・ " if cur in nums else ""
+    lots = toto_lots().get(cur, [])
+    in_lot = {}
+    for lt in lots:
+        for i_ in lt["ids"]:
+            in_lot.setdefault(i_, []).append(lt["name"])
+    def lot_line(lt):
+        if not lt["ids"]:
+            return f'<div class="li"><span>{e(lt["name"])} 第{lt["no"]}回</span><span class="sub">J1の試合は入っていません</span></div>'
+        ms_ = [m for m in D["matches"] if m["id"] in lt["ids"]]
+        return (f'<div style="padding:8px 0;border-top:1px solid var(--line,#44328A)"><b style="font-size:14px">{e(lt["name"])} 第{lt["no"]}回</b>'
+                f'<p class="sub" style="font-size:13px;margin:2px 0 0;line-height:1.7">{e("、".join(T[m["home"]]["short"] + "-" + T[m["away"]]["short"] for m in ms_))}</p></div>')
+    lots_html = (f'<section class="panel"><h2>今節のくじとJ1の試合</h2>{"".join(lot_line(x) for x in lots)}'
+                 f'<p class="sub" style="font-size:11px;margin:8px 0 0">スポーツくじ公式サイトのくじ情報をもとに載せています。購入前に公式サイトで確認してください。</p></section>') if lots else ""
     t3h = '<span class="t3 t3h"><span>1</span><span>0</span><span>2</span></span>'
     trs = ""
     for i, r in enumerate(rows, 1):
@@ -731,6 +840,9 @@ def build_toto():
             note = f'接戦：{TOTO_MARK[r["second"]]} も押さえたい'
         elif m["rank"] == "S":
             note = "Sランク：今節いちばん自信あり"
+        lot_names = [x for x in in_lot.get(m["id"], []) if "GOAL" not in x]
+        if lot_names:
+            note = ("／".join(lot_names) + "の対象") + (f"・{note}" if note else "")
         notehtml = f'<p class="note">{e(note)}</p>' if note else ""
         trs += (f'<div class="trow"><div class="l"><span class="no">{i}</span><a class="mt" href="match/{m["id"]}.html"><b>{e(h["short"])} <span class="sub" style="font-weight:400;font-size:12px">vs</span> {e(a["short"])}</b>'
                 f'<small>{dt(m["date"])}</small></a><span class="t3">{cells}</span></div>{notehtml}</div>')
@@ -754,7 +866,7 @@ def build_toto():
         if len(fx) < 5:
             continue
         hit = sum(("H" if x["hg"] > x["ag"] else "D" if x["hg"] == x["ag"] else "A") == log[x["id"]]["side"] for x in fx)
-        tag = f"toto 第{nums[r]}回" if r in nums else "toto"
+        tag = nums.get(r, "toto")
         hist += f'<div class="row"><span style="flex:1">第{r}節 <span class="sub" style="font-size:12px">（{tag}）</span></span><span><b class="n" style="color:var(--acc);font-size:16px">{hit}</b> <span class="sub">/ {len(fx)}試合</span></span></div>'
     if not hist:
         hist = '<p class="sub" style="font-size:13px;margin:0">答え合わせは第18節の結果から、ここに毎節たまっていきます。外れた節もそのまま載せます。</p>'
@@ -767,7 +879,8 @@ def build_toto():
 <div><small>過去{TOTO_BACKTEST['rounds']}回の検証</small><b>{bt[0]}<span>試合</span></b><small>1口の平均的中</small></div></div>
 <section class="panel"><div class="l" style="display:flex;gap:8px;font-size:11px;color:var(--sub);padding-bottom:6px"><span style="width:22px">No.</span><span style="flex:1">ホーム vs アウェイ</span>{t3h}</div>{trs}</section>
 <p class="tleg"><span><i style="background:var(--acc)"></i>おすすめ（いちばん確率が高い）</span><span><i style="border:1.5px solid var(--acc);box-sizing:border-box"></i>ダブルで足す候補</span></p>
-<p class="sub" style="font-size:12px;margin:8px 16px 0;line-height:1.7">今節の土日に行われるJ1の試合（totoの対象になる試合）を予想しています。実際の対象試合と並び順はtoto公式サイトで確認してください。J2・J3の試合はデータ対象外です。</p>
+<p class="sub" style="font-size:12px;margin:8px 16px 0;line-height:1.7">今節の土日に行われるJ1の試合を予想しています。どの試合がくじの対象になるかは回によって変わり、J1の試合が入らない回もあります。下の「今節のくじとJ1の試合」と公式サイトで確認してください。J2・J3の試合はデータ対象外です。</p>
+{lots_html}
 <section class="panel"><h2>買い方の例（J1の試合ぶん）</h2>{plans}<p class="sub" style="font-size:11px;margin:8px 0 0">J2・J3の試合の選び方で口数はさらに変わります。</p></section>
 <section class="panel"><h2>予想の決め方</h2>
 <p style="font-size:13px;margin:0">2025年・百年構想リーグ・今季のtoto対象{TOTO_BACKTEST['rounds']}回（J1 618試合）で、いろいろな選び方を試して一番当たった方法を使っています。</p>
@@ -777,7 +890,7 @@ def build_toto():
 <section class="panel"><h2>答え合わせ（toto対象のJ1試合）</h2>{hist}</section>
 <p class="sub" style="font-size:11px;margin:16px 16px 0;line-height:1.7">確率は統計モデルによる目安で、結果を保証するものではありません。toto は19歳未満の方は購入できません。くじは無理のない範囲でお楽しみください。当サイトは独立行政法人日本スポーツ振興センターとは関係ありません。</p>
 </main>"""
-    page("toto.html", f"toto予想 J1第{cur}節 1・0・2の確率とダブル候補｜{SITE}",
+    page("toto.html", f"toto予想 J1第{cur}節{f'（{nums[cur]}）' if cur in nums else ''} 1・0・2の確率とダブル候補｜{SITE}",
          f"{no}J1第{cur}節のtoto予想。対象のJ1全試合の1（ホーム勝ち）・0（引分）・2（アウェイ勝ち）の確率と、接戦のダブル候補。過去{TOTO_BACKTEST['rounds']}回の検証つき。", body, "toto")
 
 
@@ -804,6 +917,7 @@ def main():
     build_ranking()
     build_standings()
     build_about()
+    build_accuracy()
     build_season()
     build_results()
     build_toto()

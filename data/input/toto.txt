@@ -1,1 +1,7 @@
-# toto の回号（任意）。1行に「節 回号」。例: 19 1690
+# toto の回号（任意）。書いた節だけサイトに表示します。
+# 形式：節|くじの名前|回号|その回の対象になっているJ1の試合（試合IDを空白区切り。空なら「J1の試合なし」）
+# 確認元：スポーツくじ公式サイト（store.toto-dream.com）の各回のくじ情報
+# 例：20|mini toto-A組|1681|kyoto-okayama mito-fctokyo
+20|toto|1682|
+20|mini toto-A組|1681|kyoto-okayama mito-fctokyo nagoya-hiroshima nagasaki-urawa kawasaki-kashiwa
+20|totoGOAL3|1681|kyoto-okayama nagasaki-urawa kawasaki-kashiwa

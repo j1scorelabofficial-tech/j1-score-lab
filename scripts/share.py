@@ -140,9 +140,11 @@ def team_cell(tid, cls):
     return f"<div class='{cls}'>{name}{bar}</div>" if cls == "h" else f"<div class='{cls}'>{bar}{name}</div>"
 
 
-def yosou_html():
-    """一番自信のある試合を上に大きく出し、残りは予想した勝ち側のチーム名を明るくして並べる。"""
-    ms = D["matches"]
+def yosou_html(ms=None, heading=None, hero_label="今節の自信No.1"):
+    """一番自信のある試合を上に大きく出し、残りは予想した勝ち側のチーム名を明るくして並べる。
+    ms を渡すとその試合だけ（試合当日の投稿用）。並び順は predictions.json のまま（自信度の高い順）。"""
+    whole = ms is None
+    ms = D["matches"] if whole else ms
     first = min(m["date"] for m in ms)
     top, rest = ms[0], ms[1:]  # 延期分が混ざって11試合以上でも全部載せる
     side = max((top["p_home"], "H"), (top["p_draw"], "D"), (top["p_away"], "A"))[1]
@@ -150,7 +152,7 @@ def yosou_html():
         return f"<div class='bt {'win' if win else ''}'><i class='bar' style='background:{col(tid)}'></i>{e(T[tid]['short'])}</div>"
     ph, pd, pa = (round(top[k] * 100) for k in ("p_home", "p_draw", "p_away"))
     d = datetime.fromisoformat(top["date"])
-    hero = (f"<div class='hero'><div class='hl'><span class='rk {top['rank']}'>{top['rank']}</span><b>今節の自信No.1</b>"
+    hero = (f"<div class='hero'><div class='hl'><span class='rk {top['rank']}'>{top['rank']}</span><b>{hero_label}</b>"
             f"<span class='hv'>{day(top['date'])} {d:%H:%M}{' ・ ' + e(top['venue'].split('（')[0]) if top.get('venue') else ''}</span></div>"
             f"<div class='hr'><div class='hm'>{big(top['home'], side == 'H')}<div class='bs'>{top['score'][0]}–{top['score'][1]}</div>{big(top['away'], side == 'A')}</div>"
             f"<div class='pb'><i style='width:{ph}%' class='{'on' if side == 'H' else ''}'></i><i style='width:{pd}%' class='{'on' if side == 'D' else ''}'></i><i style='width:{pa}%' class='{'on' if side == 'A' else ''}'></i></div>"
@@ -165,9 +167,41 @@ def yosou_html():
     rows = "".join(row(m) for m in rest)
     if rows.count("<div class='row sm") != len(ms) - 1:  # 1試合も落とさない
         raise RuntimeError("予想画像に載っていない試合があります")
-    return page(f"<div class='top'><div><div class='brand'>J1スコア予想ラボ</div><h1>J1 第{D['round']}節 スコア予想</h1></div>"
-                f"<div class='meta'>{day(first)}〜<br>{count_label(ms, D['round'])}</div></div>{hero}<div class='rows'>{rows}</div>"
+    title = heading or f"J1 第{D['round']}節 スコア予想"
+    meta = f"{day(first)}〜<br>{count_label(ms, D['round'])}" if whole else f"この日の<br>{len(ms)}試合"
+    return page(f"<div class='top'><div><div class='brand'>J1スコア予想ラボ</div><h1>{e(title)}</h1></div>"
+                f"<div class='meta'>{meta}</div></div>{hero}<div class='rows'>{rows}</div>"
                 f"<div class='foot'><span>自信度の高い順 ・ 左がホーム ・ 明るい方が予想の勝ち</span><span>根拠データは <b>{e(BASE.split('//')[-1])}</b></span></div>")
+
+
+def match_days():
+    """今日以降で、試合のある日ごとの試合（自信度の高い順のまま）。日付は日本時間。"""
+    from datetime import timezone, timedelta
+    today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+    days = {}
+    for m in D["matches"]:
+        d = m["date"][:10]
+        if d >= today:
+            days.setdefault(d, []).append(m)
+    return sorted(days.items())
+
+
+def post_day(d, ms):
+    top = ms[0]
+    h, a = T[top["home"]]["short"], T[top["away"]]["short"]
+    s = pick(top).replace("<b>", "").replace("</b>", "")
+    lines = "".join(f"{T[m['home']]['short']} {m['score'][0]}-{m['score'][1]} {T[m['away']]['short']}\n" for m in ms[1:6])
+    more = f"ほか{len(ms) - 6}試合\n" if len(ms) > 6 else ""
+    body = (f"【今日のJ1 スコア予想】{day(ms[0]['date'])}\n"
+            f"自信No.1：{h} {top['score'][0]}-{top['score'][1]} {a}（{s}）\n" + (f"\nほかの試合の予想\n{lines}" if lines else "") + f"{more}"
+            f"確率と根拠はこちら\n{BASE}/")
+    text = with_tags(body, ["Jリーグ", "J1", "サッカー", "WINNER"], club_tags(*[t for m in ms for t in (m["home"], m["away"])]))
+    if xlen(text) > 280:  # 予想スコアの行を減らして必ず収める
+        body = (f"【今日のJ1 スコア予想】{day(ms[0]['date'])}\n"
+                f"自信No.1：{h} {top['score'][0]}-{top['score'][1]} {a}（{s}）\n"
+                f"この日の{len(ms)}試合の予想はこちら\n{BASE}/")
+        text = with_tags(body, ["Jリーグ", "J1", "サッカー", "WINNER"], club_tags(top["home"], top["away"]))
+    return text
 
 
 def kekka():
@@ -417,6 +451,12 @@ def main():
         print(f"og.png のコピーに失敗: {ex}")
     first = min(m["date"] for m in D["matches"])
     items.append((f"第{D['round']}節の予想", "yosou.png", post_yosou(), f"おすすめ：{day(first)}の前日か当日の朝に投稿"))
+    days = match_days()
+    if len(days) > 1:  # 2日以上に分かれている節だけ、日ごとの投稿を出す
+        for d, ms in days:
+            fn = f"day-{d}.png"
+            shoot(yosou_html(ms, f"J1 第{D['round']}節 {day(ms[0]['date'])}の試合", "この日の自信No.1"), OUT / fn)
+            items.append((f"{day(ms[0]['date'])}の試合（当日の朝に）", fn, post_day(d, ms), f"おすすめ：{day(ms[0]['date'])}の朝に投稿"))
     k = kekka()
     if k:
         shoot(kekka_html(*k), OUT / "kekka.png")
