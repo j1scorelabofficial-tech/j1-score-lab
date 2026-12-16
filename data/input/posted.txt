@@ -1,0 +1,14 @@
+# Xに投稿済みのもの（運営者ページのチェック欄に使います）
+# 1行に1つ「記号  # メモ」。記号は運営者ページの各投稿の右上に出ています
+# 例） yosou-20 = 第20節の予想 / kekka-19 = 第19節の答え合わせ / day-2026-12-19 = 12/19の試合 / column-s-rank = コラム
+yosou-18   # 第18節の予想
+kekka-18   # 第18節の答え合わせ
+yosou-19   # 第19節の予想
+kekka-19   # 第19節の答え合わせ
+yosou-20   # 第20節の予想（12/15・固定ポスト）
+column-how-it-works   # 予想の仕組み
+column-upsets         # 番狂わせベスト3
+column-toto-draw      # totoで引き分け
+column-s-rank         # Sランク（12/15）
+column-nagoya-hiroshima-r20   # 名古屋vs広島（12/15と12/16の2回）
+column-title-race     # 優勝争い（12/16）

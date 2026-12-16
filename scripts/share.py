@@ -181,7 +181,7 @@ def match_days():
     days = {}
     for m in D["matches"]:
         d = m["date"][:10]
-        if d >= today:
+        if d >= today and m.get("note") != "日程未定":  # 日程未定の試合は仮の日付なので、日ごとの投稿に入れない
             days.setdefault(d, []).append(m)
     return sorted(days.items())
 
@@ -409,20 +409,35 @@ def column_card_html(h):
     return page(body)
 
 
+def posted_keys():
+    """data/input/posted.txt に書いた「Xに投稿済み」の記号。"""
+    f = ROOT / "data" / "input" / "posted.txt"
+    if not f.exists():
+        return set()
+    return {ln.split("#", 1)[0].strip() for ln in f.read_text(encoding="utf-8").splitlines()} - {""}
+
+
 def share_page(items):
     blocks = ""
-    for i, (title, img, text, when) in enumerate(items):
+    done = posted_keys()
+    n_todo = sum(1 for it in items if it[2] and it[4] not in done)
+    for i, (title, img, text, when, key) in enumerate(items):
         if not text:
             blocks += f'<section class="panel" style="border:2px solid #ff5c5c"><h2>{e(title)}</h2><p class="lead">{e(when)}</p></section>'
             continue
         intent = "https://x.com/intent/post?text=" + urllib.parse.quote(text)
-        blocks += f"""<section class="panel"><h2>{e(title)}</h2><p class="lead">{e(when)}</p>
+        on = key in done
+        badge = (f'<label class="pchk{" on" if on else ""}" data-key="{e(key)}" data-fixed="{1 if on else 0}">'
+                 f'<input type="checkbox"{" checked disabled" if on else ""}> <span>{"投稿済み（Xで確認）" if on else "投稿した"}</span></label>')
+        blocks += f"""<section class="panel pitem{" done" if on else ""}" data-key="{e(key)}"><div class="phead"><h2>{e(title)}</h2>{badge}</div>
+<p class="lead">{e(when)} <small class="pkey">記号 {e(key)}</small></p>
+<div class="pbody">
 {f'''<img src="{img}?v={D['round']}-{datetime.now():%m%d%H%M}" alt="{e(title)}" style="width:100%;border-radius:10px;display:block">
 <p class="lead" style="margin-top:8px">① 画像を長押し →「"写真"に保存」</p>''' if img else '<p class="lead" style="margin-top:8px">① 画像は不要です（URLを入れると記事のカードが自動で付きます）</p>'}
 <textarea id="t{i}" readonly style="width:100%;height:150px;margin-top:4px;border-radius:10px;border:1px solid #5B45AD;background:#1D1240;color:#fff;padding:10px;font:inherit;font-size:13px">{e(text)}</textarea>
 <div style="display:flex;gap:10px;margin-top:8px"><button class="btn ghost" style="flex:1;margin:0" onclick="navigator.clipboard.writeText(document.getElementById('t{i}').value);this.textContent='コピーしました'">② 文をコピー</button>
 <a class="btn" style="flex:1;margin:0" href="{intent}">③ Xで投稿する</a></div>
-<p class="lead" style="margin-top:8px">{"③で開く画面には文が入っています。写真アイコンから①の画像を付けて投稿してください。" if img else "③で開く画面には文が入っています。そのまま投稿してください。"}</p></section>"""
+<p class="lead" style="margin-top:8px">{"③で開く画面には文が入っています。写真アイコンから①の画像を付けて投稿してください。" if img else "③で開く画面には文が入っています。そのまま投稿してください。"}</p></div></section>"""
     if not items:
         blocks = '<section class="panel"><p>まだ投稿できるものがありません。</p></section>'
     doc = f"""<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -435,7 +450,48 @@ def share_page(items):
 <a class="btn ghost" style="margin:8px 0 0" href="https://github.com/j1scorelabofficial-tech/j1-score-lab/edit/main/data/input/results.txt">結果を入力する（results.txt）</a>
 <a class="btn ghost" style="margin:8px 0 0" href="https://github.com/j1scorelabofficial-tech/j1-score-lab/actions/workflows/daily.yml">今すぐ更新する（Run workflow）</a>
 <a class="btn ghost" style="margin:8px 0 0" href="../index.html">サイトを見る</a></section>
-<div class="list-head"><div><h1>X投稿</h1></div></div>{blocks}</div></body></html>"""
+<div class="list-head"><div><h1>X投稿</h1></div></div>
+<p class="lead" id="psum" style="margin:0 4px 10px">まだ投稿していないもの：<b>{n_todo}件</b>。投稿したら右上の「投稿した」にチェック（このスマホに記録されます）。Claude がXを確認して「投稿済み」に確定させます。</p>
+<style>
+.phead{{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}}.phead h2{{margin:0}}
+.pchk{{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;border:1px solid #5B45AD;background:#1D1240;color:#fff;cursor:pointer;white-space:nowrap}}
+.pchk input{{width:18px;height:18px;accent-color:#C8F560;margin:0}}
+.pchk.on{{background:#C8F560;color:#1D1240;border-color:#C8F560}}
+.pkey{{opacity:.6;font-size:11px;margin-left:4px}}
+.pitem.done .pbody{{display:none}}.pitem.done{{opacity:.75}}
+.pitem.done .pshow{{display:inline-block}}.pshow{{display:none;margin-top:6px;font-size:13px;color:var(--acc);background:none;border:0;padding:0;text-decoration:underline}}
+</style>{blocks}
+<script>
+(function(){{
+  var K="j1lab-posted", s={{}};
+  try{{ s=JSON.parse(localStorage.getItem(K)||"{{}}")||{{}}; }}catch(e){{}}
+  function save(){{ try{{ localStorage.setItem(K, JSON.stringify(s)); }}catch(e){{}} }}
+  function paint(){{
+    var todo=0;
+    document.querySelectorAll(".pitem").forEach(function(sec){{
+      var lab=sec.querySelector(".pchk"), fixed=lab.getAttribute("data-fixed")==="1", k=lab.getAttribute("data-key");
+      var on=fixed||!!s[k];
+      sec.classList.toggle("done",on); lab.classList.toggle("on",on);
+      lab.querySelector("input").checked=on;
+      if(!fixed) lab.querySelector("span").textContent=on?"投稿した ✓":"投稿した";
+      if(!on) todo++;
+      if(!sec.querySelector(".pshow")){{
+        var b=document.createElement("button"); b.className="pshow"; b.type="button"; b.textContent="中身を表示";
+        b.onclick=function(){{ var pb=sec.querySelector(".pbody"); pb.style.display=pb.style.display==="block"?"":"block"; }};
+        sec.querySelector(".lead").after(b);
+      }}
+    }});
+    var el=document.querySelector("#psum b"); if(el) el.textContent=todo+"件";
+  }}
+  document.querySelectorAll(".pchk").forEach(function(lab){{
+    if(lab.getAttribute("data-fixed")==="1") return;
+    lab.querySelector("input").addEventListener("change",function(ev){{
+      var k=lab.getAttribute("data-key"); if(ev.target.checked) s[k]=Date.now(); else delete s[k]; save(); paint();
+    }});
+  }});
+  paint();
+}})();
+</script></div></body></html>"""
     (OUT / "index.html").write_text(doc, encoding="utf-8")
 
 
@@ -450,22 +506,22 @@ def main():
     except Exception as ex:
         print(f"og.png のコピーに失敗: {ex}")
     first = min(m["date"] for m in D["matches"])
-    items.append((f"第{D['round']}節の予想", "yosou.png", post_yosou(), f"おすすめ：{day(first)}の前日か当日の朝に投稿"))
+    items.append((f"第{D['round']}節の予想", "yosou.png", post_yosou(), f"おすすめ：{day(first)}の前日か当日の朝に投稿", f"yosou-{D['round']}"))
     days = match_days()
     if len(days) > 1:  # 2日以上に分かれている節だけ、日ごとの投稿を出す
         for d, ms in days:
             fn = f"day-{d}.png"
             shoot(yosou_html(ms, f"J1 第{D['round']}節 {day(ms[0]['date'])}の試合", "この日の自信No.1"), OUT / fn)
-            items.append((f"{day(ms[0]['date'])}の試合（当日の朝に）", fn, post_day(d, ms), f"おすすめ：{day(ms[0]['date'])}の朝に投稿"))
+            items.append((f"{day(ms[0]['date'])}の試合（当日の朝に）", fn, post_day(d, ms), f"おすすめ：{day(ms[0]['date'])}の朝に投稿", f"day-{d}"))
     k = kekka()
     if k:
         shoot(kekka_html(*k), OUT / "kekka.png")
         try:
-            items.append((f"第{k[0]}節の答え合わせ", "kekka.png", post_kekka(*k), "おすすめ：結果を入力した翌朝に投稿"))
+            items.append((f"第{k[0]}節の答え合わせ", "kekka.png", post_kekka(*k), "おすすめ：結果を入力した翌朝に投稿", f"kekka-{k[0]}"))
         except RuntimeError as ex:  # 自己チェックNG：投稿ボタンを出さず、はっきり止める
             print(ex)
             items.append((f"⚠ 第{k[0]}節の答え合わせ（まだ投稿しないで）", "", "",
-                          "自動チェックで投稿文におかしな点が見つかりました。Claude に「答え合わせのチェックNG」と伝えてください。"))
+                          "自動チェックで投稿文におかしな点が見つかりました。Claude に「答え合わせのチェックNG」と伝えてください。", ""))
     import columns as _cols
     imgdir = DIST / "column" / "img"
     imgdir.mkdir(parents=True, exist_ok=True)
@@ -476,7 +532,7 @@ def main():
             print(f"コラム画像を作れませんでした {a['slug']}: {ex}")
     for h, text in latest_columns():
         img = f"../column/img/{h['slug']}.png" if (imgdir / f"{h['slug']}.png").exists() else ""
-        items.append((f"コラム「{h['title'][:24]}…」", img, text, f"公開日 {h['date']}。1日1本ずつ投稿するのがおすすめ"))
+        items.append((f"コラム「{h['title'][:24]}…」", img, text, f"公開日 {h['date']}。1日1本ずつ投稿するのがおすすめ", f"column-{h['slug']}"))
     share_page(items)
     print(f"share: {', '.join(i[0] for i in items)}")
 

@@ -267,7 +267,7 @@ def simulate(model, teams, fixtures, st, inj_count, n=10000, relegation=3, top=3
 def results_by_round(fixtures):
     rounds = {}
     for f in fixtures:
-        rounds.setdefault(f["round"], []).append({"id": f["id"], "date": f["date"], "home": f["home_id"], "away": f["away_id"], "venue": f.get("venue", ""),
+        rounds.setdefault(f["round"], []).append({"id": f["id"], "date": f["date"], "home": f["home_id"], "away": f["away_id"], "venue": f.get("venue", ""), "note": f.get("note", ""),
                                                   "hg": f["home_goals"], "ag": f["away_goals"], "status": f["status"]})
     for v in rounds.values():
         v.sort(key=lambda x: x["date"])
@@ -299,7 +299,7 @@ def update_log(matches, fixtures):
             # 試合後もページを残すため、試合前の予想をまるごと保存しておく（試合が始まったら上書きしない）
             arc = ROOT / "data" / "archive"
             arc.mkdir(parents=True, exist_ok=True)
-            keep = {k: m[k] for k in ("id", "round", "date", "home", "away", "venue", "p_home", "p_draw", "p_away", "score", "xg", "top_scores", "points", "rank") if k in m}
+            keep = {k: m[k] for k in ("id", "round", "date", "home", "away", "venue", "note", "p_home", "p_draw", "p_away", "score", "xg", "top_scores", "points", "rank") if k in m}
             keep["made_at"] = datetime.now().isoformat(timespec="minutes")
             (arc / f"{m['id']}.json").write_text(json.dumps(keep, ensure_ascii=False, indent=1), encoding="utf-8")
     hits = exact = n = 0
@@ -338,7 +338,7 @@ def main():
         p = predict(model, f["home_id"], f["away_id"], inj_count[f["home_id"]], inj_count[f["away_id"]])
         h2h = [g for g in fixtures if g["status"] == "FT" and {g["home_id"], g["away_id"]} == {f["home_id"], f["away_id"]}]
         matches.append({
-            "id": f["id"], "round": f["round"], "date": f["date"], "home": f["home_id"], "away": f["away_id"], "venue": f.get("venue", ""),
+            "id": f["id"], "round": f["round"], "date": f["date"], "home": f["home_id"], "away": f["away_id"], "venue": f.get("venue", ""), "note": f.get("note", ""),
             "p_home": round(p["p_home"], 3), "p_draw": round(p["p_draw"], 3), "p_away": round(p["p_away"], 3),
             "score": p["score"], "xg": [p["xg_home"], p["xg_away"]], "calc": p["calc"], "grid": p["grid"],
             "top_scores": [{"s": f"{i}–{j}", "p": round(q, 3), "side": "H" if i > j else "D" if i == j else "A"} for i, j, q in p["top_scores"]],

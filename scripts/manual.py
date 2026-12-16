@@ -84,7 +84,7 @@ def main():
                 continue
             tm = (r.get("時刻") or "").strip() or "00:00"  # 00:00 は「時刻未定」の印
             fx = {"id": f"{h}-{a}", "round": int(r["節"]), "date": f"{r['日付'].strip()}T{tm}:00+09:00",
-                  "home_id": h, "away_id": a, "venue": (r.get("会場") or "").strip(),
+                  "home_id": h, "away_id": a, "venue": (r.get("会場") or "").strip(), "note": (r.get("備考") or "").strip(),
                   "status": "NS", "home_goals": None, "away_goals": None}
             fixtures.append(fx)
             by_pair[(h, a)] = fx
