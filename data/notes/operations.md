@@ -20,6 +20,7 @@ https://data.j-league.or.jp/SFMS01/search?competition_years=2026&competition_fra
 
 - 公開前に「運営者のひとこと」を必ず入れる（無いと運営者ページに赤い警告が出る）。質問 → 回答を data/notes/opinions.md に保存 → 原稿へ。
 - ChatGPT に送る原稿・報告は、返信の中にコピーできるコードブロックで出す（ファイルにしない）。
+- 返信の最後に毎回「ChatGPTに送る内容：あり／なし」をはっきり書く。
 - X投稿用の画像は「見出し → 数字の意味 → 数字」の形（card_title / card_label / card_num）。
 
 ## Xの方針（2026-12-17 決定）
