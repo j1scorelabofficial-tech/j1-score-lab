@@ -12,3 +12,4 @@ column-toto-draw      # totoで引き分け
 column-s-rank         # Sランク（12/15）
 column-nagoya-hiroshima-r20   # 名古屋vs広島（12/15と12/16の2回）
 column-title-race     # 優勝争い（12/16）
+column-r20-preview    # 第20節の見どころ（12/17）
