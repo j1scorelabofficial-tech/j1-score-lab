@@ -22,6 +22,7 @@ https://data.j-league.or.jp/SFMS01/search?competition_years=2026&competition_fra
 - ChatGPT に送る原稿・報告は、返信の中にコピーできるコードブロックで出す（ファイルにしない）。
 - 返信の最後に毎回「ChatGPTに送る内容：あり／なし」をはっきり書く。
 - X投稿用の画像は「見出し → 数字の意味 → 数字」の形（card_title / card_label / card_num）。
+- 公開前に「本文の数字」「サイト上の数字」「予想の仕組みの説明」が一致しているかを確認する（2026-12-19 決定。全ページ点検の結果は data/notes/research/audit.md）。
 
 ## Xの方針（2026-12-17 決定）
 
