@@ -3,7 +3,7 @@ description: 17年ぶりにJ1へ戻ったジェフユナイテッド千葉は、
 date: 2026-12-19
 tag: チーム分析
 slug: chiba-erison
-x_tags: ジェフユナイテッド千葉 エリソン J1 データ分析
+x_tags: ジェフユナイテッド千葉 エリソン データ分析
 card_title: J1千葉は11月から別のチーム？
 card_num: 6勝
 card_label: 11月以降の8試合での千葉の勝利数（10月までは12試合で1勝）
