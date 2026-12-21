@@ -6,6 +6,15 @@ on:
   schedule:
     - cron: "0 21 * * *"   # UTC 21:00 = 日本時間 6:00
   workflow_dispatch: {}     # GitHub の画面から手動でも実行できる
+  push:                     # 結果ファイル・コラムを保存したら、その場で更新する
+    branches: [main]
+    paths:
+      - "data/input/**"
+      - "data/columns/**"
+
+concurrency:                # 更新が重なったら順番に1つずつ実行する
+  group: daily-update
+  cancel-in-progress: false
 
 permissions:
   contents: write
