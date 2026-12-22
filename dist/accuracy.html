@@ -30,10 +30,10 @@
 <body>
 <div class="wrap">
 <header class="hdr">
-<a class="hdr-back" href="index.html" onclick="if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return false}" aria-label="前のページに戻る">‹</a><a class="logo" href="index.html"><svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5" fill="#3B2A8C"/><path d="M6 15l4-8 3 5 3-3" stroke="#C6FF3D" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>J1スコア予想ラボ</a>
-<span class="round">J1 第21節<small>12/23 6:24 更新</small></span>
+<a class="hdr-back" href="./" onclick="if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return false}" aria-label="前のページに戻る">‹</a><a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5" fill="#3B2A8C"/><path d="M6 15l4-8 3 5 3-3" stroke="#C6FF3D" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>J1スコア予想ラボ</a>
+<span class="round">J1 第21節<small>12/23 7:50 更新</small></span>
 </header>
-<div class="nav-wrap"><nav class="nav" aria-label="メインメニュー"><a href="index.html">今節の予想</a><a href="toto.html">toto予想</a><a href="standings.html">順位表</a><a href="season.html">順位予想</a><a href="results.html">日程・結果</a><a href="ranking.html">データランキング</a><a href="column/index.html">コラム</a></nav><span class="nav-more" aria-hidden="true">›</span></div>
+<div class="nav-wrap"><nav class="nav" aria-label="メインメニュー"><a href="./">今節の予想</a><a href="toto">toto予想</a><a href="standings">順位表</a><a href="season">順位予想</a><a href="results">日程・結果</a><a href="ranking">データランキング</a><a href="column/">コラム</a></nav><span class="nav-more" aria-hidden="true">›</span></div>
 <script>(function(){var n=document.querySelector('.nav');if(!n)return;var a=n.querySelector('[aria-current]');if(a){n.scrollLeft=(a.getBoundingClientRect().left-n.getBoundingClientRect().left)-(n.clientWidth-a.offsetWidth)/2;}function f(){n.classList.toggle('at-end',n.scrollLeft+n.clientWidth>=n.scrollWidth-4);}n.addEventListener('scroll',f,{passive:true});f();})();</script>
 
 <main>
@@ -48,17 +48,17 @@
 <section class="panel"><h2>集計方法と注意事項</h2><ul class="mth">
 <li>的中は「勝ち・引き分け・負け」の結果が予想と同じだった試合です。リーグ戦の試合結果で判定しています。</li>
 <li>今季のモデルは、どの試合もホーム勝ちかアウェイ勝ちを予想していて、<b>引き分けを予想した試合はありません</b>。予想の内訳は、ホーム勝ち123試合・アウェイ勝ち76試合です。</li>
-<li>実際に引き分けた52試合は、すべて不的中として数えています。引き分けを狙っても当たりが増えなかったことは<a href="column/toto-draw.html">totoのコラム</a>で検証しています。</li>
+<li>実際に引き分けた52試合は、すべて不的中として数えています。引き分けを狙っても当たりが増えなかったことは<a href="column/toto-draw">totoのコラム</a>で検証しています。</li>
 <li>過去の検証は、終わった試合をその節の前までのデータだけで予想し直したもので、結果を見て数字を動かしてはいません。公開後に記録した予想は、あとから計算し直しても勝敗の予想がすべて同じでした。</li>
 <li>延期になった試合は、もとの節に入れて集計します。未消化の試合は、終わった後の更新で自動的に集計に入ります。</li>
 <li>予想は統計モデルによる確率で、結果を保証するものではありません。</li></ul></section>
-<section class="panel"><h2>関連ページ</h2><div class="li"><a href="about.html" style="color:var(--ink)">予想の仕組み</a></div><div class="li"><a href="column/how-it-works.html" style="color:var(--ink)">J1の勝敗予想はどう計算している？</a></div><div class="li"><a href="column/s-rank.html" style="color:var(--ink)">Sランク予想は本当に当たる？</a></div></section>
+<section class="panel"><h2>関連ページ</h2><div class="li"><a href="about" style="color:var(--ink)">予想の仕組み</a></div><div class="li"><a href="column/how-it-works" style="color:var(--ink)">J1の勝敗予想はどう計算している？</a></div><div class="li"><a href="column/s-rank" style="color:var(--ink)">Sランク予想は本当に当たる？</a></div></section>
 </main>
-<div style="padding:20px 16px 0;display:flex;gap:10px"><a class="btn ghost" href="index.html" onclick="if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return false}" style="flex:1;margin:0">‹ 前のページへ</a><a class="btn ghost" href="index.html" style="flex:1;margin:0">トップへ</a></div>
+<div style="padding:20px 16px 0;display:flex;gap:10px"><a class="btn ghost" href="./" onclick="if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return false}" style="flex:1;margin:0">‹ 前のページへ</a><a class="btn ghost" href="./" style="flex:1;margin:0">トップへ</a></div>
 <footer class="foot">
-<p>データは毎朝6時に自動更新 ・ 最終更新 12/23（水） 6:24</p>
-<p>予想は統計モデルによる確率で、結果を保証するものではありません。<a href="about.html">予想の仕組み</a></p>
-<p class="foot-links"><a href="accuracy.html">的中率の推移</a><a href="operator.html">運営者情報</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a></p>
+<p>データは毎朝6時に自動更新 ・ 最終更新 12/23（水） 7:50</p>
+<p>予想は統計モデルによる確率で、結果を保証するものではありません。<a href="about">予想の仕組み</a></p>
+<p class="foot-links"><a href="accuracy">的中率の推移</a><a href="operator">運営者情報</a><a href="privacy">プライバシーポリシー</a><a href="contact">お問い合わせ</a></p>
 <p>© J1スコア予想ラボ</p>
 </footer>
 </div>
