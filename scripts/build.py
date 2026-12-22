@@ -85,6 +85,21 @@ def clean_url(path):
     return path[:-5] if path.endswith(".html") else path
 
 
+def clean_links():
+    """サイト内リンクの .html を外す（転送をはさまず正式なURLへ直接つなぐ）。書き出しの最後に1回だけ行う。"""
+    def fix(m):
+        p, sep, anchor = m.group(1).partition("#")
+        return f'href="{clean_url(p) or "./"}{sep}{anchor}"'
+    n = 0
+    for f in DIST.rglob("*.html"):
+        doc = f.read_text(encoding="utf-8")
+        new, k = re.subn(r'href="((?!https?:)[^":?]*\.html(?:#[^"]*)?)"', fix, doc)
+        if k:
+            f.write_text(new, encoding="utf-8")
+            n += k
+    print(f"clean links: {n}")
+
+
 def breadcrumb(path, title):
     """検索結果に「ホーム › 順位表 › チーム名」のような道筋を出すための構造化データ。"""
     if path == "index.html":
@@ -1045,6 +1060,7 @@ def main():
             print("前回の運営者ページ・画像を戻しました")
         except Exception as ex2:
             print(f"前回の版を戻せませんでした: {ex2}")
+    clean_links()
 
 
 if __name__ == "__main__":
