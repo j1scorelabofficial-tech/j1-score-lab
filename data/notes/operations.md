@@ -51,4 +51,5 @@ https://data.j-league.or.jp/SFMS01/search?competition_years=2026&competition_fra
 - 2026-12-23 朝：サイト内リンク2,138か所を .html なしの正式URLに統一（scripts/build.py の clean_links）。canonical・サイトマップ・予想計算・UIは変更なし。戻すときはこのコミットを1つ戻す。
 - 2026-12-23 12時（予定）：コラム「前半戦の予想成績まとめ」公開。上とは別の施策。
 - 施策前の基準（Search Console 3か月、12/23確認）：登録19・未登録11（12/18時点）、fc東京 優勝確率 15表示/1クリック、season 34/1、title-race 46/2、トップ 44/7。
+- 011（title-race-r20）を公開するときは、006（title-race）の冒頭に最新版への案内リンクを足す。
 - 次の順番：優勝確率の最新版コラム → FC東京の前半戦まとめ → 反応を見て広島・町田・名古屋。順位予想ページのtitle変更は別に検討。シミュレーターは保留。
