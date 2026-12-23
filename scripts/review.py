@@ -30,10 +30,10 @@ def review_lines(m, x, T, raw):
     act = "H" if hg > ag else "D" if hg == ag else "A"
     diff = []
     if act == side:
-        diff.append(f"試合前にいちばん可能性が高いと見ていた「{lab[act]}」（{_pc(p[act])}）になりました。")
+        diff.append(f"実際の結果は{lab[act]}で、試合前に最も可能性が高いと予想していた結果（{_pc(p[act])}）でした。")
     else:
-        diff.append(f"いちばん高く見ていたのは「{lab[side]}」（{_pc(p[side])}）でした。実際の「{lab[act]}」は{_pc(p[act])}でした。")
-    diff.append(f"期待得点は{nm[h]}{m['xg'][0]:.2f}、{nm[a]}{m['xg'][1]:.2f}。実際の得点は{nm[h]}{hg}、{nm[a]}{ag}でした。")
+        diff.append(f"試合前に最も可能性が高いと予想していたのは「{lab[side]}」（{_pc(p[side])}）でした。実際の結果は{lab[act]}で、試合前の{lab[act]}の予想確率は{_pc(p[act])}でした。")
+    diff.append(f"当サイトの予想上の期待得点は、{nm[h]}{m['xg'][0]:.2f}、{nm[a]}{m['xg'][1]:.2f}でした。実際の得点は{nm[h]}{hg}、{nm[a]}{ag}でした。")
     s = next(((i, t["p"]) for i, t in enumerate(m["top_scores"], 1) if t["s"] == f"{hg}–{ag}"), None)
     diff.append(f"{hg}–{ag}は、試合前の確率が{s[0]}番目に高いスコア（{_pc(s[1])}）でした。" if s and s[0] > 1 else
                 f"{hg}–{ag}は、試合前にいちばん確率が高かったスコア（{_pc(s[1])}）でした。" if s else
@@ -49,13 +49,13 @@ def review_lines(m, x, T, raw):
         if len(last) == 5:
             c = sum(r["ga"] for r in last)
             if ga >= 3 and ga >= c:
-                rec.append(f"{nm[tid]}は試合前の5試合で合計{c}失点でしたが、この1試合で{ga}失点しました。")
+                rec.append(f"{nm[tid]}は試合前のリーグ戦5試合で合計{c}失点でしたが、この1試合で{ga}失点しました。")
         if before and gf >= 4:
             mx = max(r["gf"] for r in before)
             if gf > mx:
-                rec.append(f"{nm[tid]}の{gf}得点は、この時点で今季の1試合最多でした。")
+                rec.append(f"{nm[tid]}の{gf}得点は、この時点で{nm[tid]}の今季リーグ戦の1試合最多得点でした。")
             elif gf == mx:
-                rec.append(f"{nm[tid]}の{gf}得点は、この時点で今季の1試合最多に並ぶ数字でした。")
+                rec.append(f"{nm[tid]}の{gf}得点は、この時点で{nm[tid]}の今季リーグ戦の1試合最多得点に並ぶ数字でした。")
         if gf == 0 and sum(1 for r in before if r["gf"] == 0) == 0:
-            rec.append(f"{nm[tid]}が無得点で終わったのは、今季初めてでした。")
+            rec.append(f"{nm[tid]}が無得点で終わったのは、今季のリーグ戦で初めてでした。")
     return diff, rec

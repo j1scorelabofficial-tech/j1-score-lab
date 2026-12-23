@@ -632,7 +632,7 @@ def review_blocks(m, x):
     b, a_ = rv["before"], rv["after"]
     out = f'<section class="panel"><h2>予想と結果の差</h2>{ul(diff)}</section>'
     if rec:
-        out += f'<section class="panel"><h2>この試合で動いた記録</h2><p class="lead">今季のJ1の結果から数えています</p>{ul(rec)}</section>'
+        out += f'<section class="panel"><h2>この試合で動いた記録</h2><p class="lead">今季のJ1リーグ戦だけの集計です（カップ戦などは含みません）</p>{ul(rec)}</section>'
     rows = ""
     for t in (m["home"], m["away"]):
         p, q = b[t], a_[t]
@@ -642,8 +642,8 @@ def review_blocks(m, x):
                 cells.append((lab, pct(p[k]), pct(q[k])))
         rows += f'<h3 style="font-size:14px;margin:12px 0 2px">{e(T[t]["name"])}</h3>' + "".join(
             f'<div class="li"><span>{lab}</span><span>{f'<span class="n">{u}</span> → <b class="n">{v}</b>' if u != v else f'<b class="n">{v}</b>（変わらず）'}</span></div>' for lab, u, v in cells)
-    out += (f'<section class="panel"><h2>順位と確率の変化</h2><p class="lead">{at(b["at"])} → {at(a_["at"])} にサイトで計算した数字</p>{rows}'
-            f'<p class="sub" style="font-size:12px;line-height:1.7;margin:10px 0 0">この間に終わった他の{rv["other_games"]}試合の結果も含む変化です。この試合だけの影響ではありません。</p></section>')
+    out += (f'<section class="panel"><h2>試合前後の順位・確率</h2><p class="lead">{at(b["at"])} → {at(a_["at"])} にサイトで計算した数字</p>{rows}'
+            f'<p class="sub" style="font-size:12px;line-height:1.7;margin:10px 0 0">この間にサイトへ反映した、他の{rv["other_games"]}試合の結果も含む変化です。この試合だけの影響ではありません。</p></section>')
     hl = (f'<section class="panel"><h2>試合前の見どころ</h2><p class="lead">{at(b["at"])}時点の内容を、そのまま残しています</p>{ul(rv["highlights"])}</section>') if rv["highlights"] else ""
     return out, hl, f'<p class="lead">{at(b["at"])}時点の予想です。試合後に書き換えていません</p>'
 
