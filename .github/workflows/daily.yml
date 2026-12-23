@@ -24,6 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main             # 順番待ちの間に進んだ分も含め、必ず最新の状態から始める
       - name: 初回セットアップ（zip があれば展開）
         run: |
           if [ -f j1-score-lab.zip ]; then
