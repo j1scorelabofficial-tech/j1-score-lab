@@ -100,6 +100,20 @@ def clean_links():
     print(f"clean links: {n}")
 
 
+def build_404():
+    """存在しないURL用のページ。どの階層のURLでも崩れないよう、リンクとCSSは「/」から始まる絶対パスにする。サイトマップには載せない。"""
+    page("404.html", f"ページが見つかりません｜{SITE}", "お探しのページは見つかりませんでした。",
+         """<div class="about-hero"><h1>ページが見つかりません</h1><p>URLが間違っているか、ページが移動・削除された可能性があります。お手数ですが、下のリンクからお探しください。</p></div>
+<section class="panel"><a class="btn" style="margin-top:0" href="index.html">今節のスコア予想（トップページ）<span aria-hidden="true">→</span></a>
+<a class="btn ghost" href="season.html">順位予想（優勝・降格の確率）</a></section>""")
+    f = DIST / "404.html"
+    doc = f.read_text(encoding="utf-8")
+    doc = re.sub(r'<link rel="canonical"[^>]*>', '<meta name="robots" content="noindex">', doc)
+    doc = re.sub(r'<meta property="og:url"[^>]*>\n|<script type="application/ld\+json">.*?</script>\n?', "", doc)
+    doc = re.sub(r'(href|src)="(?!https?:|/|#|mailto:|data:)([^"]*)"', lambda m: f'{m.group(1)}="/{clean_url(m.group(2))}"', doc)
+    f.write_text(doc, encoding="utf-8")
+
+
 def breadcrumb(path, title):
     """検索結果に「ホーム › 順位表 › チーム名」のような道筋を出すための構造化データ。"""
     if path == "index.html":
@@ -1061,6 +1075,7 @@ def main():
         except Exception as ex2:
             print(f"前回の版を戻せませんでした: {ex2}")
     clean_links()
+    build_404()
 
 
 if __name__ == "__main__":
