@@ -1,0 +1,46 @@
+import sys,csv,json,math,random
+sys.dont_write_bytecode=True
+sys.path.insert(0,'/home/claude/j1-score-lab/scripts'); import model as M
+from collections import defaultdict
+from datetime import datetime
+src=open('/home/claude/research/backtest.py').read()
+g={}; exec(src[:src.index('res={}')].replace("f['round']<=19","f['round']<=20").replace('第19節','第20節'),g); seasons=g['seasons']
+def fit_adj(fx,r,S):
+    days=[f['date'] for f in fx if f['round']==r]; now=datetime.fromisoformat(min(days))
+    pl=[f for f in fx if f['status']=='FT' and datetime.fromisoformat(f['date'])<now]+M.HISTORY
+    if not pl: return None
+    W=[0.5**((now-datetime.fromisoformat(f['date'])).days/7/60)*(f['w'] if f.get('prev') else 1) for f in pl]; tw=sum(W)
+    ah=sum(w*f['home_goals'] for w,f in zip(W,pl))/tw; aa=sum(w*f['away_goals'] for w,f in zip(W,pl))/tw; av=(ah+aa)/2
+    A=defaultdict(lambda:1.0);D=defaultdict(lambda:1.0)
+    for _ in range(15):
+        n=defaultdict(float);d=defaultdict(float);n2=defaultdict(float);d2=defaultdict(float)
+        for w,f in zip(W,pl):
+            h,a=f['home_id'],f['away_id']
+            n[h]+=w*f['home_goals'];d[h]+=w*ah*D[a];n[a]+=w*f['away_goals'];d[a]+=w*aa*D[h]
+            n2[a]+=w*f['home_goals'];d2[a]+=w*ah*A[h];n2[h]+=w*f['away_goals'];d2[h]+=w*aa*A[a]
+        A=defaultdict(lambda:1.0,{t:(n[t]+S*av)/(d[t]+S*av) for t in n}); D=defaultdict(lambda:1.0,{t:(n2[t]+S*av)/(d2[t]+S*av) for t in n2})
+    return {'avg_h':ah,'avg_a':aa,'teams':{t:{'att_h':A[t],'att_a':A[t],'def_h':D[t],'def_a':D[t]} for t in A}}
+allr=[];cal=defaultdict(lambda:[0,0,0.0]); models={'now':lambda fx,r:M.fit(fx,r),'adj9':lambda fx,r:fit_adj(fx,r,9),'adj15':lambda fx,r:fit_adj(fx,r,15)}
+rows=defaultdict(list); base=[]
+for name,(fx,hist) in seasons.items():
+    M.HISTORY=hist; seen=[0.43*50,0.26*50,0.31*50]
+    for f in hist: seen['HDA'.index('H' if f['home_goals']>f['away_goals'] else 'D' if f['home_goals']==f['away_goals'] else 'A')]+=1
+    for r in sorted({f['round'] for f in fx}):
+        gm=[f for f in fx if f['round']==r]; ms={k:v(fx,r) for k,v in models.items()}
+        if not ms['now']: continue
+        acts=[]
+        for f in gm:
+            act='H' if f['home_goals']>f['away_goals'] else 'D' if f['home_goals']==f['away_goals'] else 'A'; acts.append(act)
+            for k,m in ms.items():
+                p=M.predict(m,f['home_id'],f['away_id']); pv={'H':p['p_home'],'D':p['p_draw'],'A':p['p_away']}
+                rows[k].append((name,-math.log(pv[act]),p['side']==act,sum((pv[x]-(x==act))**2 for x in 'HDA')))
+                if k=='now' and name!='2024': c=max(pv.values()); b=min(int(c*10),7); cal[b][0]+=p['side']==act;cal[b][1]+=1;cal[b][2]+=c
+            t=sum(seen); base.append((name,-math.log(seen['HDA'.index(act)]/t),act=='H',0))
+        for a in acts: seen['HDA'.index(a)]+=1
+rows['base']=base
+for k,v in rows.items():
+    print(k,{s:(len(x),round(sum(a[1] for a in x)/len(x),4),round(100*sum(a[2] for a in x)/len(x),1)) for s in seasons for x in [[a for a in v if a[0]==s]]},'ALL',len(v),round(sum(a[1] for a in v)/len(v),4),sum(a[2] for a in v))
+for k in('base','adj9','adj15'):
+    d=[a[1]-b[1] for a,b in zip(rows[k],rows['now']) if a[0]!='2024']; n=len(d); R=random.Random(1)
+    bs=sorted(sum(R.choices(d,k=n))/n for _ in range(4000)); print(k,'- now (2024除く)',n,round(sum(d)/n,4),'95%',round(bs[100],4),round(bs[3900],4))
+print('calib(2024除く)',{f'{b*10}%台':(v[0],v[1],f'的中{v[0]/v[1]:.1%} 平均予想{v[2]/v[1]:.1%}') for b,v in sorted(cal.items())})
