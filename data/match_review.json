@@ -1,0 +1,168 @@
+{
+ "kyoto-okayama": {
+  "highlights": [
+   "岡山は今季、6試合負けなしが続いています。",
+   "岡山は直近5試合の失点が2だけ（うち3試合は無失点）。",
+   "直近の対戦は京都が2連勝しています（2024年以降）。",
+   "2024年以降の5試合は、一度も引き分けがありません。"
+  ],
+  "before": {
+   "at": "2026-12-19T08:26",
+   "kyoto": {
+    "rank": 12,
+    "pts": 22,
+    "p_title": 0.0002,
+    "p_releg": 0.0676
+   },
+   "okayama": {
+    "rank": 9,
+    "pts": 26,
+    "p_title": 0.0002,
+    "p_releg": 0.0249
+   }
+  },
+  "after": {
+   "at": "2026-12-19T20:24",
+   "kyoto": {
+    "rank": 10,
+    "pts": 25,
+    "p_title": 0.0008,
+    "p_releg": 0.0338
+   },
+   "okayama": {
+    "rank": 9,
+    "pts": 26,
+    "p_title": 0.0001,
+    "p_releg": 0.0414
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "614cdde",
+   "620b454"
+  ]
+ },
+ "gamba-kashiwa": {
+  "highlights": [
+   "直近の対戦は柏が2連勝しています（2024年以降）。",
+   "柏は直近5試合の失点が3だけ（うち2試合は無失点）。",
+   "柏は優勝の確率12%（シーズン予想）。優勝争いに残るための一戦です。"
+  ],
+  "before": {
+   "at": "2026-12-16T06:58",
+   "gamba": {
+    "rank": 16,
+    "pts": 19,
+    "p_title": 0.0,
+    "p_releg": 0.0954
+   },
+   "kashiwa": {
+    "rank": 2,
+    "pts": 38,
+    "p_title": 0.1244,
+    "p_releg": 0.0
+   }
+  },
+  "after": {
+   "at": "2026-12-16T22:17",
+   "gamba": {
+    "rank": 13,
+    "pts": 22,
+    "p_title": 0.0,
+    "p_releg": 0.0546
+   },
+   "kashiwa": {
+    "rank": 2,
+    "pts": 38,
+    "p_title": 0.0863,
+    "p_releg": 0.0
+   }
+  },
+  "other_games": 1,
+  "source_commits": [
+   "9fb4b08",
+   "78ad28f"
+  ]
+ },
+ "mito-fctokyo": {
+  "highlights": [
+   "FC東京は今季、18試合負けなしが続いています。",
+   "水戸は今季、5試合負けなしが続いています。",
+   "直近の対戦はFC東京が2連勝しています（2024年以降）。",
+   "水戸は直近5試合の失点が3だけ（うち2試合は無失点）。"
+  ],
+  "before": {
+   "at": "2026-12-19T08:26",
+   "mito": {
+    "rank": 16,
+    "pts": 20,
+    "p_title": 0.0,
+    "p_releg": 0.3849
+   },
+   "fctokyo": {
+    "rank": 1,
+    "pts": 44,
+    "p_title": 0.5499,
+    "p_releg": 0.0
+   }
+  },
+  "after": {
+   "at": "2026-12-19T20:24",
+   "mito": {
+    "rank": 16,
+    "pts": 21,
+    "p_title": 0.0,
+    "p_releg": 0.3613
+   },
+   "fctokyo": {
+    "rank": 1,
+    "pts": 45,
+    "p_title": 0.5054,
+    "p_releg": 0.0
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "614cdde",
+   "620b454"
+  ]
+ },
+ "kashiwa-fukuoka": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-06T06:37",
+   "kashiwa": {
+    "rank": 2,
+    "pts": 34,
+    "p_title": 0.1361,
+    "p_releg": 0.0
+   },
+   "fukuoka": {
+    "rank": 20,
+    "pts": 8,
+    "p_title": 0.0,
+    "p_releg": 0.7551
+   }
+  },
+  "after": {
+   "at": "2026-12-06T21:51",
+   "kashiwa": {
+    "rank": 2,
+    "pts": 37,
+    "p_title": 0.1533,
+    "p_releg": 0.0
+   },
+   "fukuoka": {
+    "rank": 20,
+    "pts": 8,
+    "p_title": 0.0,
+    "p_releg": 0.8237
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "0ebd585",
+   "2783509"
+  ]
+ }
+}

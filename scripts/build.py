@@ -616,6 +616,38 @@ def build_match(m):
 
 
 # ---------- 終わった試合（予想と結果の答え合わせ） ----------
+def review_blocks(m, x):
+    """data/match_review.json に記録がある試合だけ、振り返り欄を作る。(結果の下の欄, 試合前の見どころ, 時刻の表示)"""
+    f = ROOT / "data" / "match_review.json"
+    rv = json.loads(f.read_text(encoding="utf-8")).get(m["id"]) if f.exists() else None
+    if not rv or x.get("status") != "FT":
+        return "", "", ""
+    import review as _rv
+    raw = json.loads((ROOT / "data" / "raw.json").read_text(encoding="utf-8"))
+    diff, rec = _rv.review_lines(m, x, T, raw)
+    ul = lambda ts: f'<ul style="margin:6px 0 0;padding-left:1.2em;font-size:14px;line-height:1.9">{"".join(f"<li>{e(t)}</li>" for t in ts)}</ul>'
+    def at(iso):
+        d_ = datetime.fromisoformat(iso)
+        return f"{d_.month}/{d_.day} {d_.hour}:{d_.minute:02d}"
+    b, a_ = rv["before"], rv["after"]
+    out = f'<section class="panel"><h2>予想と結果の差</h2>{ul(diff)}</section>'
+    if rec:
+        out += f'<section class="panel"><h2>この試合で動いた記録</h2><p class="lead">今季のJ1の結果から数えています</p>{ul(rec)}</section>'
+    rows = ""
+    for t in (m["home"], m["away"]):
+        p, q = b[t], a_[t]
+        cells = [("順位", f'{p["rank"]}位', f'{q["rank"]}位'), ("勝ち点", p["pts"], q["pts"])]
+        for k, lab in (("p_title", "優勝確率"), ("p_releg", "降格確率")):
+            if max(p[k], q[k]) >= 0.01:  # どちらも1%未満の確率は出さない
+                cells.append((lab, pct(p[k]), pct(q[k])))
+        rows += f'<h3 style="font-size:14px;margin:12px 0 2px">{e(T[t]["name"])}</h3>' + "".join(
+            f'<div class="li"><span>{lab}</span><span>{f'<span class="n">{u}</span> → <b class="n">{v}</b>' if u != v else f'<b class="n">{v}</b>（変わらず）'}</span></div>' for lab, u, v in cells)
+    out += (f'<section class="panel"><h2>順位と確率の変化</h2><p class="lead">{at(b["at"])} → {at(a_["at"])} にサイトで計算した数字</p>{rows}'
+            f'<p class="sub" style="font-size:12px;line-height:1.7;margin:10px 0 0">この間に終わった他の{rv["other_games"]}試合の結果も含む変化です。この試合だけの影響ではありません。</p></section>')
+    hl = (f'<section class="panel"><h2>試合前の見どころ</h2><p class="lead">{at(b["at"])}時点の内容を、そのまま残しています</p>{ul(rv["highlights"])}</section>') if rv["highlights"] else ""
+    return out, hl, f'<p class="lead">{at(b["at"])}時点の予想です。試合後に書き換えていません</p>'
+
+
 def build_archive():
     """data/archive/ に残した試合前の予想から、試合後のページを作る。今節の試合は通常の試合ページがあるので作らない。"""
     arc = ROOT / "data" / "archive"
@@ -652,6 +684,7 @@ def build_archive():
         color = {"H": "var(--bar)", "D": "var(--mid)", "A": "var(--neg)"}
         odds = "".join(f'<div class="odds"><span class="n" style="font-size:16px">{s_["s"]}</span><div class="bar"><i style="width:{s_["p"]/mx*100:.0f}%;background:{color[s_["side"]]}"></i></div><span class="n" style="text-align:right">{pct(s_["p"])}</span></div>' for s_ in m["top_scores"])
         pts = "".join(f'<div class="row" style="align-items:flex-start;padding:8px 0"><span class="n" style="color:var(--acc)">{i:02d}</span><span>{e(t)}</span></div>' for i, t in enumerate(m.get("points", []), 1))
+        rv_html, rv_hl, rv_at = review_blocks(m, x)
         body = f"""<main>
 <section class="hero">
 <div class="hero-head"><span class="rank rank-{m['rank']}">{m['rank']}</span><div><b>試合前の予想（{m['rank']}ランク）</b><small>J1 第{m['round']}節 ・ {when(m, short=False)} ・ {e(m.get('venue') or h['stadium'])}</small></div></div>
@@ -664,8 +697,8 @@ def build_archive():
 {probbar({**m})}
 <div class="problabels"><span>{e(h['short'])}の勝ち <b class="n">{pct(m['p_home'])}</b></span><span>引き分け <b class="n">{pct(m['p_draw'])}</b></span><span>{e(a['short'])}の勝ち <b class="n">{pct(m['p_away'])}</b></span></div>
 </section>
-{res_block}
-<section class="panel"><h2>試合前の予想のポイント</h2>{pts or '<p class="sub" style="font-size:13px;margin:0">記録なし</p>'}</section>
+{res_block}{rv_html}{rv_hl}
+<section class="panel"><h2>試合前の予想のポイント</h2>{rv_at}{pts or '<p class="sub" style="font-size:13px;margin:0">記録なし</p>'}</section>
 <section class="panel"><h2>スコア別の確率（試合前）</h2><p class="lead">期待得点 {e(h['short'])} <span class="n">{m['xg'][0]}</span> ・ {e(a['short'])} <span class="n">{m['xg'][1]}</span></p>{odds}</section>
 <section class="panel"><h2>過去の対戦成績</h2>{('<p class="sub" style="font-size:13px;margin:0 0 6px">' + e(h2h_block(m["home"], m["away"], m["date"][:10])[1]) + '</p>' + h2h_block(m["home"], m["away"], m["date"][:10])[0])}</section>
 <section class="panel"><h2>この先のデータ</h2><p style="font-size:13px;margin:0"><a href="../team/{h['id']}.html" style="color:var(--acc)">{e(h['name'])}のデータ ›</a><br><a href="../team/{a['id']}.html" style="color:var(--acc)">{e(a['name'])}のデータ ›</a><br><a href="../index.html" style="color:var(--acc)">今節の予想 ›</a><br><a href="../results.html" style="color:var(--acc)">日程・結果 ›</a></p></section>
