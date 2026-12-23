@@ -1,0 +1,16 @@
+name: check404
+on:
+  push:
+    branches: [preview-404]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          for B in https://preview-404.j1-score-lab.pages.dev https://j1-score-lab.pages.dev; do
+            echo "== $B"
+            for P in / /season /column/ /column/title-race-r20 /match/nagoya-fctokyo /team/nagoya /share/ /sitemap.xml /robots.txt /assets/style.css /favicon.svg /apple-touch-icon.png /season.html /team/nagoya.html /no-such-page /column/no-such-page /match/aaa/bbb/no-such-page /no-such-page.html; do
+              curl -s -o /tmp/o -w "%{http_code} %{content_type} -> %{redirect_url} $P" "$B$P"; echo " | $(grep -o '<title>[^<]*' /tmp/o | head -1 | cut -c8-40)"
+            done
+          done
