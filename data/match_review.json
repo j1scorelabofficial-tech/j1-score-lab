@@ -1,0 +1,1274 @@
+{
+ "cerezo-machida": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-12T06:55",
+   "cerezo": {
+    "rank": 16,
+    "pts": 19,
+    "p_title": 0.0002,
+    "p_releg": 0.161
+   },
+   "machida": {
+    "rank": 3,
+    "pts": 34,
+    "p_title": 0.1723,
+    "p_releg": 0.0
+   }
+  },
+  "after": {
+   "at": "2026-12-14T07:00",
+   "cerezo": {
+    "rank": 17,
+    "pts": 19,
+    "p_title": 0.0,
+    "p_releg": 0.2025
+   },
+   "machida": {
+    "rank": 3,
+    "pts": 37,
+    "p_title": 0.1973,
+    "p_releg": 0.0
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "45818f4",
+   "3cd9b14"
+  ]
+ },
+ "cerezo-mito": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-05T06:42",
+   "cerezo": {
+    "rank": 15,
+    "pts": 18,
+    "p_title": 0.0002,
+    "p_releg": 0.1371
+   },
+   "mito": {
+    "rank": 13,
+    "pts": 18,
+    "p_title": 0.0,
+    "p_releg": 0.3806
+   }
+  },
+  "after": {
+   "at": "2026-12-06T21:51",
+   "cerezo": {
+    "rank": 16,
+    "pts": 19,
+    "p_title": 0.0002,
+    "p_releg": 0.161
+   },
+   "mito": {
+    "rank": 14,
+    "pts": 19,
+    "p_title": 0.0,
+    "p_releg": 0.3838
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "d779f2f",
+   "2783509"
+  ]
+ },
+ "chiba-cerezo": {
+  "highlights": [
+   "C大阪は今季、5試合勝ちなしが続いています。",
+   "C大阪は直近5試合で12失点と、守備が崩れています。",
+   "千葉は降格の確率17%（シーズン予想）。残留争いの大事な一戦です。",
+   "C大阪は降格の確率20%（シーズン予想）。残留争いの大事な一戦です。"
+  ],
+  "before": {
+   "at": "2026-12-19T08:26",
+   "chiba": {
+    "rank": 14,
+    "pts": 22,
+    "p_title": 0.0,
+    "p_releg": 0.1692
+   },
+   "cerezo": {
+    "rank": 17,
+    "pts": 19,
+    "p_title": 0.0,
+    "p_releg": 0.2044
+   }
+  },
+  "after": {
+   "at": "2026-12-19T20:24",
+   "chiba": {
+    "rank": 12,
+    "pts": 25,
+    "p_title": 0.0,
+    "p_releg": 0.1022
+   },
+   "cerezo": {
+    "rank": 17,
+    "pts": 19,
+    "p_title": 0.0,
+    "p_releg": 0.2589
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "614cdde",
+   "620b454"
+  ]
+ },
+ "chiba-kashima": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-05T06:42",
+   "chiba": {
+    "rank": 16,
+    "pts": 16,
+    "p_title": 0.0,
+    "p_releg": 0.3844
+   },
+   "kashima": {
+    "rank": 8,
+    "pts": 25,
+    "p_title": 0.0275,
+    "p_releg": 0.002
+   }
+  },
+  "after": {
+   "at": "2026-12-06T21:51",
+   "chiba": {
+    "rank": 13,
+    "pts": 19,
+    "p_title": 0.0,
+    "p_releg": 0.2832
+   },
+   "kashima": {
+    "rank": 8,
+    "pts": 25,
+    "p_title": 0.0161,
+    "p_releg": 0.0015
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "d779f2f",
+   "2783509"
+  ]
+ },
+ "fctokyo-kawasaki": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-04T07:31",
+   "fctokyo": {
+    "rank": 1,
+    "pts": 38,
+    "p_title": 0.3699,
+    "p_releg": 0.0
+   },
+   "kawasaki": {
+    "rank": 6,
+    "pts": 28,
+    "p_title": 0.0123,
+    "p_releg": 0.0037
+   }
+  },
+  "after": {
+   "at": "2026-12-06T21:51",
+   "fctokyo": {
+    "rank": 1,
+    "pts": 41,
+    "p_title": 0.4488,
+    "p_releg": 0.0
+   },
+   "kawasaki": {
+    "rank": 7,
+    "pts": 28,
+    "p_title": 0.0054,
+    "p_releg": 0.0056
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "53ee81d",
+   "2783509"
+  ]
+ },
+ "fukuoka-fctokyo": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-13T06:57",
+   "fukuoka": {
+    "rank": 20,
+    "pts": 8,
+    "p_title": 0.0,
+    "p_releg": 0.8237
+   },
+   "fctokyo": {
+    "rank": 1,
+    "pts": 41,
+    "p_title": 0.4488,
+    "p_releg": 0.0
+   }
+  },
+  "after": {
+   "at": "2026-12-14T07:00",
+   "fukuoka": {
+    "rank": 20,
+    "pts": 8,
+    "p_title": 0.0,
+    "p_releg": 0.8753
+   },
+   "fctokyo": {
+    "rank": 1,
+    "pts": 44,
+    "p_title": 0.4982,
+    "p_releg": 0.0
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "7768f59",
+   "3cd9b14"
+  ]
+ },
+ "fukuoka-shimizu": {
+  "highlights": [
+   "福岡は今季、5連敗中です。",
+   "福岡は直近5試合で2得点と、点が取れていません。",
+   "福岡は降格の確率88%（シーズン予想）。残留争いの大事な一戦です。",
+   "清水は降格の確率20%（シーズン予想）。残留争いの大事な一戦です。"
+  ],
+  "before": {
+   "at": "2026-12-19T08:26",
+   "fukuoka": {
+    "rank": 20,
+    "pts": 8,
+    "p_title": 0.0,
+    "p_releg": 0.8789
+   },
+   "shimizu": {
+    "rank": 15,
+    "pts": 22,
+    "p_title": 0.0001,
+    "p_releg": 0.1994
+   }
+  },
+  "after": {
+   "at": "2026-12-19T20:24",
+   "fukuoka": {
+    "rank": 20,
+    "pts": 9,
+    "p_title": 0.0,
+    "p_releg": 0.8896
+   },
+   "shimizu": {
+    "rank": 15,
+    "pts": 23,
+    "p_title": 0.0,
+    "p_releg": 0.1978
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "614cdde",
+   "620b454"
+  ]
+ },
+ "gamba-kashiwa": {
+  "highlights": [
+   "直近の対戦は柏が2連勝しています（2024年以降）。",
+   "柏は直近5試合の失点が3だけ（うち2試合は無失点）。",
+   "柏は優勝の確率12%（シーズン予想）。優勝争いに残るための一戦です。"
+  ],
+  "before": {
+   "at": "2026-12-16T06:58",
+   "gamba": {
+    "rank": 16,
+    "pts": 19,
+    "p_title": 0.0,
+    "p_releg": 0.0954
+   },
+   "kashiwa": {
+    "rank": 2,
+    "pts": 38,
+    "p_title": 0.1244,
+    "p_releg": 0.0
+   }
+  },
+  "after": {
+   "at": "2026-12-16T22:17",
+   "gamba": {
+    "rank": 13,
+    "pts": 22,
+    "p_title": 0.0,
+    "p_releg": 0.0546
+   },
+   "kashiwa": {
+    "rank": 2,
+    "pts": 38,
+    "p_title": 0.0863,
+    "p_releg": 0.0
+   }
+  },
+  "other_games": 1,
+  "source_commits": [
+   "9fb4b08",
+   "78ad28f"
+  ]
+ },
+ "gamba-machida": {
+  "highlights": [
+   "G大阪は今季、4試合負けなしが続いています。",
+   "G大阪は直近5試合の失点が2だけ（うち3試合は無失点）。",
+   "町田は優勝の確率15%（シーズン予想）。優勝争いに残るための一戦です。",
+   "町田の今季の得点37はリーグ3位です。"
+  ],
+  "before": {
+   "at": "2026-12-19T08:26",
+   "gamba": {
+    "rank": 13,
+    "pts": 22,
+    "p_title": 0.0,
+    "p_releg": 0.0546
+   },
+   "machida": {
+    "rank": 3,
+    "pts": 37,
+    "p_title": 0.147,
+    "p_releg": 0.0
+   }
+  },
+  "after": {
+   "at": "2026-12-19T20:24",
+   "gamba": {
+    "rank": 11,
+    "pts": 25,
+    "p_title": 0.0002,
+    "p_releg": 0.0288
+   },
+   "machida": {
+    "rank": 4,
+    "pts": 37,
+    "p_title": 0.1035,
+    "p_releg": 0.0
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "614cdde",
+   "620b454"
+  ]
+ },
+ "gamba-marinos": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-06T06:37",
+   "gamba": {
+    "rank": 17,
+    "pts": 15,
+    "p_title": 0.0001,
+    "p_releg": 0.1331
+   },
+   "marinos": {
+    "rank": 7,
+    "pts": 27,
+    "p_title": 0.0082,
+    "p_releg": 0.0018
+   }
+  },
+  "after": {
+   "at": "2026-12-06T21:51",
+   "gamba": {
+    "rank": 18,
+    "pts": 16,
+    "p_title": 0.0,
+    "p_releg": 0.1436
+   },
+   "marinos": {
+    "rank": 6,
+    "pts": 28,
+    "p_title": 0.0064,
+    "p_releg": 0.0029
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "0ebd585",
+   "2783509"
+  ]
+ },
+ "gamba-verdy": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-12T06:55",
+   "gamba": {
+    "rank": 18,
+    "pts": 16,
+    "p_title": 0.0,
+    "p_releg": 0.1436
+   },
+   "verdy": {
+    "rank": 17,
+    "pts": 18,
+    "p_title": 0.0,
+    "p_releg": 0.3632
+   }
+  },
+  "after": {
+   "at": "2026-12-14T07:00",
+   "gamba": {
+    "rank": 16,
+    "pts": 19,
+    "p_title": 0.0,
+    "p_releg": 0.0954
+   },
+   "verdy": {
+    "rank": 18,
+    "pts": 18,
+    "p_title": 0.0,
+    "p_releg": 0.4356
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "45818f4",
+   "3cd9b14"
+  ]
+ },
+ "hiroshima-kashima": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-13T06:57",
+   "hiroshima": {
+    "rank": 5,
+    "pts": 32,
+    "p_title": 0.0954,
+    "p_releg": 0.0
+   },
+   "kashima": {
+    "rank": 8,
+    "pts": 25,
+    "p_title": 0.0161,
+    "p_releg": 0.0015
+   }
+  },
+  "after": {
+   "at": "2026-12-14T07:00",
+   "hiroshima": {
+    "rank": 4,
+    "pts": 35,
+    "p_title": 0.1086,
+    "p_releg": 0.0
+   },
+   "kashima": {
+    "rank": 9,
+    "pts": 25,
+    "p_title": 0.0043,
+    "p_releg": 0.004
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "7768f59",
+   "3cd9b14"
+  ]
+ },
+ "hiroshima-vissel": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-06T06:37",
+   "hiroshima": {
+    "rank": 4,
+    "pts": 32,
+    "p_title": 0.1508,
+    "p_releg": 0.0
+   },
+   "vissel": {
+    "rank": 5,
+    "pts": 30,
+    "p_title": 0.0719,
+    "p_releg": 0.0
+   }
+  },
+  "after": {
+   "at": "2026-12-06T21:51",
+   "hiroshima": {
+    "rank": 5,
+    "pts": 32,
+    "p_title": 0.0954,
+    "p_releg": 0.0
+   },
+   "vissel": {
+    "rank": 4,
+    "pts": 33,
+    "p_title": 0.0993,
+    "p_releg": 0.0
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "0ebd585",
+   "2783509"
+  ]
+ },
+ "kashima-machida": {
+  "highlights": [
+   "町田は今季、10試合負けなしが続いています。",
+   "鹿島は今季、5試合勝ちなしが続いています。",
+   "町田は直近5試合の失点が3だけ（うち2試合は無失点）。",
+   "町田は優勝の確率20%（シーズン予想）。優勝争いに残るための一戦です。"
+  ],
+  "before": {
+   "at": "2026-12-16T06:58",
+   "kashima": {
+    "rank": 9,
+    "pts": 25,
+    "p_title": 0.0043,
+    "p_releg": 0.004
+   },
+   "machida": {
+    "rank": 3,
+    "pts": 37,
+    "p_title": 0.1973,
+    "p_releg": 0.0
+   }
+  },
+  "after": {
+   "at": "2026-12-16T22:17",
+   "kashima": {
+    "rank": 8,
+    "pts": 28,
+    "p_title": 0.0097,
+    "p_releg": 0.0015
+   },
+   "machida": {
+    "rank": 3,
+    "pts": 37,
+    "p_title": 0.147,
+    "p_releg": 0.0
+   }
+  },
+  "other_games": 1,
+  "source_commits": [
+   "9fb4b08",
+   "78ad28f"
+  ]
+ },
+ "kashima-verdy": {
+  "highlights": [
+   "東京Vは直近5試合で2得点と、点が取れていません。",
+   "東京Vは降格の確率43%（シーズン予想）。残留争いの大事な一戦です。"
+  ],
+  "before": {
+   "at": "2026-12-19T08:26",
+   "kashima": {
+    "rank": 8,
+    "pts": 28,
+    "p_title": 0.0097,
+    "p_releg": 0.0015
+   },
+   "verdy": {
+    "rank": 18,
+    "pts": 18,
+    "p_title": 0.0,
+    "p_releg": 0.4336
+   }
+  },
+  "after": {
+   "at": "2026-12-19T20:24",
+   "kashima": {
+    "rank": 8,
+    "pts": 31,
+    "p_title": 0.0148,
+    "p_releg": 0.0003
+   },
+   "verdy": {
+    "rank": 18,
+    "pts": 18,
+    "p_title": 0.0,
+    "p_releg": 0.4764
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "614cdde",
+   "620b454"
+  ]
+ },
+ "kashiwa-fukuoka": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-06T06:37",
+   "kashiwa": {
+    "rank": 2,
+    "pts": 34,
+    "p_title": 0.1361,
+    "p_releg": 0.0
+   },
+   "fukuoka": {
+    "rank": 20,
+    "pts": 8,
+    "p_title": 0.0,
+    "p_releg": 0.7551
+   }
+  },
+  "after": {
+   "at": "2026-12-06T21:51",
+   "kashiwa": {
+    "rank": 2,
+    "pts": 37,
+    "p_title": 0.1533,
+    "p_releg": 0.0
+   },
+   "fukuoka": {
+    "rank": 20,
+    "pts": 8,
+    "p_title": 0.0,
+    "p_releg": 0.8237
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "0ebd585",
+   "2783509"
+  ]
+ },
+ "kawasaki-kashiwa": {
+  "highlights": [
+   "直近の対戦は柏が2連勝しています（2024年以降）。",
+   "柏は直近5試合の失点が3だけ（うち2試合は無失点）。",
+   "柏は優勝の確率9%（シーズン予想）。優勝争いに残るための一戦です。",
+   "2024年以降の7試合は、1試合平均4.1点の点の取り合いです。"
+  ],
+  "before": {
+   "at": "2026-12-19T08:26",
+   "kawasaki": {
+    "rank": 7,
+    "pts": 31,
+    "p_title": 0.009,
+    "p_releg": 0.0015
+   },
+   "kashiwa": {
+    "rank": 2,
+    "pts": 38,
+    "p_title": 0.0863,
+    "p_releg": 0.0
+   }
+  },
+  "after": {
+   "at": "2026-12-19T20:24",
+   "kawasaki": {
+    "rank": 6,
+    "pts": 34,
+    "p_title": 0.0207,
+    "p_releg": 0.0004
+   },
+   "kashiwa": {
+    "rank": 3,
+    "pts": 38,
+    "p_title": 0.0525,
+    "p_releg": 0.0
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "614cdde",
+   "620b454"
+  ]
+ },
+ "kyoto-chiba": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-13T06:57",
+   "kyoto": {
+    "rank": 11,
+    "pts": 22,
+    "p_title": 0.0011,
+    "p_releg": 0.0415
+   },
+   "chiba": {
+    "rank": 13,
+    "pts": 19,
+    "p_title": 0.0,
+    "p_releg": 0.2832
+   }
+  },
+  "after": {
+   "at": "2026-12-14T07:00",
+   "kyoto": {
+    "rank": 12,
+    "pts": 22,
+    "p_title": 0.0001,
+    "p_releg": 0.0625
+   },
+   "chiba": {
+    "rank": 13,
+    "pts": 22,
+    "p_title": 0.0,
+    "p_releg": 0.1676
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "7768f59",
+   "3cd9b14"
+  ]
+ },
+ "kyoto-okayama": {
+  "highlights": [
+   "岡山は今季、6試合負けなしが続いています。",
+   "岡山は直近5試合の失点が2だけ（うち3試合は無失点）。",
+   "直近の対戦は京都が2連勝しています（2024年以降）。",
+   "2024年以降の5試合は、一度も引き分けがありません。"
+  ],
+  "before": {
+   "at": "2026-12-19T08:26",
+   "kyoto": {
+    "rank": 12,
+    "pts": 22,
+    "p_title": 0.0002,
+    "p_releg": 0.0676
+   },
+   "okayama": {
+    "rank": 9,
+    "pts": 26,
+    "p_title": 0.0002,
+    "p_releg": 0.0249
+   }
+  },
+  "after": {
+   "at": "2026-12-19T20:24",
+   "kyoto": {
+    "rank": 10,
+    "pts": 25,
+    "p_title": 0.0008,
+    "p_releg": 0.0338
+   },
+   "okayama": {
+    "rank": 9,
+    "pts": 26,
+    "p_title": 0.0001,
+    "p_releg": 0.0414
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "614cdde",
+   "620b454"
+  ]
+ },
+ "machida-okayama": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-06T06:37",
+   "machida": {
+    "rank": 3,
+    "pts": 33,
+    "p_title": 0.2189,
+    "p_releg": 0.0001
+   },
+   "okayama": {
+    "rank": 9,
+    "pts": 24,
+    "p_title": 0.001,
+    "p_releg": 0.026
+   }
+  },
+  "after": {
+   "at": "2026-12-06T21:51",
+   "machida": {
+    "rank": 3,
+    "pts": 34,
+    "p_title": 0.1723,
+    "p_releg": 0.0
+   },
+   "okayama": {
+    "rank": 9,
+    "pts": 25,
+    "p_title": 0.0005,
+    "p_releg": 0.0223
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "0ebd585",
+   "2783509"
+  ]
+ },
+ "marinos-nagasaki": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-13T06:57",
+   "marinos": {
+    "rank": 6,
+    "pts": 28,
+    "p_title": 0.0064,
+    "p_releg": 0.0029
+   },
+   "nagasaki": {
+    "rank": 19,
+    "pts": 15,
+    "p_title": 0.0,
+    "p_releg": 0.3749
+   }
+  },
+  "after": {
+   "at": "2026-12-14T07:00",
+   "marinos": {
+    "rank": 6,
+    "pts": 31,
+    "p_title": 0.0071,
+    "p_releg": 0.0013
+   },
+   "nagasaki": {
+    "rank": 19,
+    "pts": 15,
+    "p_title": 0.0,
+    "p_releg": 0.4386
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "7768f59",
+   "3cd9b14"
+  ]
+ },
+ "mito-fctokyo": {
+  "highlights": [
+   "FC東京は今季、18試合負けなしが続いています。",
+   "水戸は今季、5試合負けなしが続いています。",
+   "直近の対戦はFC東京が2連勝しています（2024年以降）。",
+   "水戸は直近5試合の失点が3だけ（うち2試合は無失点）。"
+  ],
+  "before": {
+   "at": "2026-12-19T08:26",
+   "mito": {
+    "rank": 16,
+    "pts": 20,
+    "p_title": 0.0,
+    "p_releg": 0.3849
+   },
+   "fctokyo": {
+    "rank": 1,
+    "pts": 44,
+    "p_title": 0.5499,
+    "p_releg": 0.0
+   }
+  },
+  "after": {
+   "at": "2026-12-19T20:24",
+   "mito": {
+    "rank": 16,
+    "pts": 21,
+    "p_title": 0.0,
+    "p_releg": 0.3613
+   },
+   "fctokyo": {
+    "rank": 1,
+    "pts": 45,
+    "p_title": 0.5054,
+    "p_releg": 0.0
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "614cdde",
+   "620b454"
+  ]
+ },
+ "nagasaki-shimizu": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-05T06:42",
+   "nagasaki": {
+    "rank": 19,
+    "pts": 14,
+    "p_title": 0.0,
+    "p_releg": 0.3259
+   },
+   "shimizu": {
+    "rank": 14,
+    "pts": 18,
+    "p_title": 0.0,
+    "p_releg": 0.2913
+   }
+  },
+  "after": {
+   "at": "2026-12-06T21:51",
+   "nagasaki": {
+    "rank": 19,
+    "pts": 15,
+    "p_title": 0.0,
+    "p_releg": 0.3749
+   },
+   "shimizu": {
+    "rank": 15,
+    "pts": 19,
+    "p_title": 0.0,
+    "p_releg": 0.3022
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "d779f2f",
+   "2783509"
+  ]
+ },
+ "nagasaki-urawa": {
+  "highlights": [
+   "長崎は今季、8試合勝ちなしが続いています。",
+   "浦和は今季、7試合勝ちなしが続いています。",
+   "長崎は降格の確率45%（シーズン予想）。残留争いの大事な一戦です。"
+  ],
+  "before": {
+   "at": "2026-12-19T08:26",
+   "nagasaki": {
+    "rank": 19,
+    "pts": 15,
+    "p_title": 0.0,
+    "p_releg": 0.4507
+   },
+   "urawa": {
+    "rank": 10,
+    "pts": 24,
+    "p_title": 0.0001,
+    "p_releg": 0.0547
+   }
+  },
+  "after": {
+   "at": "2026-12-19T20:24",
+   "nagasaki": {
+    "rank": 19,
+    "pts": 16,
+    "p_title": 0.0,
+    "p_releg": 0.4537
+   },
+   "urawa": {
+    "rank": 13,
+    "pts": 25,
+    "p_title": 0.0001,
+    "p_releg": 0.0462
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "614cdde",
+   "620b454"
+  ]
+ },
+ "nagoya-hiroshima": {
+  "highlights": [
+   "名古屋は今季、5試合負けなしが続いています。",
+   "名古屋は直近5試合の失点が2だけ（うち3試合は無失点）。",
+   "直近の対戦は広島が2連勝しています（2024年以降）。",
+   "広島は優勝の確率13%（シーズン予想）。優勝争いに残るための一戦です。"
+  ],
+  "before": {
+   "at": "2026-12-19T08:26",
+   "nagoya": {
+    "rank": 11,
+    "pts": 23,
+    "p_title": 0.0,
+    "p_releg": 0.0724
+   },
+   "hiroshima": {
+    "rank": 4,
+    "pts": 35,
+    "p_title": 0.1273,
+    "p_releg": 0.0
+   }
+  },
+  "after": {
+   "at": "2026-12-19T20:24",
+   "nagoya": {
+    "rank": 14,
+    "pts": 23,
+    "p_title": 0.0,
+    "p_releg": 0.108
+   },
+   "hiroshima": {
+    "rank": 2,
+    "pts": 38,
+    "p_title": 0.2049,
+    "p_releg": 0.0
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "614cdde",
+   "620b454"
+  ]
+ },
+ "nagoya-mito": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-13T06:57",
+   "nagoya": {
+    "rank": 12,
+    "pts": 22,
+    "p_title": 0.0004,
+    "p_releg": 0.0618
+   },
+   "mito": {
+    "rank": 14,
+    "pts": 19,
+    "p_title": 0.0,
+    "p_releg": 0.3838
+   }
+  },
+  "after": {
+   "at": "2026-12-14T07:00",
+   "nagoya": {
+    "rank": 11,
+    "pts": 23,
+    "p_title": 0.0,
+    "p_releg": 0.0728
+   },
+   "mito": {
+    "rank": 15,
+    "pts": 20,
+    "p_title": 0.0,
+    "p_releg": 0.3825
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "7768f59",
+   "3cd9b14"
+  ]
+ },
+ "okayama-kashiwa": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-13T06:57",
+   "okayama": {
+    "rank": 9,
+    "pts": 25,
+    "p_title": 0.0005,
+    "p_releg": 0.0223
+   },
+   "kashiwa": {
+    "rank": 2,
+    "pts": 37,
+    "p_title": 0.1533,
+    "p_releg": 0.0
+   }
+  },
+  "after": {
+   "at": "2026-12-14T07:00",
+   "okayama": {
+    "rank": 8,
+    "pts": 26,
+    "p_title": 0.0001,
+    "p_releg": 0.0248
+   },
+   "kashiwa": {
+    "rank": 2,
+    "pts": 38,
+    "p_title": 0.1244,
+    "p_releg": 0.0
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "7768f59",
+   "3cd9b14"
+  ]
+ },
+ "shimizu-vissel": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-12T06:55",
+   "shimizu": {
+    "rank": 15,
+    "pts": 19,
+    "p_title": 0.0,
+    "p_releg": 0.3022
+   },
+   "vissel": {
+    "rank": 4,
+    "pts": 33,
+    "p_title": 0.0993,
+    "p_releg": 0.0
+   }
+  },
+  "after": {
+   "at": "2026-12-14T07:00",
+   "shimizu": {
+    "rank": 14,
+    "pts": 22,
+    "p_title": 0.0,
+    "p_releg": 0.1888
+   },
+   "vissel": {
+    "rank": 5,
+    "pts": 33,
+    "p_title": 0.052,
+    "p_releg": 0.0
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "45818f4",
+   "3cd9b14"
+  ]
+ },
+ "urawa-kawasaki": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-13T06:57",
+   "urawa": {
+    "rank": 10,
+    "pts": 24,
+    "p_title": 0.0008,
+    "p_releg": 0.0288
+   },
+   "kawasaki": {
+    "rank": 7,
+    "pts": 28,
+    "p_title": 0.0054,
+    "p_releg": 0.0056
+   }
+  },
+  "after": {
+   "at": "2026-12-14T07:00",
+   "urawa": {
+    "rank": 10,
+    "pts": 24,
+    "p_title": 0.0001,
+    "p_releg": 0.0465
+   },
+   "kawasaki": {
+    "rank": 7,
+    "pts": 31,
+    "p_title": 0.0078,
+    "p_releg": 0.0018
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "7768f59",
+   "3cd9b14"
+  ]
+ },
+ "urawa-nagoya": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-05T06:42",
+   "urawa": {
+    "rank": 10,
+    "pts": 23,
+    "p_title": 0.0012,
+    "p_releg": 0.0261
+   },
+   "nagoya": {
+    "rank": 12,
+    "pts": 21,
+    "p_title": 0.0002,
+    "p_releg": 0.0573
+   }
+  },
+  "after": {
+   "at": "2026-12-06T21:51",
+   "urawa": {
+    "rank": 10,
+    "pts": 24,
+    "p_title": 0.0008,
+    "p_releg": 0.0288
+   },
+   "nagoya": {
+    "rank": 12,
+    "pts": 22,
+    "p_title": 0.0004,
+    "p_releg": 0.0618
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "d779f2f",
+   "2783509"
+  ]
+ },
+ "verdy-kyoto": {
+  "highlights": [],
+  "before": {
+   "at": "2026-12-05T06:42",
+   "verdy": {
+    "rank": 18,
+    "pts": 15,
+    "p_title": 0.0,
+    "p_releg": 0.4497
+   },
+   "kyoto": {
+    "rank": 11,
+    "pts": 22,
+    "p_title": 0.0017,
+    "p_releg": 0.0258
+   }
+  },
+  "after": {
+   "at": "2026-12-06T21:51",
+   "verdy": {
+    "rank": 17,
+    "pts": 18,
+    "p_title": 0.0,
+    "p_releg": 0.3632
+   },
+   "kyoto": {
+    "rank": 11,
+    "pts": 22,
+    "p_title": 0.0011,
+    "p_releg": 0.0415
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "d779f2f",
+   "2783509"
+  ]
+ },
+ "vissel-marinos": {
+  "highlights": [
+   "横浜FMは今季、15試合負けなしが続いています。",
+   "神戸は優勝の確率6%（シーズン予想）。優勝争いに残るための一戦です。",
+   "2024年以降の5試合は、一度も引き分けがありません。",
+   "横浜FMの今季の失点19はリーグ3位タイの少なさです。"
+  ],
+  "before": {
+   "at": "2026-12-19T08:26",
+   "vissel": {
+    "rank": 5,
+    "pts": 33,
+    "p_title": 0.0604,
+    "p_releg": 0.0
+   },
+   "marinos": {
+    "rank": 6,
+    "pts": 31,
+    "p_title": 0.0098,
+    "p_releg": 0.0017
+   }
+  },
+  "after": {
+   "at": "2026-12-19T20:24",
+   "vissel": {
+    "rank": 5,
+    "pts": 36,
+    "p_title": 0.0908,
+    "p_releg": 0.0
+   },
+   "marinos": {
+    "rank": 7,
+    "pts": 31,
+    "p_title": 0.0062,
+    "p_releg": 0.0012
+   }
+  },
+  "other_games": 9,
+  "source_commits": [
+   "614cdde",
+   "620b454"
+  ]
+ }
+}
