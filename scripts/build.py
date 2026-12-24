@@ -620,7 +620,7 @@ def review_blocks(m, x):
     """data/match_review.json に記録がある試合だけ、振り返り欄を作る。(結果の下の欄, 試合前の見どころ, 時刻の表示)"""
     f = ROOT / "data" / "match_review.json"
     rv = json.loads(f.read_text(encoding="utf-8")).get(m["id"]) if f.exists() else None
-    if not rv or x.get("status") != "FT":
+    if not rv or x.get("status") != "FT" or "after" not in rv:
         return "", "", ""
     import review as _rv
     raw = json.loads((ROOT / "data" / "raw.json").read_text(encoding="utf-8"))
@@ -633,6 +633,9 @@ def review_blocks(m, x):
     out = f'<section class="panel"><h2>予想と結果の差</h2>{ul(diff)}</section>'
     if rec:
         out += f'<section class="panel"><h2>この試合で動いた記録</h2><p class="lead">今季のJ1リーグ戦だけの集計です（カップ戦などは含みません）</p>{ul(rec)}</section>'
+    n_ = rv["other_games"]
+    others = (f"この間にサイトへ反映した、他の{n_}試合の結果も含む変化です。この試合だけの影響ではありません。" if n_ > 0
+              else "この間にサイトへ反映した試合は、この1試合だけです。")
     rows = ""
     for t in (m["home"], m["away"]):
         p, q = b[t], a_[t]
@@ -643,7 +646,7 @@ def review_blocks(m, x):
         rows += f'<h3 style="font-size:14px;margin:12px 0 2px">{e(T[t]["name"])}</h3>' + "".join(
             f'<div class="li"><span>{lab}</span><span>{f'<span class="n">{u}</span> → <b class="n">{v}</b>' if u != v else f'<b class="n">{v}</b>（変わらず）'}</span></div>' for lab, u, v in cells)
     out += (f'<section class="panel"><h2>試合前後の順位・確率</h2><p class="lead">{at(b["at"])} → {at(a_["at"])} にサイトで計算した数字</p>{rows}'
-            f'<p class="sub" style="font-size:12px;line-height:1.7;margin:10px 0 0">この間にサイトへ反映した、他の{rv["other_games"]}試合の結果も含む変化です。この試合だけの影響ではありません。</p></section>')
+            f'<p class="sub" style="font-size:12px;line-height:1.7;margin:10px 0 0">{others}</p></section>')
     hl = (f'<section class="panel"><h2>試合前の見どころ</h2><p class="lead">{at(b["at"])}時点の内容を、そのまま残しています</p>{ul(rv["highlights"])}</section>') if rv["highlights"] else ""
     return out, hl, f'<p class="lead">{at(b["at"])}時点の予想です。試合後に書き換えていません</p>'
 
@@ -684,7 +687,11 @@ def build_archive():
         color = {"H": "var(--bar)", "D": "var(--mid)", "A": "var(--neg)"}
         odds = "".join(f'<div class="odds"><span class="n" style="font-size:16px">{s_["s"]}</span><div class="bar"><i style="width:{s_["p"]/mx*100:.0f}%;background:{color[s_["side"]]}"></i></div><span class="n" style="text-align:right">{pct(s_["p"])}</span></div>' for s_ in m["top_scores"])
         pts = "".join(f'<div class="row" style="align-items:flex-start;padding:8px 0"><span class="n" style="color:var(--acc)">{i:02d}</span><span>{e(t)}</span></div>' for i, t in enumerate(m.get("points", []), 1))
-        rv_html, rv_hl, rv_at = review_blocks(m, x)
+        try:
+            rv_html, rv_hl, rv_at = review_blocks(m, x)
+        except Exception as ex:
+            print(f"::warning::振り返り欄を作れませんでした {m['id']}: {ex!r}")
+            rv_html = rv_hl = rv_at = ""
         body = f"""<main>
 <section class="hero">
 <div class="hero-head"><span class="rank rank-{m['rank']}">{m['rank']}</span><div><b>試合前の予想（{m['rank']}ランク）</b><small>J1 第{m['round']}節 ・ {when(m, short=False)} ・ {e(m.get('venue') or h['stadium'])}</small></div></div>
@@ -1062,6 +1069,11 @@ def minify_css(css):
 
 
 def main():
+    try:  # 振り返り欄の記録（失敗してもページは作る）
+        import save_review
+        save_review.run(ROOT, D, all_results())
+    except Exception as ex:
+        print(f"::warning::振り返り欄の記録に失敗しました: {ex!r}")
     if DIST.exists():
         shutil.rmtree(DIST)
     (DIST / "assets").mkdir(parents=True)
