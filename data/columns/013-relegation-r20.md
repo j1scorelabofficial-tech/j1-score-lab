@@ -4,7 +4,7 @@ date: 2026-12-24
 tag: データ分析
 card_title: J1残留争い　降格確率まとめ
 slug: relegation-r20
-x_tags: Jリーグ J1残留争い データ分析
+x_tags: J1残留争い データ分析
 teams: fukuoka verdy nagasaki mito cerezo shimizu nagoya
 matches: nagasaki-fukuoka
 card_num: 8クラブ

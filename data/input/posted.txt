@@ -16,3 +16,4 @@ column-r20-preview    # 第20節の見どころ（12/17）
 kekka-20                # 第20節の答え合わせ（12/20）
 column-nagoya-hiroshima-r20-report   # 名古屋0-4広島の観戦レポ（12/21）
 column-chiba-erison    # 千葉とエリソン（12/22）
+column-relegation-r20    # 残留争い（12/25）
