@@ -730,7 +730,7 @@ def halftime(tid):
         sm = lambda s: f'<p style="font-size:14px;line-height:1.9;margin:0">{e(s)}</p>'
         return (f'<section class="panel"><h2>{e(x["h"])}</h2><p class="lead">第20節終了時点の記録（2026年12月19日）。最新の順位と確率は、上の「今季まとめ」で毎朝更新しています。</p>{ps}'
                 f'{h3("降格の確率の動き")}<table class="std"><thead><tr><th style="text-align:left">時点</th><th style="text-align:left">計算した日時（2026年）</th><th>降格の確率</th></tr></thead><tbody>{rows}</tbody></table>'
-                '<p class="sub" style="font-size:12px;line-height:1.7;margin:8px 0 0">各時点での計算結果です。第16節の延期試合が、第17〜19節のあとは3試合、第20節のあとは1試合残った状態で計算しています。</p>'
+                '<p class="sub" style="font-size:12px;line-height:1.7;margin:8px 0 0">各時点での計算結果です。第16節の延期試合は、第17〜19節終了後には3試合、第20節終了後には1試合が未消化の状態でした。</p>'
                 f'{h3("当サイトの予想の結果")}{sm(x["hit"])}{h3("残りの対戦相手")}{sm(x["left"])}'
                 '<p class="sub" style="font-size:12px;line-height:1.7;margin:12px 0 0">予想勝ち点と当たり外れは、各試合の予想を、その節が始まる前の試合データだけを使って計算し直した「過去データでの検証」です。これからの的中を保証するものではありません。数字は四捨五入しています。</p></section>')
     except Exception as ex:
