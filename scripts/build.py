@@ -718,6 +718,25 @@ def build_archive():
 
 
 # ---------- チーム ----------
+def halftime(tid):
+    """クラブ別の前半戦の記録（第20節終了時点で固定。data/team_halftime.json に書いたクラブだけ表示）"""
+    try:
+        x = json.loads((ROOT / "data" / "team_halftime.json").read_text(encoding="utf-8")).get(tid)
+        if not x:
+            return ""
+        ps = "".join(f'<p style="font-size:14px;line-height:1.9;margin:0 0 10px">{e(p)}</p>' for p in x["p"])
+        rows = "".join(f'<tr><td style="text-align:left">{e(a)}</td><td>{e(b)}</td><td class="n">{e(c)}</td></tr>' for a, b, c in x["rel"])
+        h3 = lambda s: f'<h3 style="font-size:14px;margin:16px 0 4px">{s}</h3>'
+        sm = lambda s: f'<p style="font-size:14px;line-height:1.9;margin:0">{e(s)}</p>'
+        return (f'<section class="panel"><h2>{e(x["h"])}</h2><p class="lead">第20節終了時点の記録（2026年12月19日）。最新の順位と確率は、上の「今季まとめ」で毎朝更新しています。</p>{ps}'
+                f'{h3("降格の確率の動き")}<table class="std"><thead><tr><th style="text-align:left">時点</th><th style="text-align:left">計算した日時（2026年）</th><th>降格の確率</th></tr></thead><tbody>{rows}</tbody></table>'
+                f'{h3("当サイトの予想の結果")}{sm(x["hit"])}{h3("残りの対戦相手")}{sm(x["left"])}'
+                '<p class="sub" style="font-size:12px;line-height:1.7;margin:12px 0 0">予想の勝ち点と当たり外れは、各節より前の試合だけを使って計算し直した「過去データでの検証」です。これからの的中を保証するものではありません。数字は四捨五入しています。</p></section>')
+    except Exception as ex:
+        print(f"::warning::前半戦の記録を表示できませんでした（{tid}）: {ex}")
+        return ""
+
+
 def build_team(t):
     nxt = next((m for m in D["matches"] if t["id"] in (m["home"], m["away"])), None)
     nx = ""
@@ -755,7 +774,7 @@ def build_team(t):
 <div class="stats"><div><b class="n">{t['rank']}<span style="font-size:14px">位</span></b><small>順位</small></div><div><b class="n">{t['Pts']}</b><small>勝点</small></div><div><b class="n">{t['W']}-{t['D']}-{t['L']}</b><small>勝-分-敗</small></div><div><b class="n">{t['GF']}-{t['GA']}</b><small>得点-失点</small></div></div>
 </section>
 {nx}
-<section class="panel"><h2>{e(t['short'])}の今季まとめ</h2><p style="font-size:14px;line-height:1.9;margin:0">{e(summ)}</p><p style="font-size:13px;margin:8px 0 0"><a href="../season.html" style="color:var(--acc)">全チームの優勝・降格の確率 ›</a></p></section>
+<section class="panel"><h2>{e(t['short'])}の今季まとめ</h2><p style="font-size:14px;line-height:1.9;margin:0">{e(summ)}</p><p style="font-size:13px;margin:8px 0 0"><a href="../season.html" style="color:var(--acc)">全チームの優勝・降格の確率 ›</a></p></section>{halftime(t["id"])}
 {related_columns((t["id"],))}
 <section class="panel"><h2>能力値</h2><p class="lead">リーグ平均＝50</p>{stats}</section>
 <section class="panel"><h2>節ごとの得点</h2><p class="lead">直近10試合</p><div class="bars">{bars}</div></section>
